@@ -1,0 +1,5 @@
+HOSTNAME=gtatum-laptop
+PID=10644
+PIPE=\\.\PIPE\36303d39-64b6-4dd3-81ee-b8183502284e
+LIBRARIES=C:/Users/gtatu/EECS373/mtb_shared/mtb-xmclib-cat3/release-v4.7.0/props.json;C:/Users/gtatu/.modustoolbox/global/device-db/release-v4.41.0/props.json;
+USERNAME=gtatu
