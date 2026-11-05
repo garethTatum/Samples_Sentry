@@ -378,7 +378,7 @@
                         <Param id="inFlash" value="true"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_i2c" version="1.0" instance="csNGA_9vKpM">
+                <Personality template="xmc_i2c" version="1.0" instance="G82s1B82VoI">
                     <Block location="usic[1].ch[0]" locked="true"/>
                     <Parameters>
                         <Param id="AckEvent" value="false"/>
