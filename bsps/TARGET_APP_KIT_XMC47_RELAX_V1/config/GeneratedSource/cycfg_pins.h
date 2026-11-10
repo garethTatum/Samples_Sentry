@@ -122,6 +122,17 @@ extern "C" {
 #define CYBSP_ETH_TXD1_PORT XMC_GPIO_PORT2
 #define CYBSP_ETH_TXD1_PORT_NUM 2U
 #define CYBSP_ETH_TXD1_PIN 9U
+#define ioss_0_port_3_pin_4_ENABLED 1U
+#define ioss_0_port_3_pin_4_PORT XMC_GPIO_PORT3
+#define ioss_0_port_3_pin_4_PORT_NUM 3U
+#define ioss_0_port_3_pin_4_PIN 4U
+#ifndef ioss_0_port_3_pin_4_ALT
+    #define ioss_0_port_3_pin_4_ALT 0U
+#endif
+#define ioss_0_port_3_pin_4_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_3_pin_4_ALT)
+#ifndef ioss_0_port_3_pin_4_HWO
+    #define ioss_0_port_3_pin_4_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
 #define CYBSP_MMC_CMD_PORT XMC_GPIO_PORT3
 #define CYBSP_MMC_CMD_PORT_NUM 3U
 #define CYBSP_MMC_CMD_PIN 5U
@@ -223,6 +234,7 @@ extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_5_config;
 extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_11_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_RX_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_TX_config;
+extern const XMC_GPIO_CONFIG_t ioss_0_port_3_pin_4_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_USER_LED2_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_USER_LED_config;
 

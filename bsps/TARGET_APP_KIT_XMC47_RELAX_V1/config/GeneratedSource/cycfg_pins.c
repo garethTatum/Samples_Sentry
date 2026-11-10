@@ -47,6 +47,11 @@ const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_TX_config =
     .mode = (XMC_GPIO_MODE_t)CYBSP_DEBUG_UART_TX_MODE,
     .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
 };
+const XMC_GPIO_CONFIG_t ioss_0_port_3_pin_4_config =
+{
+    .mode = (XMC_GPIO_MODE_t)ioss_0_port_3_pin_4_MODE,
+    .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
+};
 const XMC_GPIO_CONFIG_t CYBSP_USER_LED2_config =
 {
     .mode = (XMC_GPIO_MODE_t)CYBSP_USER_LED2_MODE,
@@ -76,6 +81,8 @@ void init_cycfg_pins(void)
     XMC_GPIO_SetHardwareControl(CYBSP_DEBUG_UART_RX_PORT, CYBSP_DEBUG_UART_RX_PIN, CYBSP_DEBUG_UART_RX_HWO);
     XMC_GPIO_Init(CYBSP_DEBUG_UART_TX_PORT, CYBSP_DEBUG_UART_TX_PIN, &CYBSP_DEBUG_UART_TX_config);
     XMC_GPIO_SetHardwareControl(CYBSP_DEBUG_UART_TX_PORT, CYBSP_DEBUG_UART_TX_PIN, CYBSP_DEBUG_UART_TX_HWO);
+    XMC_GPIO_Init(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN, &ioss_0_port_3_pin_4_config);
+    XMC_GPIO_SetHardwareControl(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN, ioss_0_port_3_pin_4_HWO);
     XMC_GPIO_Init(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN, &CYBSP_USER_LED2_config);
     XMC_GPIO_SetHardwareControl(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN, CYBSP_USER_LED2_HWO);
     XMC_GPIO_Init(CYBSP_USER_LED_PORT, CYBSP_USER_LED_PIN, &CYBSP_USER_LED_config);
