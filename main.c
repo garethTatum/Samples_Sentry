@@ -39,8 +39,7 @@
 
 #include "cybsp.h"
 #include "cy_utils.h"
-#include "vl53lx_api.h"
-#include "vl53lx_platform.h"
+#include "vl53l4cx.h"
 #include <stdio.h>
 
 int _write(int file, char *ptr, int len)
@@ -54,8 +53,6 @@ int _write(int file, char *ptr, int len)
    }
    return len;
 }
-
-extern void vl53_platform_timebase_init(void);
 
 static VL53LX_Dev_t           vl53_dev;        // static/global, the struct is large
 static VL53LX_MultiRangingData_t ranging;
@@ -71,25 +68,7 @@ int main(void)
         CY_ASSERT(0);
     }
 
-    vl53_platform_timebase_init();
-
-    VL53LX_DEV Dev = &vl53_dev;
-    Dev->hw = XMC_I2C1_CH0;
-    Dev->i2c_slave_address = 0x29; // 7-bit
-
-    // Reset ToF via XSHUT
-    XMC_GPIO_SetOutputHigh(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN);
-    VL53LX_WaitMs(Dev, 10); 
-
-    /* Sanity check: model ID, 16-bit index 0x010F */
-    uint8_t id = 0;
-    VL53LX_RdByte(Dev, 0x010F, &id);
-    /* print id; expect 0xEA. If not, stop here and debug I2C. */
-
-    VL53LX_Error st;
-    st = VL53LX_WaitDeviceBooted(Dev);
-    st = VL53LX_DataInit(Dev);
-    st = VL53LX_StartMeasurement(Dev);
+    TOF_Init(&vl53_dev, 0x29);
 
     while (1) {
         // Test to make sure code is executing
@@ -101,19 +80,13 @@ int main(void)
             XMC_GPIO_SetOutputLow(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
         }
 
-        uint8_t ready = 0;
-        // printf("checking\n");
-        if (VL53LX_GetMeasurementDataReady(Dev, &ready) == VL53LX_ERROR_NONE && ready) {
-            if (VL53LX_GetMultiRangingData(Dev, &ranging) == VL53LX_ERROR_NONE) {
-                for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
-                    // printf("no error\n");
-                    if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
-                        int mm = ranging.RangeData[i].RangeMilliMeter;
-                        printf("obj %d: %d mm\n", i, mm);
-                    }
-                }
+        TOF_TakeMeasurement(&vl53_dev, &ranging);
+        for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
+            // printf("no error\n");
+            if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
+                int mm = ranging.RangeData[i].RangeMilliMeter;
+                printf("obj %d: %d mm\n", i, mm);
             }
-            VL53LX_ClearInterruptAndStartMeasurement(Dev);
         }
     }
 }
