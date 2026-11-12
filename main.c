@@ -40,6 +40,13 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 
+#include "utility/printf.h"
+#include <stdio.h>
+
+#include "utility/uart.h"
+#include "devices/pixycam/pixycam.h"
+
+
 int main(void)
 {
     cy_rslt_t result;
@@ -51,8 +58,30 @@ int main(void)
         CY_ASSERT(0);
     }
 
+    Uart uart_ch2_0;
+    Uart_init(&uart_ch2_0, XMC_USIC2_CH0);
+
+    Pixy2 pixy2;
+    Pixy2_init(&pixy2, &uart_ch2_0);
+
     for (;;)
     {
+        // Try to send some data over.
+        // "Depending on the number of data bits configured, the lower significant bits will be extracted for transmission"
+        uint16_t write_bytes[4] = {0xae, 0xc1, 0x0e, 0x00};
+        for (const uint16_t *b = write_bytes; b < write_bytes + 4; ++b) {
+            printf("Sending over %02X\n", *b & 0xFF);
+            XMC_UART_CH_Transmit(XMC_USIC2_CH0, *b);
+        }
+
+        XMC_Delay(1000);
+
+        // Wait a second for the data to be sent over.
+        while (!XMC_USIC_CH_RXFIFO_IsEmpty(XMC_USIC2_CH0)) {
+            // Query the USIC FIFO for data
+            uint16_t byte = XMC_USIC_CH_RXFIFO_GetData(XMC_USIC2_CH0);
+            printf("Received (BE) 0x%02X 0x%02X\n", (byte >> 8) & 0xFF, byte & 0xFF);
+        }
     }
 }
 

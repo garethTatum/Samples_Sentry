@@ -41,9 +41,12 @@ extern "C" {
 #define ioss_0_port_0_pin_11_INPUT XMC_GPIO_MODE_INPUT_TRISTATE
 #define ioss_0_port_1_pin_4_INPUT XMC_GPIO_MODE_INPUT_TRISTATE
 #define ioss_0_port_1_pin_5_ALT XMC_GPIO_MODE_OUTPUT_ALT2
+#define ioss_0_port_5_pin_0_ALT XMC_GPIO_MODE_OUTPUT_ALT1
+#define ioss_0_port_5_pin_1_INPUT XMC_GPIO_MODE_INPUT_TRISTATE
 #define USIC0_CH0_DX0CR_DSEL_VALUE 1
 #define USIC1_CH0_DX0CR_DSEL_VALUE 1
 #define USIC1_CH0_DX1CR_DSEL_VALUE 0
+#define USIC2_CH0_DX0CR_DSEL_VALUE 0
 
 static inline void init_cycfg_routing(void) {}
 

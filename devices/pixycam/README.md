@@ -18,3 +18,18 @@ This webpage contains useful information about how to configure the PixyCam to l
 
 ## UART Message Format
 [Here is the link](https://docs.pixycam.com/wiki/doku.php?id=wiki:v2:porting_guide)
+
+## XMC4700 Settings for the Pixy2
+### UART Settings
+
+#### Pins
+- **Pixy Pin 6 (GND) --> XMC4700 GND**
+- **Pixy Pin 2 (5V)  --> XMC4700 VDD5**
+- **Pixy Pin 1 (UART Rx) --> XMC4700 6.4 (UART Tx)**
+- **Pixy Pin 4 (UART Tx) --> XMC4700 6.3 (UART Rx)**
+
+#### Device Configurator Settings
+- USIC2_CH0
+    - Baud: 115200
+    - RX (connects to Pixy TX) = 5.1
+    - TX (connects to Pixy RX) = 5.0

@@ -8,6 +8,7 @@
 #include "utility/uart.h"
 
 typedef struct Pixy2_t {
+    Uart *uart;
     uint8_t *buf;
     uint8_t *buf_payload;
     uint8_t type;
@@ -15,7 +16,7 @@ typedef struct Pixy2_t {
     bool cs;
 } Pixy2;
 
-void Pixy2_init(Pixy2 *pixy);
+void Pixy2_init(Pixy2 *pixy, Uart *uart);
 void Pixy2_destroy(Pixy2 *pixy);
 
 

@@ -50,9 +50,17 @@ extern "C" {
 #define usic_1_ch_0_DX0_INPUT USIC1_CH0_DX0CR_DSEL_VALUE
 #define usic_1_ch_0_DX1_INPUT USIC1_CH0_DX1CR_DSEL_VALUE
 #define usic_1_ch_0_SLAVE_ADDRESS 0U
+#define usic_2_ch_0_ENABLED 1U
+#define usic_2_ch_0_NUM 0U
+#define usic_2_ch_0_HW XMC_UART2_CH0
+#define usic_2_ch_0_DX0_INPUT USIC2_CH0_DX0CR_DSEL_VALUE
+#define usic_2_ch_0_RXFIFO_SIZE XMC_USIC_CH_FIFO_SIZE_32WORDS
+#define usic_2_ch_0_RXFIFO_DPTR 0
+#define usic_2_ch_0_RXFIFO_LIMIT 0
 
 extern const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config;
 extern const XMC_I2C_CH_CONFIG_t usic_1_ch_0_config;
+extern const XMC_UART_CH_CONFIG_t usic_2_ch_0_config;
 
 void init_cycfg_peripherals(void);
 
