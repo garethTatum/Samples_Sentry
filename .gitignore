@@ -13,6 +13,7 @@ libs/
 # Computer-specific file paths -- do not commit
 .mtbqueryapi
 mtb-example-xmc-empty-app.code-workspace
+__pycache__
 
 # Eclipse IDE for ModusToolbox files
 .metadata/
