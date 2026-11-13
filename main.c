@@ -40,6 +40,7 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 #include "vl53l4cx.h"
+#include "servo.h"
 #include <stdio.h>
 
 int _write(int file, char *ptr, int len)
@@ -57,6 +58,8 @@ int _write(int file, char *ptr, int len)
 static VL53LX_Dev_t           vl53_dev;        // static/global, the struct is large
 static VL53LX_MultiRangingData_t ranging;
 
+// static Servo_t  tof_servo;
+
 int main(void)
 {
     cy_rslt_t result;
@@ -68,8 +71,16 @@ int main(void)
         CY_ASSERT(0);
     }
 
+    // Initialize devices
     TOF_Init(&vl53_dev, 0x29);
+    // Servo_Init(&tof_servo, CCU42, CCU42_CC41, 49999, 1350, 5400);
 
+    // Servo_SetAngle(&tof_servo, 0);
+
+    int mm;
+    bool down = false;
+    uint16_t CR_val = 1350;
+    int i = 0;
     while (1) {
         // Test to make sure code is executing
         uint32_t input = XMC_GPIO_GetInput(CYBSP_USER_BTN_PORT, CYBSP_USER_BTN_PIN);
@@ -84,9 +95,30 @@ int main(void)
         for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
             // printf("no error\n");
             if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
-                int mm = ranging.RangeData[i].RangeMilliMeter;
+                mm = ranging.RangeData[i].RangeMilliMeter;
                 printf("obj %d: %d mm\n", i, mm);
             }
+        }
+        // XMC_Delay(500);
+        // XMC_CCU4_SLICE_GetLastCapturedTimerValue(CCU42_CC42, XMC_CCU4_SLICE_CAP_REG_SET_HIGH, &timer_val);
+        // timer_val &= 0xffff;
+        // printf("echo pulse = %i us, distance = %f inches\n", timer_val, (double) timer_val / 144.0);
+
+        XMC_Delay(500);
+        XMC_CCU4_SLICE_SetTimerCompareMatch(CCU42_CC41, CR_val);
+        XMC_CCU4_EnableShadowTransfer(CCU42, 0b10000);
+
+        if (down) {
+            CR_val = 5400 - 225*i;
+        }
+        else {
+            CR_val = 1350 + 225*i;
+        }
+        i = (i + 1);
+
+        if (i == 18) {
+            down = !down;
+            i = 0;
         }
     }
 }
