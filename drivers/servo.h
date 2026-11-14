@@ -16,4 +16,4 @@ void Servo_Init(Servo_t * servo, XMC_CCU4_MODULE_t * module, XMC_CCU4_SLICE_t * 
 uint8_t Servo_GetAngle(Servo_t * servo);
 
 // Set an integer angle [0, 180]
-void Servo_SetAngle(Servo_t * servo, uint8_t angle);
+void Servo_SetAngle(Servo_t * servo, uint16_t angle);

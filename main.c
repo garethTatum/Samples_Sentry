@@ -58,7 +58,7 @@ int _write(int file, char *ptr, int len)
 static VL53LX_Dev_t           vl53_dev;        // static/global, the struct is large
 static VL53LX_MultiRangingData_t ranging;
 
-// static Servo_t  tof_servo;
+static Servo_t  tof_servo;
 
 int main(void)
 {
@@ -73,9 +73,9 @@ int main(void)
 
     // Initialize devices
     TOF_Init(&vl53_dev, 0x29);
-    // Servo_Init(&tof_servo, CCU42, CCU42_CC41, 49999, 1350, 5400);
+    Servo_Init(&tof_servo, CCU42, CCU42_CC41, 49999, 1350, 5400);
 
-    // Servo_SetAngle(&tof_servo, 0);
+    Servo_SetAngle(&tof_servo, 1350);
 
     int mm;
     bool down = false;
@@ -104,9 +104,11 @@ int main(void)
         // timer_val &= 0xffff;
         // printf("echo pulse = %i us, distance = %f inches\n", timer_val, (double) timer_val / 144.0);
 
-        XMC_Delay(500);
-        XMC_CCU4_SLICE_SetTimerCompareMatch(CCU42_CC41, CR_val);
-        XMC_CCU4_EnableShadowTransfer(CCU42, 0b10000);
+        XMC_Delay(100);
+        // XMC_CCU4_SLICE_SetTimerCompareMatch(CCU42_CC41, CR_val);
+        // XMC_CCU4_EnableShadowTransfer(CCU42, 0b10000);
+
+        Servo_SetAngle(&tof_servo, CR_val);
 
         if (down) {
             CR_val = 5400 - 225*i;
