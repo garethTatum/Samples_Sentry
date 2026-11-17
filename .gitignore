@@ -24,6 +24,7 @@ mtb-example-xmc-empty-app.code-workspace
 
 # ModusToolbox Configurator generated code
 # GeneratedSource/
+bsps/TARGET_APP_KIT_XMC47_RELAX_V1/config/design.modus.lock
 
 # ModusToolbox build system output
 build/
