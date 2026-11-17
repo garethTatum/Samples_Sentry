@@ -28,7 +28,7 @@
 
 #include "cycfg_peripherals.h"
 
-const XMC_CCU4_SLICE_COMPARE_CONFIG_t ccu4_2_ch_1_compare_config =
+const XMC_CCU4_SLICE_COMPARE_CONFIG_t ccu4_1_ch_1_compare_config =
 {
     .timer_mode = XMC_CCU4_SLICE_TIMER_COUNT_MODE_EA,
     .monoshot = XMC_CCU4_SLICE_TIMER_REPEAT_MODE_REPEAT,
@@ -43,19 +43,19 @@ const XMC_CCU4_SLICE_COMPARE_CONFIG_t ccu4_2_ch_1_compare_config =
     .passive_level = XMC_CCU4_SLICE_OUTPUT_PASSIVE_LEVEL_HIGH,
     .timer_concatenation = false,
 };
-const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_2_ch_1_event0_config =
+const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event0_config =
 {
     .edge = XMC_CCU4_SLICE_EVENT_EDGE_SENSITIVITY_NONE,
     .level = XMC_CCU4_SLICE_EVENT_LEVEL_SENSITIVITY_ACTIVE_HIGH,
     .duration = XMC_CCU4_SLICE_EVENT_FILTER_DISABLED,
 };
-const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_2_ch_1_event1_config =
+const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event1_config =
 {
     .edge = XMC_CCU4_SLICE_EVENT_EDGE_SENSITIVITY_NONE,
     .level = XMC_CCU4_SLICE_EVENT_LEVEL_SENSITIVITY_ACTIVE_HIGH,
     .duration = XMC_CCU4_SLICE_EVENT_FILTER_DISABLED,
 };
-const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_2_ch_1_event2_config =
+const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event2_config =
 {
     .edge = XMC_CCU4_SLICE_EVENT_EDGE_SENSITIVITY_NONE,
     .level = XMC_CCU4_SLICE_EVENT_LEVEL_SENSITIVITY_ACTIVE_HIGH,
@@ -80,22 +80,22 @@ const XMC_I2C_CH_CONFIG_t usic_1_ch_0_config =
 
 void init_cycfg_peripherals(void)
 {
-    XMC_CCU4_Init(ccu4_2_HW, XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR);
-    XMC_CCU4_StartPrescaler(ccu4_2_HW);
-    XMC_CCU4_SLICE_CompareInit(ccu4_2_ch_1_HW, &ccu4_2_ch_1_compare_config);
-    XMC_CCU4_SLICE_SetTimerCompareMatch(ccu4_2_ch_1_HW, 0U);
-    XMC_CCU4_SLICE_SetTimerPeriodMatch(ccu4_2_ch_1_HW, 44999U);
-    XMC_CCU4_SetMultiChannelShadowTransferMode(ccu4_2_HW, XMC_CCU4_MULTI_CHANNEL_SHADOW_TRANSFER_SW_SLICE1);
-    XMC_CCU4_EnableShadowTransfer(ccu4_2_HW,
+    XMC_CCU4_Init(ccu4_1_HW, XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR);
+    XMC_CCU4_StartPrescaler(ccu4_1_HW);
+    XMC_CCU4_SLICE_CompareInit(ccu4_1_ch_1_HW, &ccu4_1_ch_1_compare_config);
+    XMC_CCU4_SLICE_SetTimerCompareMatch(ccu4_1_ch_1_HW, 0U);
+    XMC_CCU4_SLICE_SetTimerPeriodMatch(ccu4_1_ch_1_HW, 44999U);
+    XMC_CCU4_SetMultiChannelShadowTransferMode(ccu4_1_HW, XMC_CCU4_MULTI_CHANNEL_SHADOW_TRANSFER_SW_SLICE1);
+    XMC_CCU4_EnableShadowTransfer(ccu4_1_HW,
         XMC_CCU4_SHADOW_TRANSFER_SLICE_1 |
         XMC_CCU4_SHADOW_TRANSFER_DITHER_SLICE_1 |
         XMC_CCU4_SHADOW_TRANSFER_PRESCALER_SLICE_1 );
-    XMC_CCU4_SLICE_ConfigureEvent(ccu4_2_ch_1_HW, XMC_CCU4_SLICE_EVENT_0, &ccu4_2_ch_1_event0_config);
-    XMC_CCU4_SLICE_ConfigureEvent(ccu4_2_ch_1_HW, XMC_CCU4_SLICE_EVENT_1, &ccu4_2_ch_1_event1_config);
-    XMC_CCU4_SLICE_ConfigureEvent(ccu4_2_ch_1_HW, XMC_CCU4_SLICE_EVENT_2, &ccu4_2_ch_1_event2_config);
-    XMC_CCU4_EnableClock(ccu4_2_HW, ccu4_2_ch_1_NUM);
-    XMC_CCU4_SLICE_SetTimerValue(ccu4_2_ch_1_HW, 0U);
-    XMC_CCU4_SLICE_StartTimer(ccu4_2_ch_1_HW);
+    XMC_CCU4_SLICE_ConfigureEvent(ccu4_1_ch_1_HW, XMC_CCU4_SLICE_EVENT_0, &ccu4_1_ch_1_event0_config);
+    XMC_CCU4_SLICE_ConfigureEvent(ccu4_1_ch_1_HW, XMC_CCU4_SLICE_EVENT_1, &ccu4_1_ch_1_event1_config);
+    XMC_CCU4_SLICE_ConfigureEvent(ccu4_1_ch_1_HW, XMC_CCU4_SLICE_EVENT_2, &ccu4_1_ch_1_event2_config);
+    XMC_CCU4_EnableClock(ccu4_1_HW, ccu4_1_ch_1_NUM);
+    XMC_CCU4_SLICE_SetTimerValue(ccu4_1_ch_1_HW, 0U);
+    XMC_CCU4_SLICE_StartTimer(ccu4_1_ch_1_HW);
     XMC_UART_CH_InitEx(CYBSP_DEBUG_UART_HW, &CYBSP_DEBUG_UART_config, false);
     XMC_UART_CH_SetInputSource(CYBSP_DEBUG_UART_HW, (XMC_UART_CH_INPUT_t)XMC_USIC_CH_INPUT_DX0, CYBSP_DEBUG_UART_DX0_INPUT);
     XMC_UART_CH_SetSamplePoint(CYBSP_DEBUG_UART_HW, 8U);

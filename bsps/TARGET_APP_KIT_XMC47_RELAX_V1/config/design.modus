@@ -68,11 +68,6 @@
                         <Alias value="CYBSP_ETH_TXD1"/>
                     </Aliases>
                 </Block>
-                <Block location="ioss[0].port[3].pin[5]">
-                    <Aliases>
-                        <Alias value="CYBSP_MMC_CMD"/>
-                    </Aliases>
-                </Block>
                 <Block location="ioss[0].port[3].pin[6]">
                     <Aliases>
                         <Alias value="CYBSP_MMC_CLK"/>
@@ -128,14 +123,14 @@
                         <Alias value="CYBSP_ETH_CRS"/>
                     </Aliases>
                 </Block>
-                <Personality template="xmc_ccu4_global" version="1.0" instance="ibhNoDDV_18">
-                    <Block location="ccu4[2]" locked="true"/>
+                <Personality template="xmc_ccu4_global" version="1.0" instance="hr0sxMOODig">
+                    <Block location="ccu4[1]" locked="true"/>
                     <Parameters>
                         <Param id="mc_shadow_tx_function" value="XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_ccu4" version="2.0" instance="NCJG6DfNSvk">
-                    <Block location="ccu4[2].ch[1]" locked="true"/>
+                <Personality template="xmc_ccu4" version="2.0" instance="rTqVct7PL-I">
+                    <Block location="ccu4[1].ch[1]" locked="true"/>
                     <Parameters>
                         <Param id="automatic_shadow_transfer_request_on_compare_write" value="false"/>
                         <Param id="automatic_shadow_transfer_request_on_dither_write" value="false"/>
@@ -286,8 +281,36 @@
                         <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_pin" version="1.0" instance="0GKqooD9NWs">
-                    <Block location="ioss[0].port[3].pin[13]" locked="true"/>
+                <Personality template="xmc_pin" version="1.0" instance="ggFTr-d4Q8M">
+                    <Block location="ioss[0].port[3].pin[5]" locked="true">
+                        <Aliases>
+                            <Alias value="CYBSP_MMC_CMD"/>
+                        </Aliases>
+                    </Block>
+                    <Parameters>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
+                        <Param id="input_mode" value="XMC_GPIO_MODE_INPUT_TRISTATE"/>
+                        <Param id="io_function" value="XMC_GPIO_INPUT_OUTPUT"/>
+                        <Param id="output_level" value="XMC_GPIO_OUTPUT_LEVEL_LOW"/>
+                        <Param id="output_mode" value="XMC_GPIO_MODE_OUTPUT_PUSH_PULL"/>
+                        <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="xmc_pin" version="1.0" instance="gxJJYN7DTnM">
+                    <Block location="ioss[0].port[3].pin[9]" locked="true"/>
+                    <Parameters>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
+                        <Param id="input_mode" value="XMC_GPIO_MODE_INPUT_TRISTATE"/>
+                        <Param id="io_function" value="XMC_GPIO_INPUT_OUTPUT"/>
+                        <Param id="output_level" value="XMC_GPIO_OUTPUT_LEVEL_LOW"/>
+                        <Param id="output_mode" value="XMC_GPIO_MODE_OUTPUT_PUSH_PULL"/>
+                        <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="xmc_pin" version="1.0" instance="3z75jIw0RE8">
+                    <Block location="ioss[0].port[3].pin[11]" locked="true"/>
                     <Parameters>
                         <Param id="inFlash" value="true"/>
                         <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
@@ -549,8 +572,8 @@
             </BlockConfig>
             <Netlist>
                 <Net>
-                    <Port name="ccu4[2].ch[1].out[0]"/>
-                    <Port name="ioss[0].port[3].pin[13].digital_out[0]"/>
+                    <Port name="ccu4[1].ch[1].out[0]"/>
+                    <Port name="ioss[0].port[3].pin[9].digital_out[0]"/>
                 </Net>
                 <Net>
                     <Port name="ioss[0].port[0].pin[5].digital_in[0]"/>

@@ -73,7 +73,7 @@ int main(void)
 
     // Initialize devices
     TOF_Init(&vl53_dev, 0x29);
-    Servo_Init(&tof_servo, CCU42, CCU42_CC41, 49999, 1350, 5400);
+    Servo_Init(&tof_servo, CCU41, CCU41_CC41, 44999, 1100, 5400);
 
     Servo_SetAngle(&tof_servo, 1350);
 
@@ -81,6 +81,8 @@ int main(void)
     bool down = false;
     uint16_t CR_val = 1350;
     int i = 0;
+    int min_distance = 6000; // Max rated distance of TOF
+    int min_angle = 0;
     while (1) {
         // Test to make sure code is executing
         uint32_t input = XMC_GPIO_GetInput(CYBSP_USER_BTN_PORT, CYBSP_USER_BTN_PIN);
@@ -96,31 +98,40 @@ int main(void)
             // printf("no error\n");
             if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
                 mm = ranging.RangeData[i].RangeMilliMeter;
-                printf("obj %d: %d mm\n", i, mm);
+                // printf("obj %d: %d mm\n", i, mm);
+                if (mm < min_distance) {
+                    min_distance = mm;
+                    min_angle = Servo_GetAngle(&tof_servo);
+                }
             }
         }
-        // XMC_Delay(500);
-        // XMC_CCU4_SLICE_GetLastCapturedTimerValue(CCU42_CC42, XMC_CCU4_SLICE_CAP_REG_SET_HIGH, &timer_val);
-        // timer_val &= 0xffff;
-        // printf("echo pulse = %i us, distance = %f inches\n", timer_val, (double) timer_val / 144.0);
 
         XMC_Delay(100);
-        // XMC_CCU4_SLICE_SetTimerCompareMatch(CCU42_CC41, CR_val);
-        // XMC_CCU4_EnableShadowTransfer(CCU42, 0b10000);
-
         Servo_SetAngle(&tof_servo, CR_val);
+        // printf("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
 
         if (down) {
-            CR_val = 5400 - 225*i;
+            // CR_val = 5400 - 225*i;
+            CR_val = 180 - 10*i;
         }
         else {
-            CR_val = 1350 + 225*i;
+            // CR_val = 1350 + 225*i;
+            CR_val = 10*i;
         }
         i = (i + 1);
 
         if (i == 18) {
             down = !down;
             i = 0;
+
+            // Quick and dirty, will fix later
+            if (min_distance != 6000) {
+                printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+            }
+            else {
+                printf("No target detected\n");
+            }
+            min_distance = 6000;
         }
     }
 }
