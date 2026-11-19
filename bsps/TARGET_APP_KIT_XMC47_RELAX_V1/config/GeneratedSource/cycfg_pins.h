@@ -37,36 +37,82 @@
 extern "C" {
 #endif /* defined(__cplusplus) */
 
-#define ioss_0_port_0_pin_5_ENABLED 1U
-#define ioss_0_port_0_pin_5_PORT XMC_GPIO_PORT0
-#define ioss_0_port_0_pin_5_PORT_NUM 0U
-#define ioss_0_port_0_pin_5_PIN 5U
-#ifndef ioss_0_port_0_pin_5_ALT
-    #define ioss_0_port_0_pin_5_ALT 0U
+#define ioss_0_port_0_pin_0_ENABLED 1U
+#define ioss_0_port_0_pin_0_PORT XMC_GPIO_PORT0
+#define ioss_0_port_0_pin_0_PORT_NUM 0U
+#define ioss_0_port_0_pin_0_PIN 0U
+#ifndef ioss_0_port_0_pin_0_INPUT
+    #define ioss_0_port_0_pin_0_INPUT 0U
 #endif
-#define ioss_0_port_0_pin_5_MODE (XMC_GPIO_MODE_OUTPUT_OPEN_DRAIN | ioss_0_port_0_pin_5_ALT)
-#ifndef ioss_0_port_0_pin_5_HWO
-    #define ioss_0_port_0_pin_5_HWO XMC_GPIO_HWCTRL_DISABLED
+#define ioss_0_port_0_pin_0_MODE (XMC_GPIO_MODE_INPUT_PULL_UP | ioss_0_port_0_pin_0_INPUT)
+#ifndef ioss_0_port_0_pin_0_HWO
+    #define ioss_0_port_0_pin_0_HWO XMC_GPIO_HWCTRL_DISABLED
 #endif
-#define ioss_0_port_0_pin_11_ENABLED 1U
-#define ioss_0_port_0_pin_11_PORT XMC_GPIO_PORT0
-#define ioss_0_port_0_pin_11_PORT_NUM 0U
-#define ioss_0_port_0_pin_11_PIN 11U
-#ifndef ioss_0_port_0_pin_11_ALT
-    #define ioss_0_port_0_pin_11_ALT 0U
+#define ioss_0_port_0_pin_1_ENABLED 1U
+#define ioss_0_port_0_pin_1_PORT XMC_GPIO_PORT0
+#define ioss_0_port_0_pin_1_PORT_NUM 0U
+#define ioss_0_port_0_pin_1_PIN 1U
+#ifndef ioss_0_port_0_pin_1_ALT
+    #define ioss_0_port_0_pin_1_ALT 0U
 #endif
-#define ioss_0_port_0_pin_11_MODE (XMC_GPIO_MODE_OUTPUT_OPEN_DRAIN | ioss_0_port_0_pin_11_ALT)
-#ifndef ioss_0_port_0_pin_11_HWO
-    #define ioss_0_port_0_pin_11_HWO XMC_GPIO_HWCTRL_DISABLED
+#define ioss_0_port_0_pin_1_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_0_pin_1_ALT)
+#ifndef ioss_0_port_0_pin_1_HWO
+    #define ioss_0_port_0_pin_1_HWO XMC_GPIO_HWCTRL_DISABLED
 #endif
+#define ioss_0_port_0_pin_9_ENABLED 1U
+#define ioss_0_port_0_pin_9_PORT XMC_GPIO_PORT0
+#define ioss_0_port_0_pin_9_PORT_NUM 0U
+#define ioss_0_port_0_pin_9_PIN 9U
+#ifndef ioss_0_port_0_pin_9_ALT
+    #define ioss_0_port_0_pin_9_ALT 0U
+#endif
+#define ioss_0_port_0_pin_9_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_0_pin_9_ALT)
+#ifndef ioss_0_port_0_pin_9_HWO
+    #define ioss_0_port_0_pin_9_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define ioss_0_port_0_pin_10_ENABLED 1U
+#define ioss_0_port_0_pin_10_PORT XMC_GPIO_PORT0
+#define ioss_0_port_0_pin_10_PORT_NUM 0U
+#define ioss_0_port_0_pin_10_PIN 10U
+#ifndef ioss_0_port_0_pin_10_ALT
+    #define ioss_0_port_0_pin_10_ALT 0U
+#endif
+#define ioss_0_port_0_pin_10_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_0_pin_10_ALT)
+#ifndef ioss_0_port_0_pin_10_HWO
+    #define ioss_0_port_0_pin_10_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define DC_ENABLED 1U
+#define DC_PORT XMC_GPIO_PORT0
+#define DC_PORT_NUM 0U
+#define DC_PIN 14U
+#ifndef ioss_0_port_0_pin_14_ALT
+    #define ioss_0_port_0_pin_14_ALT 0U
+#endif
+#define DC_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_0_pin_14_ALT)
+#ifndef ioss_0_port_0_pin_14_HWO
+    #define ioss_0_port_0_pin_14_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define DC_HWO ioss_0_port_0_pin_14_HWO
+#define reset_ENABLED 1U
+#define reset_PORT XMC_GPIO_PORT0
+#define reset_PORT_NUM 0U
+#define reset_PIN 15U
+#ifndef ioss_0_port_0_pin_15_ALT
+    #define ioss_0_port_0_pin_15_ALT 0U
+#endif
+#define reset_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_0_pin_15_ALT)
+#ifndef ioss_0_port_0_pin_15_HWO
+    #define ioss_0_port_0_pin_15_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define reset_HWO ioss_0_port_0_pin_15_HWO
 #define CYBSP_DEBUG_UART_RX_ENABLED 1U
 #define CYBSP_DEBUG_UART_RX_PORT XMC_GPIO_PORT1
 #define CYBSP_DEBUG_UART_RX_PORT_NUM 1U
 #define CYBSP_DEBUG_UART_RX_PIN 4U
-#ifndef ioss_0_port_1_pin_4_INPUT
-    #define ioss_0_port_1_pin_4_INPUT 0U
+#ifndef ioss_0_port_1_pin_4_ALT
+    #define ioss_0_port_1_pin_4_ALT 0U
 #endif
-#define CYBSP_DEBUG_UART_RX_MODE (XMC_GPIO_MODE_INPUT_TRISTATE | ioss_0_port_1_pin_4_INPUT)
+#define CYBSP_DEBUG_UART_RX_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_1_pin_4_ALT)
 #ifndef ioss_0_port_1_pin_4_HWO
     #define ioss_0_port_1_pin_4_HWO XMC_GPIO_HWCTRL_DISABLED
 #endif
@@ -122,12 +168,71 @@ extern "C" {
 #define CYBSP_ETH_TXD1_PORT XMC_GPIO_PORT2
 #define CYBSP_ETH_TXD1_PORT_NUM 2U
 #define CYBSP_ETH_TXD1_PIN 9U
+#define LCDCS_ENABLED 1U
+#define LCDCS_PORT XMC_GPIO_PORT3
+#define LCDCS_PORT_NUM 3U
+#define LCDCS_PIN 0U
+#ifndef ioss_0_port_3_pin_0_ALT
+    #define ioss_0_port_3_pin_0_ALT 0U
+#endif
+#define LCDCS_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_3_pin_0_ALT)
+#ifndef ioss_0_port_3_pin_0_HWO
+    #define ioss_0_port_3_pin_0_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define LCDCS_HWO ioss_0_port_3_pin_0_HWO
+#define ioss_0_port_3_pin_3_ENABLED 1U
+#define ioss_0_port_3_pin_3_PORT XMC_GPIO_PORT3
+#define ioss_0_port_3_pin_3_PORT_NUM 3U
+#define ioss_0_port_3_pin_3_PIN 3U
+#ifndef ioss_0_port_3_pin_3_ALT
+    #define ioss_0_port_3_pin_3_ALT 0U
+#endif
+#define ioss_0_port_3_pin_3_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_3_pin_3_ALT)
+#ifndef ioss_0_port_3_pin_3_HWO
+    #define ioss_0_port_3_pin_3_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define LCDDIN_ENABLED 1U
+#define LCDDIN_PORT XMC_GPIO_PORT3
+#define LCDDIN_PORT_NUM 3U
+#define LCDDIN_PIN 4U
+#ifndef ioss_0_port_3_pin_4_ALT
+    #define ioss_0_port_3_pin_4_ALT 0U
+#endif
+#define LCDDIN_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_3_pin_4_ALT)
+#ifndef ioss_0_port_3_pin_4_HWO
+    #define ioss_0_port_3_pin_4_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define LCDDIN_HWO ioss_0_port_3_pin_4_HWO
 #define CYBSP_MMC_CMD_PORT XMC_GPIO_PORT3
 #define CYBSP_MMC_CMD_PORT_NUM 3U
 #define CYBSP_MMC_CMD_PIN 5U
-#define CYBSP_MMC_CLK_PORT XMC_GPIO_PORT3
-#define CYBSP_MMC_CLK_PORT_NUM 3U
-#define CYBSP_MMC_CLK_PIN 6U
+#define LCDSCLK2_PORT XMC_GPIO_PORT3
+#define LCDSCLK2_PORT_NUM 3U
+#define LCDSCLK2_PIN 6U
+#define LCDDOUT_ENABLED 1U
+#define LCDDOUT_PORT XMC_GPIO_PORT3
+#define LCDDOUT_PORT_NUM 3U
+#define LCDDOUT_PIN 11U
+#ifndef ioss_0_port_3_pin_11_ALT
+    #define ioss_0_port_3_pin_11_ALT 0U
+#endif
+#define LCDDOUT_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_3_pin_11_ALT)
+#ifndef ioss_0_port_3_pin_11_HWO
+    #define ioss_0_port_3_pin_11_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define LCDDOUT_HWO ioss_0_port_3_pin_11_HWO
+#define LCDSCLK_ENABLED 1U
+#define LCDSCLK_PORT XMC_GPIO_PORT3
+#define LCDSCLK_PORT_NUM 3U
+#define LCDSCLK_PIN 13U
+#ifndef ioss_0_port_3_pin_13_ALT
+    #define ioss_0_port_3_pin_13_ALT 0U
+#endif
+#define LCDSCLK_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_3_pin_13_ALT)
+#ifndef ioss_0_port_3_pin_13_HWO
+    #define ioss_0_port_3_pin_13_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define LCDSCLK_HWO ioss_0_port_3_pin_13_HWO
 #define CYBSP_MMC_DAT3_PORT XMC_GPIO_PORT4
 #define CYBSP_MMC_DAT3_PORT_NUM 4U
 #define CYBSP_MMC_DAT3_PIN 0U
@@ -219,10 +324,19 @@ extern "C" {
 #define CYBSP_USER_BTN_HWO ioss_0_port_15_pin_13_HWO
 #define CYBSP_USER_BTN1_HWO CYBSP_USER_BTN_HWO
 
-extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_5_config;
-extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_11_config;
+extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_0_config;
+extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_1_config;
+extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_9_config;
+extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_10_config;
+extern const XMC_GPIO_CONFIG_t DC_config;
+extern const XMC_GPIO_CONFIG_t reset_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_RX_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_TX_config;
+extern const XMC_GPIO_CONFIG_t LCDCS_config;
+extern const XMC_GPIO_CONFIG_t ioss_0_port_3_pin_3_config;
+extern const XMC_GPIO_CONFIG_t LCDDIN_config;
+extern const XMC_GPIO_CONFIG_t LCDDOUT_config;
+extern const XMC_GPIO_CONFIG_t LCDSCLK_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_USER_LED2_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_USER_LED_config;
 

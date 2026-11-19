@@ -7,7 +7,7 @@
 #
 ################################################################################
 # \copyright
-# Copyright 2018-2023, Cypress Semiconductor Corporation (an Infineon company)
+# Copyright 2022-2023, Cypress Semiconductor Corporation (an Infineon company)
 # SPDX-License-Identifier: Apache-2.0
 # 
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -42,7 +42,7 @@ TARGET=APP_KIT_XMC47_RELAX_V1
 #
 # If APPNAME is edited, ensure to update or regenerate launch
 # configurations for your IDE.
-APPNAME=mtb-example-xmc-empty-app
+APPNAME=mtb-example-xmc-spi-master
 
 # Name of toolchain to use. Options include:
 #
@@ -121,7 +121,7 @@ CXXFLAGS=
 ASFLAGS=
 
 # Additional / custom linker flags.
-LDFLAGS=
+LDFLAGS=--specs=nosys.specs
 
 # Additional / custom libraries to link in to the application.
 LDLIBS=

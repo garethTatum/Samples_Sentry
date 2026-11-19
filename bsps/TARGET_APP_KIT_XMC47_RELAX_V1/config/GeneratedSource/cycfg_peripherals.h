@@ -32,7 +32,7 @@
 #include "cycfg_notices.h"
 #include "cycfg_routing.h"
 #include "xmc_uart.h"
-#include "xmc_i2c.h"
+#include "xmc_spi.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -44,15 +44,18 @@ extern "C" {
 #define CYBSP_DEBUG_UART_DX0_INPUT USIC0_CH0_DX0CR_DSEL_VALUE
 #define CYBSP_DEBUG_UART_RECEIVE_EVENT_HANDLER USIC0_0_IRQHandler
 #define CYBSP_DEBUG_UART_RECEIVE_EVENT_IRQN USIC0_0_IRQn
-#define usic_1_ch_0_ENABLED 1U
-#define usic_1_ch_0_NUM 0U
-#define usic_1_ch_0_HW XMC_I2C1_CH0
-#define usic_1_ch_0_DX0_INPUT USIC1_CH0_DX0CR_DSEL_VALUE
-#define usic_1_ch_0_DX1_INPUT USIC1_CH0_DX1CR_DSEL_VALUE
-#define usic_1_ch_0_SLAVE_ADDRESS 0U
+#define SPI0_ENABLED 1U
+#define SPI0_NUM 1U
+#define SPI0_HW XMC_SPI1_CH1
+#define SPI0_SS_0_CHANNEL XMC_SPI_CH_SLAVE_SELECT_0
+#define usic_2_ch_1_ENABLED 1U
+#define usic_2_ch_1_NUM 1U
+#define usic_2_ch_1_HW XMC_SPI2_CH1
+#define usic_2_ch_1_SS_0_CHANNEL XMC_SPI_CH_SLAVE_SELECT_0
 
 extern const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config;
-extern const XMC_I2C_CH_CONFIG_t usic_1_ch_0_config;
+extern const XMC_SPI_CH_CONFIG_t SPI0_config;
+extern const XMC_SPI_CH_CONFIG_t usic_2_ch_1_config;
 
 void init_cycfg_peripherals(void);
 

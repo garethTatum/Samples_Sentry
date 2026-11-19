@@ -38,11 +38,19 @@ const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config =
     .oversampling = 16U,
     .parity_mode = XMC_USIC_CH_PARITY_MODE_NONE,
 };
-const XMC_I2C_CH_CONFIG_t usic_1_ch_0_config =
+const XMC_SPI_CH_CONFIG_t SPI0_config =
 {
-    .baudrate = 400000U,
-    .normal_divider_mode = false,
-    .address = usic_1_ch_0_SLAVE_ADDRESS,
+    .baudrate = 250000U,
+    .bus_mode = XMC_SPI_CH_BUS_MODE_MASTER,
+    .selo_inversion = XMC_SPI_CH_SLAVE_SEL_SAME_AS_MSLS,
+    .parity_mode = XMC_USIC_CH_PARITY_MODE_NONE,
+};
+const XMC_SPI_CH_CONFIG_t usic_2_ch_1_config =
+{
+    .baudrate = 30023437U,
+    .bus_mode = XMC_SPI_CH_BUS_MODE_MASTER,
+    .selo_inversion = XMC_SPI_CH_SLAVE_SEL_SAME_AS_MSLS,
+    .parity_mode = XMC_USIC_CH_PARITY_MODE_NONE,
 };
 
 void init_cycfg_peripherals(void)
@@ -55,10 +63,36 @@ void init_cycfg_peripherals(void)
     XMC_USIC_CH_SetInterruptNodePointer(CYBSP_DEBUG_UART_HW, XMC_USIC_CH_INTERRUPT_NODE_POINTER_RECEIVE, 0U);
     XMC_UART_CH_EnableEvent(CYBSP_DEBUG_UART_HW, XMC_UART_CH_EVENT_STANDARD_RECEIVE);
     XMC_UART_CH_Start(CYBSP_DEBUG_UART_HW);
-    XMC_I2C_CH_InitEx(usic_1_ch_0_HW, &usic_1_ch_0_config, true);
-    XMC_I2C_CH_SetInputSource(usic_1_ch_0_HW, XMC_I2C_CH_INPUT_SDA, usic_1_ch_0_DX0_INPUT);
-    XMC_I2C_CH_SetInputSource(usic_1_ch_0_HW, XMC_I2C_CH_INPUT_SCL, usic_1_ch_0_DX1_INPUT);
-    XMC_USIC_CH_SetFractionalDivider(usic_1_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL, 639U);
-    XMC_USIC_CH_SetBaudrateDivider(usic_1_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 8U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 24U);
-    XMC_I2C_CH_Start(usic_1_ch_0_HW);
+    XMC_SPI_CH_InitEx(SPI0_HW, &SPI0_config, true);
+    XMC_SPI_CH_SetBitOrderLsbFirst(SPI0_HW);
+    XMC_SPI_CH_SetWordLength(SPI0_HW, 8U);
+    XMC_SPI_CH_SetFrameLength(SPI0_HW, 8U);
+    XMC_SPI_CH_SetTransmitMode(SPI0_HW, XMC_SPI_CH_MODE_STANDARD);
+    XMC_SPI_CH_SetInputSource(SPI0_HW, XMC_SPI_CH_INPUT_DIN0, USIC1_CH1_DX0CR_DSEL_VALUE);
+    XMC_USIC_CH_SetFractionalDivider(SPI0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_NORMAL, 1023U);
+    XMC_USIC_CH_SetBaudrateDivider(SPI0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 288U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 1U);
+    XMC_SPI_CH_DisableFEM(SPI0_HW);
+    XMC_SPI_CH_ConfigureShiftClockOutput(SPI0_HW, XMC_SPI_CH_BRG_SHIFT_CLOCK_PASSIVE_LEVEL_1_DELAY_DISABLED, XMC_SPI_CH_BRG_SHIFT_CLOCK_OUTPUT_SCLK);
+    XMC_SPI_CH_DisableSlaveSelect(SPI0_HW);
+    XMC_SPI_CH_SetSlaveSelectPolarity(SPI0_HW, XMC_SPI_CH_SLAVE_SEL_SAME_AS_MSLS);
+    XMC_SPI_CH_DisableSlaveSelectCodedMode(SPI0_HW);
+    XMC_SPI_CH_SetSlaveSelectDelay(SPI0_HW, 2);
+    XMC_USIC_CH_DisableDelayCompensation(SPI0_HW);
+    XMC_SPI_CH_Start(SPI0_HW);
+    XMC_SPI_CH_InitEx(usic_2_ch_1_HW, &usic_2_ch_1_config, true);
+    XMC_SPI_CH_SetBitOrderMsbFirst(usic_2_ch_1_HW);
+    XMC_SPI_CH_SetWordLength(usic_2_ch_1_HW, 8U);
+    XMC_SPI_CH_SetFrameLength(usic_2_ch_1_HW, 64U);
+    XMC_SPI_CH_SetTransmitMode(usic_2_ch_1_HW, XMC_SPI_CH_MODE_STANDARD);
+    XMC_SPI_CH_SetInputSource(usic_2_ch_1_HW, XMC_SPI_CH_INPUT_DIN0, USIC2_CH1_DX0CR_DSEL_VALUE);
+    XMC_USIC_CH_SetFractionalDivider(usic_2_ch_1_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_NORMAL, 426U);
+    XMC_USIC_CH_SetBaudrateDivider(usic_2_ch_1_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 1U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 1U);
+    XMC_SPI_CH_DisableFEM(usic_2_ch_1_HW);
+    XMC_SPI_CH_ConfigureShiftClockOutput(usic_2_ch_1_HW, XMC_SPI_CH_BRG_SHIFT_CLOCK_PASSIVE_LEVEL_0_DELAY_ENABLED, XMC_SPI_CH_BRG_SHIFT_CLOCK_OUTPUT_SCLK);
+    XMC_SPI_CH_DisableSlaveSelect(usic_2_ch_1_HW);
+    XMC_SPI_CH_SetSlaveSelectPolarity(usic_2_ch_1_HW, XMC_SPI_CH_SLAVE_SEL_SAME_AS_MSLS);
+    XMC_SPI_CH_DisableSlaveSelectCodedMode(usic_2_ch_1_HW);
+    XMC_SPI_CH_SetSlaveSelectDelay(usic_2_ch_1_HW, 2);
+    XMC_USIC_CH_DisableDelayCompensation(usic_2_ch_1_HW);
+    XMC_SPI_CH_Start(usic_2_ch_1_HW);
 }
