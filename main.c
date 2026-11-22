@@ -88,6 +88,7 @@ int main(void)
         uint32_t input = XMC_GPIO_GetInput(CYBSP_USER_BTN_PORT, CYBSP_USER_BTN_PIN);
         if (input == 0) {
             XMC_GPIO_SetOutputHigh(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
+            TOF_Reset(&vl53_dev);
         }
         else {
             XMC_GPIO_SetOutputLow(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
@@ -97,6 +98,7 @@ int main(void)
         if (e != VL53LX_ERROR_NONE) {
             printf("Error: %d\n", e);
             printf("SDA=%d SCL=%d\n", XMC_GPIO_GetInput(XMC_GPIO_PORT0, 5), XMC_GPIO_GetInput(XMC_GPIO_PORT0, 11));
+            TOF_Reset(&vl53_dev); // Reset the ToF because otherwise it keeps outputting stale data
         }
         for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
             // printf("no error\n");
