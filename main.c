@@ -93,7 +93,11 @@ int main(void)
             XMC_GPIO_SetOutputLow(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
         }
 
-        TOF_TakeMeasurement(&vl53_dev, &ranging);
+        VL53LX_Error e = TOF_TakeMeasurement(&vl53_dev, &ranging);
+        if (e != VL53LX_ERROR_NONE) {
+            printf("Error: %d\n", e);
+            printf("SDA=%d SCL=%d\n", XMC_GPIO_GetInput(XMC_GPIO_PORT0, 5), XMC_GPIO_GetInput(XMC_GPIO_PORT0, 11));
+        }
         for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
             // printf("no error\n");
             if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
@@ -125,13 +129,15 @@ int main(void)
             i = 0;
 
             // Quick and dirty, will fix later
-            if (min_distance != 6000) {
-                printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+            if (down) { // every other pass
+                if (min_distance != 6000) {
+                    printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+                }
+                else {
+                    printf("No target detected\n");
+                }
+                min_distance = 6000;
             }
-            else {
-                printf("No target detected\n");
-            }
-            min_distance = 6000;
         }
     }
 }
