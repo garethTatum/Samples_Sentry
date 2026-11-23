@@ -37,28 +37,6 @@
 extern "C" {
 #endif /* defined(__cplusplus) */
 
-#define ioss_0_port_0_pin_5_ENABLED 1U
-#define ioss_0_port_0_pin_5_PORT XMC_GPIO_PORT0
-#define ioss_0_port_0_pin_5_PORT_NUM 0U
-#define ioss_0_port_0_pin_5_PIN 5U
-#ifndef ioss_0_port_0_pin_5_ALT
-    #define ioss_0_port_0_pin_5_ALT 0U
-#endif
-#define ioss_0_port_0_pin_5_MODE (XMC_GPIO_MODE_OUTPUT_OPEN_DRAIN | ioss_0_port_0_pin_5_ALT)
-#ifndef ioss_0_port_0_pin_5_HWO
-    #define ioss_0_port_0_pin_5_HWO XMC_GPIO_HWCTRL_DISABLED
-#endif
-#define ioss_0_port_0_pin_11_ENABLED 1U
-#define ioss_0_port_0_pin_11_PORT XMC_GPIO_PORT0
-#define ioss_0_port_0_pin_11_PORT_NUM 0U
-#define ioss_0_port_0_pin_11_PIN 11U
-#ifndef ioss_0_port_0_pin_11_ALT
-    #define ioss_0_port_0_pin_11_ALT 0U
-#endif
-#define ioss_0_port_0_pin_11_MODE (XMC_GPIO_MODE_OUTPUT_OPEN_DRAIN | ioss_0_port_0_pin_11_ALT)
-#ifndef ioss_0_port_0_pin_11_HWO
-    #define ioss_0_port_0_pin_11_HWO XMC_GPIO_HWCTRL_DISABLED
-#endif
 #define CYBSP_DEBUG_UART_RX_ENABLED 1U
 #define CYBSP_DEBUG_UART_RX_PORT XMC_GPIO_PORT1
 #define CYBSP_DEBUG_UART_RX_PORT_NUM 1U
@@ -252,8 +230,6 @@ extern "C" {
 #define CYBSP_USER_BTN_HWO ioss_0_port_15_pin_13_HWO
 #define CYBSP_USER_BTN1_HWO CYBSP_USER_BTN_HWO
 
-extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_5_config;
-extern const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_11_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_RX_config;
 extern const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_TX_config;
 extern const XMC_GPIO_CONFIG_t ioss_0_port_3_pin_13_config;

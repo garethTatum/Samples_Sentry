@@ -38,15 +38,9 @@ const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config =
     .oversampling = 16U,
     .parity_mode = XMC_USIC_CH_PARITY_MODE_NONE,
 };
-const XMC_I2C_CH_CONFIG_t usic_1_ch_0_config =
-{
-    .baudrate = 400000U,
-    .normal_divider_mode = false,
-    .address = usic_1_ch_0_SLAVE_ADDRESS,
-};
 const XMC_UART_CH_CONFIG_t usic_2_ch_0_config =
 {
-    .baudrate = 115200UL,
+    .baudrate = 230400UL,
     .normal_divider_mode = false,
     .data_bits = 8U,
     .frame_length = 8U,
@@ -65,17 +59,11 @@ void init_cycfg_peripherals(void)
     XMC_USIC_CH_SetInterruptNodePointer(CYBSP_DEBUG_UART_HW, XMC_USIC_CH_INTERRUPT_NODE_POINTER_RECEIVE, 0U);
     XMC_UART_CH_EnableEvent(CYBSP_DEBUG_UART_HW, XMC_UART_CH_EVENT_STANDARD_RECEIVE);
     XMC_UART_CH_Start(CYBSP_DEBUG_UART_HW);
-    XMC_I2C_CH_InitEx(usic_1_ch_0_HW, &usic_1_ch_0_config, true);
-    XMC_I2C_CH_SetInputSource(usic_1_ch_0_HW, XMC_I2C_CH_INPUT_SDA, usic_1_ch_0_DX0_INPUT);
-    XMC_I2C_CH_SetInputSource(usic_1_ch_0_HW, XMC_I2C_CH_INPUT_SCL, usic_1_ch_0_DX1_INPUT);
-    XMC_USIC_CH_SetFractionalDivider(usic_1_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL, 639U);
-    XMC_USIC_CH_SetBaudrateDivider(usic_1_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 8U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 24U);
-    XMC_I2C_CH_Start(usic_1_ch_0_HW);
     XMC_UART_CH_InitEx(usic_2_ch_0_HW, &usic_2_ch_0_config, false);
     XMC_UART_CH_SetInputSource(usic_2_ch_0_HW, (XMC_UART_CH_INPUT_t)XMC_USIC_CH_INPUT_DX0, usic_2_ch_0_DX0_INPUT);
     XMC_UART_CH_SetSamplePoint(usic_2_ch_0_HW, 8U);
-    XMC_USIC_CH_SetFractionalDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL, 851U);
-    XMC_USIC_CH_SetBaudrateDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 64U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 15U);
+    XMC_USIC_CH_SetFractionalDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL, 969U);
+    XMC_USIC_CH_SetBaudrateDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 36U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 15U);
     XMC_USIC_CH_RXFIFO_Configure(usic_2_ch_0_HW, usic_2_ch_0_RXFIFO_DPTR, usic_2_ch_0_RXFIFO_SIZE, usic_2_ch_0_RXFIFO_LIMIT);
     XMC_UART_CH_Start(usic_2_ch_0_HW);
 }

@@ -74,14 +74,17 @@ int main(void)
             XMC_UART_CH_Transmit(XMC_USIC2_CH0, *b);
         }
 
-        XMC_Delay(1000);
-
+        XMC_Delay(10);
         // Wait a second for the data to be sent over.
         while (!XMC_USIC_CH_RXFIFO_IsEmpty(XMC_USIC2_CH0)) {
             // Query the USIC FIFO for data
             uint16_t byte = XMC_USIC_CH_RXFIFO_GetData(XMC_USIC2_CH0);
             printf("Received (BE) 0x%02X 0x%02X\n", (byte >> 8) & 0xFF, byte & 0xFF);
         }
+        
+        XMC_Delay(400);
+        printf("\033[2J\033[H");
+
     }
 }
 

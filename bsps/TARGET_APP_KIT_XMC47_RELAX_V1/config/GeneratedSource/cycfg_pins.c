@@ -28,16 +28,6 @@
 
 #include "cycfg_pins.h"
 
-const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_5_config =
-{
-    .mode = (XMC_GPIO_MODE_t)ioss_0_port_0_pin_5_MODE,
-    .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
-};
-const XMC_GPIO_CONFIG_t ioss_0_port_0_pin_11_config =
-{
-    .mode = (XMC_GPIO_MODE_t)ioss_0_port_0_pin_11_MODE,
-    .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
-};
 const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_RX_config =
 {
     .mode = (XMC_GPIO_MODE_t)CYBSP_DEBUG_UART_RX_MODE,
@@ -82,10 +72,6 @@ const XMC_GPIO_CONFIG_t CYBSP_USER_BTN_config =
 
 void init_cycfg_pins(void)
 {
-    XMC_GPIO_Init(ioss_0_port_0_pin_5_PORT, ioss_0_port_0_pin_5_PIN, &ioss_0_port_0_pin_5_config);
-    XMC_GPIO_SetHardwareControl(ioss_0_port_0_pin_5_PORT, ioss_0_port_0_pin_5_PIN, ioss_0_port_0_pin_5_HWO);
-    XMC_GPIO_Init(ioss_0_port_0_pin_11_PORT, ioss_0_port_0_pin_11_PIN, &ioss_0_port_0_pin_11_config);
-    XMC_GPIO_SetHardwareControl(ioss_0_port_0_pin_11_PORT, ioss_0_port_0_pin_11_PIN, ioss_0_port_0_pin_11_HWO);
     XMC_GPIO_Init(CYBSP_DEBUG_UART_RX_PORT, CYBSP_DEBUG_UART_RX_PIN, &CYBSP_DEBUG_UART_RX_config);
     XMC_GPIO_SetHardwareControl(CYBSP_DEBUG_UART_RX_PORT, CYBSP_DEBUG_UART_RX_PIN, CYBSP_DEBUG_UART_RX_HWO);
     XMC_GPIO_Init(CYBSP_DEBUG_UART_TX_PORT, CYBSP_DEBUG_UART_TX_PIN, &CYBSP_DEBUG_UART_TX_config);

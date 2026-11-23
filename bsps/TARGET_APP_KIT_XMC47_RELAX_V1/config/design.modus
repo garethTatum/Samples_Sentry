@@ -128,30 +128,6 @@
                         <Alias value="CYBSP_ETH_CRS"/>
                     </Aliases>
                 </Block>
-                <Personality template="xmc_pin" version="1.0" instance="7ciSfdpiC2s">
-                    <Block location="ioss[0].port[0].pin[5]" locked="true"/>
-                    <Parameters>
-                        <Param id="inFlash" value="true"/>
-                        <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
-                        <Param id="input_mode" value="XMC_GPIO_MODE_INPUT_TRISTATE"/>
-                        <Param id="io_function" value="XMC_GPIO_INPUT_OUTPUT"/>
-                        <Param id="output_level" value="XMC_GPIO_OUTPUT_LEVEL_LOW"/>
-                        <Param id="output_mode" value="XMC_GPIO_MODE_OUTPUT_OPEN_DRAIN"/>
-                        <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
-                    </Parameters>
-                </Personality>
-                <Personality template="xmc_pin" version="1.0" instance="Hpp65i1u4IU">
-                    <Block location="ioss[0].port[0].pin[11]" locked="true"/>
-                    <Parameters>
-                        <Param id="inFlash" value="true"/>
-                        <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
-                        <Param id="input_mode" value="XMC_GPIO_MODE_INPUT_TRISTATE"/>
-                        <Param id="io_function" value="XMC_GPIO_INPUT_OUTPUT"/>
-                        <Param id="output_level" value="XMC_GPIO_OUTPUT_LEVEL_LOW"/>
-                        <Param id="output_mode" value="XMC_GPIO_MODE_OUTPUT_OPEN_DRAIN"/>
-                        <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
-                    </Parameters>
-                </Personality>
                 <Personality template="xmc_pin" version="1.0" instance="g0GwSWJDyDc">
                     <Block location="ioss[0].port[1].pin[4]" locked="true">
                         <Aliases>
@@ -414,66 +390,12 @@
                         <Param id="inFlash" value="true"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_i2c" version="1.0" instance="G82s1B82VoI">
-                    <Block location="usic[1].ch[0]" locked="true"/>
-                    <Parameters>
-                        <Param id="AckEvent" value="false"/>
-                        <Param id="AlternativeInterrupt" value="false"/>
-                        <Param id="AlternativeInterruptSRSel" value="0"/>
-                        <Param id="ArbitrationLostEvent" value="false"/>
-                        <Param id="BusSpeed" value="400"/>
-                        <Param id="ClockDividerMode" value="XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL"/>
-                        <Param id="DataLostInterrupt" value="false"/>
-                        <Param id="HwTransferGatingEnabled" value="false"/>
-                        <Param id="HwTransferGatingLogic" value="XMC_USIC_CH_START_TRANSMISION_ON_TDV_DX2S_0"/>
-                        <Param id="HwTransferTriggerEdge" value="XMC_USIC_CH_INPUT_COMBINATION_MODE_RISING_EDGE"/>
-                        <Param id="HwTransferTriggerEnabled" value="false"/>
-                        <Param id="ModeUser" value="I2C_MASTER"/>
-                        <Param id="NackEvent" value="false"/>
-                        <Param id="PosErrorEvent" value="false"/>
-                        <Param id="ProtocolEventSRSel" value="0"/>
-                        <Param id="ReceiveBufferErrorEvent" value="false"/>
-                        <Param id="ReceiveBufferErrorEventSRSel" value="0"/>
-                        <Param id="ReceiverInterrupt" value="false"/>
-                        <Param id="ReceiverInterruptSRSel" value="0"/>
-                        <Param id="ReceiverStartInterrupt" value="false"/>
-                        <Param id="RepetedStartDetectionEvent" value="false"/>
-                        <Param id="RxFIFOPointer" value="0"/>
-                        <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_DISABLED"/>
-                        <Param id="ShowSystemRelatedOutputs" value="false"/>
-                        <Param id="SlaveAddress10b" value="0"/>
-                        <Param id="SlaveAddress7b" value="0"/>
-                        <Param id="SlaveAddressType" value="ADDRESS_7B"/>
-                        <Param id="SlaveBaudRate" value="SLAVE_100KHZ"/>
-                        <Param id="SlaveReadReqEvent" value="false"/>
-                        <Param id="StandardReceiveBufferEvent" value="false"/>
-                        <Param id="StandardReceiveBufferEventSRSel" value="0"/>
-                        <Param id="StandardTransmitBufferEvent" value="false"/>
-                        <Param id="StandardTransmitBufferEventSRSel" value="0"/>
-                        <Param id="StartAfterInit" value="true"/>
-                        <Param id="StartDetectionEvent" value="false"/>
-                        <Param id="StopDetectionEvent" value="false"/>
-                        <Param id="TdfErrorEvent" value="false"/>
-                        <Param id="TimeMeasurementEnabled" value="false"/>
-                        <Param id="TransmitBufferErrorEvent" value="false"/>
-                        <Param id="TransmitBufferErrorEventSRSel" value="0"/>
-                        <Param id="TransmitBufferInterrupt" value="false"/>
-                        <Param id="TransmitBufferInterruptSRSel" value="0"/>
-                        <Param id="TransmitShiftInterrupt" value="false"/>
-                        <Param id="TransmitShiftInterruptSRSel" value="0"/>
-                        <Param id="TxFIFOPointer" value="0"/>
-                        <Param id="TxFIFOSize" value="XMC_USIC_CH_FIFO_DISABLED"/>
-                        <Param id="configuration" value="auto"/>
-                        <Param id="enableSlave0Addr" value="false"/>
-                        <Param id="inFlash" value="true"/>
-                    </Parameters>
-                </Personality>
                 <Personality template="xmc_uart" version="1.0" instance="Gm9ZeoldNsc">
                     <Block location="usic[2].ch[0]" locked="true"/>
                     <Parameters>
                         <Param id="AlternativeInterrupt" value="false"/>
                         <Param id="AlternativeInterruptSRSel" value="0"/>
-                        <Param id="BaudRate" value="115200"/>
+                        <Param id="BaudRate" value="230400"/>
                         <Param id="BaudRateGeneratorClockSrc" value="XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER"/>
                         <Param id="ClockDividerMode" value="XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL"/>
                         <Param id="CollisionDetectionEvent" value="false"/>
@@ -525,22 +447,6 @@
                 </Personality>
             </BlockConfig>
             <Netlist>
-                <Net>
-                    <Port name="ioss[0].port[0].pin[5].digital_in[0]"/>
-                    <Port name="usic[1].ch[0].dx0[0]"/>
-                </Net>
-                <Net>
-                    <Port name="ioss[0].port[0].pin[5].digital_out[0]"/>
-                    <Port name="usic[1].ch[0].dout0[0]"/>
-                </Net>
-                <Net>
-                    <Port name="ioss[0].port[0].pin[11].digital_in[0]"/>
-                    <Port name="usic[1].ch[0].dx1[0]"/>
-                </Net>
-                <Net>
-                    <Port name="ioss[0].port[0].pin[11].digital_out[0]"/>
-                    <Port name="usic[1].ch[0].sclkout[0]"/>
-                </Net>
                 <Net>
                     <Port name="ioss[0].port[1].pin[4].digital_in[0]"/>
                     <Port name="usic[0].ch[0].dx0[0]"/>

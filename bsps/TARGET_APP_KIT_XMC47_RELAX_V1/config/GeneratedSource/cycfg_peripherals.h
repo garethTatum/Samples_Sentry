@@ -32,7 +32,6 @@
 #include "cycfg_notices.h"
 #include "cycfg_routing.h"
 #include "xmc_uart.h"
-#include "xmc_i2c.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -44,12 +43,6 @@ extern "C" {
 #define CYBSP_DEBUG_UART_DX0_INPUT USIC0_CH0_DX0CR_DSEL_VALUE
 #define CYBSP_DEBUG_UART_RECEIVE_EVENT_HANDLER USIC0_0_IRQHandler
 #define CYBSP_DEBUG_UART_RECEIVE_EVENT_IRQN USIC0_0_IRQn
-#define usic_1_ch_0_ENABLED 1U
-#define usic_1_ch_0_NUM 0U
-#define usic_1_ch_0_HW XMC_I2C1_CH0
-#define usic_1_ch_0_DX0_INPUT USIC1_CH0_DX0CR_DSEL_VALUE
-#define usic_1_ch_0_DX1_INPUT USIC1_CH0_DX1CR_DSEL_VALUE
-#define usic_1_ch_0_SLAVE_ADDRESS 0U
 #define usic_2_ch_0_ENABLED 1U
 #define usic_2_ch_0_NUM 0U
 #define usic_2_ch_0_HW XMC_UART2_CH0
@@ -59,7 +52,6 @@ extern "C" {
 #define usic_2_ch_0_RXFIFO_LIMIT 0
 
 extern const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config;
-extern const XMC_I2C_CH_CONFIG_t usic_1_ch_0_config;
 extern const XMC_UART_CH_CONFIG_t usic_2_ch_0_config;
 
 void init_cycfg_peripherals(void);
