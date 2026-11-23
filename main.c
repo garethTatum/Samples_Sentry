@@ -64,27 +64,46 @@ int main(void)
     Pixy2 pixy2;
     Pixy2_init(&pixy2, &uart_ch2_0);
 
+    bool inited = false;
+
     for (;;)
     {
-        // Try to send some data over.
-        // "Depending on the number of data bits configured, the lower significant bits will be extracted for transmission"
-        uint16_t write_bytes[4] = {0xae, 0xc1, 0x0e, 0x00};
-        for (const uint16_t *b = write_bytes; b < write_bytes + 4; ++b) {
-            printf("Sending over %02X\n", *b & 0xFF);
-            XMC_UART_CH_Transmit(XMC_USIC2_CH0, *b);
-        }
-
-        XMC_Delay(10);
-        // Wait a second for the data to be sent over.
-        while (!XMC_USIC_CH_RXFIFO_IsEmpty(XMC_USIC2_CH0)) {
-            // Query the USIC FIFO for data
-            uint16_t byte = XMC_USIC_CH_RXFIFO_GetData(XMC_USIC2_CH0);
-            printf("Received (BE) 0x%02X 0x%02X\n", (byte >> 8) & 0xFF, byte & 0xFF);
-        }
-        
-        XMC_Delay(400);
+        start: 
+        XMC_Delay(500);
         printf("\033[2J\033[H");
+       
+        // Wait until the pixycam is alive
+        if (!inited && Pixy2_is_live(&pixy2) == PIXY_TIMEDOUT) {
+            puts("Can't connect to the pixycam.");
+            continue;
+        } else {
+            // Once it is, print the version
+            Pixycam_version pixy_ver;
+            Pixy2_result ver_res = Pixy2_get_version(&pixy2, &pixy_ver);
+            if (ver_res == PIXY_OK) {
+                Pixycam_version_print(&pixy_ver);
+            } else {
+                puts("Couldn't fetch version");
+                continue;
+            }
 
+            // Initialization finished after we can return version.
+            inited = true;
+        }
+
+        // Get 1 block for the first signature.
+        Pixycam_block block;
+        uint8_t blocks_written;
+        Pixy2_result blocks_res = Pixy2_get_blocks(&pixy2, true, 1, 1, &block, &blocks_written);
+        if (blocks_res == PIXY_OK) {
+            if (blocks_written > 0) {
+                Pixycam_block_print(&block);
+            } else {
+                puts("no block error but also no block found");
+            }
+        } else {
+            puts("could not find the block");
+        }
     }
 }
 

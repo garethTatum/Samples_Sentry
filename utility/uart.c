@@ -6,20 +6,41 @@ void Uart_init(Uart *uart, XMC_USIC_CH_t *const channel) {
 }
 
 Uart_result Uart_tx(Uart *uart, const uint16_t *data, const size_t buf_len, const size_t num_to_send) {
-    // Lowkey, it might not be valid to do this...
+    // TODO: Since garbage data may be in uart->initialized, this may not be valid...
     if (!uart || !uart->initialized) {
         return FAILURE;
     }
 
-    for (const uint16_t *b = data; b < data + num_to_send; ++b) {
+    const uint16_t *b = data;
+    for (; b < data + num_to_send && b < data + buf_len; ++b) {
         XMC_UART_CH_Transmit(uart->channel, *b);
+    }
+
+    if (num_to_send > buf_len && b == data + buf_len) {
+        return TX_BUFFER_FULL;
+    }
+
+    return TX_SUCCESS;
+}
+
+Uart_result Uart_tx_8bit(Uart *uart, const uint8_t *data, const size_t buf_len, const size_t num_to_send) {
+    if (!uart || !uart->initialized) {
+        return FAILURE;
+    }
+
+    const uint8_t *b = data;
+    for (; b < data + num_to_send && b < data + buf_len; ++b) {
+        XMC_UART_CH_Transmit(uart->channel, (const uint16_t)*b);
+    }
+
+    if (num_to_send > buf_len && b == data + buf_len) {
+        return TX_BUFFER_FULL;
     }
 
     return TX_SUCCESS;
 }
 
 Uart_result Uart_rx(Uart *uart, uint16_t *data, const size_t buf_len, size_t *bytes_read) {
-    // Lowkey, it might not be valid to do this...
     if (!uart || !uart->initialized) {
         return FAILURE;
     }
@@ -30,9 +51,93 @@ Uart_result Uart_rx(Uart *uart, uint16_t *data, const size_t buf_len, size_t *by
             return RX_BUFFER_FULL;
         }
         
-        data[*bytes_read++] = XMC_USIC_CH_RXFIFO_GetData(uart->channel);
+        data[*bytes_read] = XMC_USIC_CH_RXFIFO_GetData(uart->channel);
+        (*bytes_read) = (*bytes_read)+1;
     }
 
+    if (*bytes_read == buf_len) {
+        return RX_BUFFER_FULL;
+    }
+    if (*bytes_read == 0) {
+        return RX_NO_DATA;
+    }
+
+    return RX_SUCCESS;
+}
+
+Uart_result Uart_rx_with_checksum(Uart *uart, uint16_t *data, const size_t buf_len, size_t *bytes_read, uint16_t *checksum) {
+    if (!uart || !uart->initialized) {
+        return FAILURE;
+    }
+    
+    *bytes_read = 0;
+    *checksum = 0;
+    while(!XMC_USIC_CH_RXFIFO_IsEmpty(uart->channel)) {
+        if (*bytes_read == buf_len) {
+            return RX_BUFFER_FULL;
+        }
+
+        data[*bytes_read] = XMC_USIC_CH_RXFIFO_GetData(uart->channel);
+        (*checksum) += data[*bytes_read];
+        (*bytes_read) = (*bytes_read) + 1;
+    }
+    
+    if (*bytes_read == buf_len) {
+        return RX_BUFFER_FULL;
+    }
+    if (*bytes_read == 0) {
+        return RX_NO_DATA;
+    }
+
+    return RX_SUCCESS;
+}
+
+
+Uart_result Uart_rx_8bit(Uart *uart, uint8_t *data, const size_t buf_len, size_t *bytes_read) {
+    if (!uart || !uart->initialized) {
+        return FAILURE;
+    }
+    
+    *bytes_read = 0;
+    while(!XMC_USIC_CH_RXFIFO_IsEmpty(uart->channel)) {
+        if (*bytes_read == buf_len) {
+            return RX_BUFFER_FULL;
+        }
+        
+        data[*bytes_read] = (uint8_t) (XMC_USIC_CH_RXFIFO_GetData(uart->channel) & 0xFF);
+        (*bytes_read) = (*bytes_read)+1;
+    }
+
+    if (*bytes_read == buf_len) {
+        return RX_BUFFER_FULL;
+    }
+    if (*bytes_read == 0) {
+        return RX_NO_DATA;
+    }
+
+    return RX_SUCCESS;
+}
+
+Uart_result Uart_rx_8bit_with_checksum(Uart *uart, uint8_t *data, const size_t buf_len, size_t *bytes_read, uint16_t *checksum) {
+    if (!uart || !uart->initialized) {
+        return FAILURE;
+    }
+    
+    *bytes_read = 0;
+    *checksum = 0;
+    while(!XMC_USIC_CH_RXFIFO_IsEmpty(uart->channel)) {
+        if (*bytes_read == buf_len) {
+            return RX_BUFFER_FULL;
+        }
+        
+        data[*bytes_read] = XMC_USIC_CH_RXFIFO_GetData(uart->channel);
+        (*checksum) += data[*bytes_read];
+        (*bytes_read) = (*bytes_read) + 1;
+    }
+
+    if (*bytes_read == buf_len) {
+        return RX_BUFFER_FULL;
+    }
     if (*bytes_read == 0) {
         return RX_NO_DATA;
     }
