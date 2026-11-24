@@ -45,7 +45,7 @@
 
 #include "utility/uart.h"
 #include "devices/pixycam/pixycam.h"
-
+#include "devices/turret/turret.h"
 
 int main(void)
 {
@@ -63,12 +63,14 @@ int main(void)
 
     Pixy2 pixy2;
     Pixy2_init(&pixy2, &uart_ch2_0);
+    
+    Turret turret;
+    Turret_init(&turret);
 
     bool inited = false;
 
     for (;;)
     {
-        start: 
         XMC_Delay(500);
         printf("\033[2J\033[H");
        
