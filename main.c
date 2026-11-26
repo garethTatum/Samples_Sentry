@@ -44,6 +44,7 @@
 #include <stdio.h>
 
 #include "utility/uart.h"
+#include "utility/math.h"
 #include "devices/pixycam/pixycam.h"
 #include "devices/turret/turret.h"
 
@@ -93,6 +94,9 @@ int main(void)
             inited = true;
         }
 
+        // We will set a speed to the turret proportional to the area found of the biggest block signature
+        uint16_t speed = 0;
+
         // Get 1 block for the first signature.
         Pixycam_block block;
         uint8_t blocks_written;
@@ -100,12 +104,22 @@ int main(void)
         if (blocks_res == PIXY_OK) {
             if (blocks_written > 0) {
                 Pixycam_block_print(&block);
+
+                // Set the motor speed proportional to the area of the
+                // largest block found.
+                speed = clamp16((block.w * block.h) / 20, 0, 400);
+                printf("w=%u, h=%u, A=w*h=%u, clamp(%u / 20=%u, 0, 400)=%u\n", block.w, block.h, block.w*block.h, block.w*block.h, block.w*block.h/20, speed);
+
+                Turret_shooter_shoot(&turret.ts, speed);
             } else {
                 puts("no block error but also no block found");
             }
         } else {
             puts("could not find the block");
         }
+                
+        printf("Shooting with speed=%u%%\n", speed/10);
+        Turret_shooter_shoot(&turret.ts, speed);
     }
 }
 

@@ -10,4 +10,13 @@ static uint16_t map16(
     return (input - input_low) * (output_high - output_low) / (input_high - input_low) + output_low;
 } 
 
+// Clamps a given input between a given min and max 
+static uint16_t clamp16(
+    const uint16_t input,
+    const uint16_t min,
+    const uint16_t max
+) {
+    return input < min ? min : (input > max ? max : input);
+}
+
 #endif //__UTILITY_MATH_H__
