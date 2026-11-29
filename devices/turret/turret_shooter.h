@@ -2,7 +2,8 @@
 #define  __TURRET_SHOOTER_H__
 
 #include <stdint.h>
-#include <xmc_ccu4.h>
+
+#include "utility/pwm.h"
 
 // Timer characteristics:
 // F_Timer   = 144 MHz
@@ -21,10 +22,7 @@
 #define TIMER_PERIOD 1125-1
 
 typedef struct Turret_shooter_t {
-    XMC_CCU4_MODULE_t *module;
-    XMC_CCU4_SLICE_t  *slice;
-    uint16_t timer_period;
-    uint16_t compare_period;
+    Pwm pwm; // Own the PWM object.
 } Turret_shooter;
 
 // Initialize the turret.

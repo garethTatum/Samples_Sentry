@@ -4,24 +4,17 @@
 
 #include "utility/math.h"
 
+// Look up pin configuration here: https://docs.google.com/spreadsheets/d/1q_aTg2VMtg-ifD3C1cMwPKBhda8TTqZ1PqezOhmS64o/edit?gid=0#gid=0 
 void Turret_shooter_init(Turret_shooter *ts) {
-    ts->module = CCU40;
-    ts->slice  = CCU40_CC41;
-
-    ts->timer_period = XMC_CCU4_SLICE_GetTimerPeriodMatch(ts->slice);
-    if (ts->timer_period != 1124) {
-        puts("Timer period is not 1124 as expected");
-    }
-
-    ts->compare_period = 0;
+    Pwm_init(&ts->pwm, 
+        /*     CCU4_X      MODULE */CCU42, 
+        /*     CCU4_X CC4_Y SLICE */CCU42_CC43, 
+        /*           TIMER PERIOD */1124, 
+        /* INITIAL COMPARE PERIOD */0
+    );
 }
 
 void Turret_shooter_shoot(Turret_shooter *ts, uint16_t speed) {
-    uint16_t mapped_speed = map16(speed, 0, 1000, 0, ts->timer_period);
-    
-    // Set the new compare register
-    XMC_CCU4_SLICE_SetTimerCompareMatch(ts->slice, mapped_speed);
-
-    // Flush this result to the registers
-    XMC_CCU4_EnableShadowTransfer(ts->module, 0xFFFFFFFF);
+    uint16_t mapped_speed = map16(speed, 0, 1000, 0, ts->pwm.timer_period);
+    Pwm_update_duty_cycle(&ts->pwm, mapped_speed);
 }
