@@ -1,8 +1,8 @@
-// SPI control
+# SPI control
 
-// general pseudocode
+## General Pseudocode
 
-
+```c
 int main(void)
 {
     cy_rslt_t result;
@@ -41,10 +41,7 @@ int main(void)
         // wait for response
         XMC_Delay(100);
         
-
-
         XMC_Delay(1000);
     }
 }
-
-/* [] END OF FILE */
+```

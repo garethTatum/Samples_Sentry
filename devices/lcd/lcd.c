@@ -2,12 +2,11 @@
  * Register settings reference:
  * https://github.com/Bodmer/TFT_eSPI/blob/master/TFT_Drivers/ILI9488_Init.h
  */
-#include "lcd.h"
+#include "devices/lcd/lcd.h"
 #include "cybsp.h"
 #include <stdio.h>
 
 #define LCD_RX_FLAGS (XMC_SPI_CH_STATUS_FLAG_RECEIVE_INDICATION | XMC_SPI_CH_STATUS_FLAG_ALTERNATIVE_RECEIVE_INDICATION)
-
 
 static bool lcd_spi_failed;
 
@@ -206,7 +205,6 @@ void lcd_fill(uint8_t red, uint8_t green, uint8_t blue)
     XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT3, 0);
     printf("LCD: fill %s\r\n", lcd_spi_failed ? "aborted" : "complete");
 }
-
 
 
 
