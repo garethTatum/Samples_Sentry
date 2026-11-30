@@ -1,4 +1,4 @@
-#include "servo.h"
+#include "devices/servo/servo.h"
 
 // This only initializes a servo struct. You still need to configure PWM for the servo in Device Configurator
 void Servo_Init(Servo_t * servo, XMC_CCU4_MODULE_t * module, XMC_CCU4_SLICE_t * slice, uint16_t period_register, uint16_t deg0, uint16_t deg180) {

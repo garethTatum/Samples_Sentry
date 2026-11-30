@@ -1,3 +1,6 @@
+#ifndef  __DEVICES_SERVO_SERVO_H__
+#define  __DEVICES_SERVO_SERVO_H__
+
 #include "cybsp.h"
 #include "cy_utils.h"
 
@@ -17,3 +20,5 @@ uint8_t Servo_GetAngle(Servo_t * servo);
 
 // Set an integer angle [0, 180]
 void Servo_SetAngle(Servo_t * servo, uint16_t angle);
+
+#endif //__DEVICES_SERVO_SERVO_H__

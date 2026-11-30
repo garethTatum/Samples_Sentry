@@ -1,5 +1,5 @@
-#ifndef LAB_I2C_H
-#define LAB_I2C_H
+#ifndef  __UTILITY_I2C_H__
+#define  __UTILITY_I2C_H__
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -35,4 +35,4 @@ bool i2c_write_bytes(XMC_USIC_CH_t *hw, uint8_t address, const uint8_t *data, si
  */
 bool i2c_read_bytes(XMC_USIC_CH_t *hw, uint8_t address, uint8_t *data, size_t count);
 
-#endif
+#endif //__UTILITY_I2C_H__
