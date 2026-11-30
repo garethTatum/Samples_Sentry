@@ -10,10 +10,6 @@
 # ModusToolbox library repos or information about library dependencies
 libs/
 
-# Computer-specific file paths -- do not commit
-.mtbqueryapi
-mtb-example-xmc-empty-app.code-workspace
-
 # Eclipse IDE for ModusToolbox files
 .metadata/
 # .cyignore
@@ -23,8 +19,7 @@ mtb-example-xmc-empty-app.code-workspace
 # .mtbLaunchConfigs/
 
 # ModusToolbox Configurator generated code
-# GeneratedSource/
-bsps/TARGET_APP_KIT_XMC47_RELAX_V1/config/design.modus.lock
+GeneratedSource/
 
 # ModusToolbox build system output
 build/

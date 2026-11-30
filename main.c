@@ -1,14 +1,16 @@
 /******************************************************************************
 * File Name:   main.c
 *
-* Description: This is the source code for the XMC MCU: Empty Application
-*              Template for ModusToolbox.
+* Description: This is the source code for the XMC MCU: SPI Master Example
+*              for ModusToolbox. This code example shows how to transfer 3 bytes of
+*              data using SPI in XMC MCU. The successful transfer of bytes is
+*              indicated by the toggling of an LED.
 *
 * Related Document: See README.md
 *
 ******************************************************************************
 *
-* Copyright (c) 2015-2021, Infineon Technologies AG
+* Copyright (c) 2015-2022, Infineon Technologies AG
 * All rights reserved.                        
 *                                             
 * Boost Software License - Version 1.0 - August 17th, 2003
@@ -40,9 +42,9 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 
+// This includes an overloaded _write() call that uses the UART channel connected to USB for printf calls.
 #include "utility/printf.h"
 #include <stdio.h>
-
 
 int main(void)
 {
@@ -50,12 +52,26 @@ int main(void)
 
     /* Initialize the device and board peripherals */
     result = cybsp_init();
+
     if (result != CY_RSLT_SUCCESS)
     {
         CY_ASSERT(0);
     }
 
+    // Case 1: Starting from Scratch
     for (;;) {}
+
+    // Case 2: Starting with a premade driver
+    // #include "drivers/ps2_drivers.h"
+    // ps2_main_1(); or ps2_main_2();
+    // 
+    // #include "drivers/ps2_lcd_drivers.h"
+    // ps2_lcd_main();
+    //
+    // #include "drivers/servo_drivers.h"
+    // servo_tof_main();
 }
 
 /* [] END OF FILE */
+
+

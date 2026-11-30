@@ -44,6 +44,7 @@ extern "C" {
 #define scu_0_clock_0_osc_fi_0_ENABLED 1U
 #define scu_0_clock_0_pll_sys_0_ENABLED 1U
 #define scu_0_clock_0_sysclk_0_ENABLED 1U
+#define scu_0_clock_0_wdtclk_0_ENABLED 1U
 #define scu_0_clock_0_ccuclk_0_ENABLED 1U
 #define scu_0_clock_0_cpuclk_0_ENABLED 1U
 #define scu_0_clock_0_periclk_0_ENABLED 1U
