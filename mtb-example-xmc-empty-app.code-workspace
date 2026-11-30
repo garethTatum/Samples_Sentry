@@ -18,14 +18,15 @@
         //mtb//      macOS  : $HOME/Library/Application Support/Code/User/settings.json
         //mtb//      Linux  : $HOME/.config/Code/User/settings.json
         //mtb//
-        "modustoolbox.toolsPath": "C:/Users/gtatu/ModusToolbox/tools_3.9",
-        "cortex-debug.armToolchainPath": "C:/Users/gtatu/Infineon/Tools/mtb-gcc-arm-eabi/14.2.1/gcc/bin",
-        "cortex-debug.openocdPath": "${config:modustoolbox.toolsPath}/../../../../Infineon/Tools/ModusToolboxProgtools-1.9/openocd/bin/openocd.exe",
-        "cortex-debug.JLinkGDBServerPath.windows": "C:/Program Files/SEGGER/JLink_V974/JLinkGDBServerCL.exe",
-        "cortex-debug.JLinkGDBServerPath.osx": "C:/Program Files/SEGGER/JLink_V974/JLinkGDBServerCL.exe",
-        "cortex-debug.JLinkGDBServerPath.linux": "C:/Program Files/SEGGER/JLink_V974/JLinkGDBServerCL.exe",
+        "modustoolbox.toolsPath": "C:/Users/jacky/ModusToolbox/tools_3.9",
+        "cortex-debug.armToolchainPath": "C:/Users/jacky/Infineon/Tools/mtb-gcc-arm-eabi/14.2.1/gcc/bin",
+        "cortex-debug.openocdPath": "${config:modustoolbox.toolsPath}/../../../../Infineon/Tools/ModusToolboxProgtools-2.0/openocd/bin/openocd.exe",
+        "cortex-debug.JLinkGDBServerPath.windows": "C:/Program Files/SEGGER/JLink_V976a/JLinkGDBServerCL.exe",
+        "cortex-debug.JLinkGDBServerPath.osx": "C:/Program Files/SEGGER/JLink_V976a/JLinkGDBServerCL.exe",
+        "cortex-debug.JLinkGDBServerPath.linux": "C:/Program Files/SEGGER/JLink_V976a/JLinkGDBServerCL.exe",
         "C_Cpp.intelliSenseEngine": "disabled",
-        "clangd.detectExtensionConflicts": false
+        "clangd.detectExtensionConflicts": false,
+        "modusToolbox-ai.suppressStartupChecks": true
     },
     "extensions": {
         "recommendations": [ "marus25.cortex-debug", "infineonag.modustoolbox-for-vscode", "dan-c-underwood.arm" ]

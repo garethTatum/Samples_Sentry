@@ -1,0 +1,90 @@
+# ModusToolbox Build Configuration Analysis for AI Agents
+# This document provides structured information about the build configuration of the ModusToolbox workspace.
+# It is intended for use by AI agents to better understand the project's build setup.
+# 
+# Additional Notes:
+#  - The common_libraries and common_includes relative paths are relative to the project root and not workspace root.
+
+path_interpretation_rules:
+  common_paths_relative_to: Project Directory
+  project_directories:
+    - Samples_Sentry
+  resolution_base: workspace_path + '/' + project_folder_name + '/' + relative_path
+  note: Use path normalization to collapse .. and . segments
+workspace_path: c:/Users/jacky/Documents/eecs373/samplesentry/Samples_Sentry
+device_name: XMC4700-F144x2048
+bsp_name: APP_KIT_XMC47_RELAX_V1
+board_name: TARGET_APP_KIT_XMC47_RELAX_V1
+bp_headers:
+  - c:/Users/jacky/Documents/eecs373/samplesentry/Samples_Sentry/bsps/TARGET_APP_KIT_XMC47_RELAX_V1/cybsp.h
+middleware_summary:
+  total_available: 76
+  total_used: 6
+  available_by_category:
+    Bluetooth: 1
+    Core: 11
+    Ethernet: 4
+    Middleware: 40
+    Peripheral: 15
+    Utilities: 5
+  used_by_category:
+    Core: 6
+  notes:
+    - Use the SKILL `mtb-tools`  to list available libraries and their summaries
+config_files:
+  - design.modus
+common_libraries:
+  - id: device-db
+    remote_uri: https://github.com/Infineon/device-db
+    version_tag: release-v4.41.0
+    local_path: C:/Users/jacky/.modustoolbox/global/device-db/release-v4.41.0
+  - id: mtb-xmclib-cat3
+    remote_uri: https://github.com/cypresssemiconductorco/mtb-xmclib-cat3
+    version_tag: release-v4.7.0
+    local_path: ../mtb_shared/mtb-xmclib-cat3/release-v4.7.0
+  - id: recipe-make-cat3
+    remote_uri: https://github.com/cypresssemiconductorco/recipe-make-cat3
+    version_tag: release-v2.5.0
+    local_path: ../mtb_shared/recipe-make-cat3/release-v2.5.0
+  - id: cmsis
+    remote_uri: https://github.com/Infineon/cmsis
+    version_tag: release-v5.8.0
+    local_path: ../mtb_shared/cmsis/release-v5.8.0
+  - id: core-lib
+    remote_uri: https://github.com/cypresssemiconductorco/core-lib
+    version_tag: release-v1.8.0
+    local_path: ../mtb_shared/core-lib/release-v1.8.0
+  - id: core-make
+    remote_uri: https://github.com/cypresssemiconductorco/core-make
+    version_tag: release-v3.10.0
+    local_path: ../mtb_shared/core-make/release-v3.10.0
+common_defines: []
+common_includes: []
+common_sources: []
+projects:
+  - project_name: Samples_Sentry
+    folder_name: c:/Users/jacky/Documents/eecs373/samplesentry/Samples_Sentry
+    core_id: CM4_0
+    core_type: CM4
+    build_system: GNU Make
+    libraries: []
+    compiler_defines:
+      - '-DCOMPONENT_APP_KIT_XMC47_RELAX_V1'
+      - '-DCOMPONENT_CAT3'
+      - '-DCOMPONENT_CM4'
+      - '-DCOMPONENT_CM4_0'
+      - '-DCOMPONENT_Debug'
+      - '-DCOMPONENT_GCC_ARM'
+      - '-DCOMPONENT_MW_CMSIS'
+      - '-DCOMPONENT_MW_CORE_LIB'
+      - '-DCOMPONENT_MW_CORE_MAKE'
+      - '-DCOMPONENT_MW_MTB_XMCLIB_CAT3'
+      - '-DCOMPONENT_MW_RECIPE_MAKE_CAT3'
+      - '-DCOMPONENT_SOFTFP'
+      - '-DCOMPONENT_XMC4700'
+      - '-DCOMPONENT_XMC47XX'
+    sources: []
+    include_dirs: []
+    exclude_files: null
+summary: ''
+

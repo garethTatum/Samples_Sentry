@@ -30,29 +30,44 @@
 #define CYCFG_PERIPHERALS_H
 
 #include "cycfg_notices.h"
+#include "xmc_ccu4.h"
 #include "cycfg_routing.h"
 #include "xmc_uart.h"
+#include "xmc_spi.h"
 
 #if defined(__cplusplus)
 extern "C" {
 #endif /* defined(__cplusplus) */
 
+#define ccu4_1_ENABLED 1U
+#define ccu4_1_NUM 1U
+#define ccu4_1_HW CCU41
+#define ccu4_1_ch_1_ENABLED 1U
+#define ccu4_1_ch_1_NUM 1U
+#define ccu4_1_ch_1_HW CCU41_CC41
+#define ccu4_1_ch_1_TICK_NS 444U
 #define CYBSP_DEBUG_UART_ENABLED 1U
 #define CYBSP_DEBUG_UART_NUM 0U
 #define CYBSP_DEBUG_UART_HW XMC_UART0_CH0
 #define CYBSP_DEBUG_UART_DX0_INPUT USIC0_CH0_DX0CR_DSEL_VALUE
 #define CYBSP_DEBUG_UART_RECEIVE_EVENT_HANDLER USIC0_0_IRQHandler
 #define CYBSP_DEBUG_UART_RECEIVE_EVENT_IRQN USIC0_0_IRQn
-#define usic_2_ch_0_ENABLED 1U
-#define usic_2_ch_0_NUM 0U
-#define usic_2_ch_0_HW XMC_UART2_CH0
-#define usic_2_ch_0_DX0_INPUT USIC2_CH0_DX0CR_DSEL_VALUE
-#define usic_2_ch_0_RXFIFO_SIZE XMC_USIC_CH_FIFO_SIZE_32WORDS
-#define usic_2_ch_0_RXFIFO_DPTR 0
-#define usic_2_ch_0_RXFIFO_LIMIT 0
+#define SPI0_ENABLED 1U
+#define SPI0_NUM 1U
+#define SPI0_HW XMC_SPI1_CH1
+#define SPI0_SS_0_CHANNEL XMC_SPI_CH_SLAVE_SELECT_0
+#define usic_2_ch_1_ENABLED 1U
+#define usic_2_ch_1_NUM 1U
+#define usic_2_ch_1_HW XMC_SPI2_CH1
+#define usic_2_ch_1_SS_0_CHANNEL XMC_SPI_CH_SLAVE_SELECT_0
 
+extern const XMC_CCU4_SLICE_COMPARE_CONFIG_t ccu4_1_ch_1_compare_config;
+extern const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event0_config;
+extern const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event1_config;
+extern const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event2_config;
 extern const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config;
-extern const XMC_UART_CH_CONFIG_t usic_2_ch_0_config;
+extern const XMC_SPI_CH_CONFIG_t SPI0_config;
+extern const XMC_SPI_CH_CONFIG_t usic_2_ch_1_config;
 
 void init_cycfg_peripherals(void);
 
