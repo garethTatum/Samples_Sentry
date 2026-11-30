@@ -8,5 +8,6 @@ void Turret_tilt_init(Turret_tilt *tt) {
 }
 
 void Turret_tilt_set_speed(Turret_tilt *tt, const int16_t speed) {
+    tt->speed = speed;
     Hbridge_motor_set_speed(&tt->hm, speed);
 }

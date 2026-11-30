@@ -122,22 +122,39 @@ int main(void)
     //     Turret_shooter_shoot(&turret.ts, speed);
     // }
 
-    const int16_t power = 800;
+    const int16_t tilt_power = 900;
+    const int16_t pan_power = 900;
     for (;;) {
-        printf("Setting power to %d%%\n", power/10);
-        Turret_tilt_set_speed(&turret.tt, power);
+        printf("Tilt power to %d%%\n", tilt_power/10);
+        Turret_tilt_set_speed(&turret.tt, tilt_power);
         XMC_Delay(1000);
         
         puts("Turning off power");
         Turret_tilt_set_speed(&turret.tt, 0);
         XMC_Delay(2000);
         
-        printf("Setting power to -%d%%\n", power/10);
-        Turret_tilt_set_speed(&turret.tt, -power);
+        printf("Tilt power to -%d%%\n", tilt_power/10);
+        Turret_tilt_set_speed(&turret.tt, -tilt_power);
         XMC_Delay(2000);
         
         puts("Turning off power");
         Turret_tilt_set_speed(&turret.tt, 0);
+        XMC_Delay(2000);
+        
+        printf("pan power to %d%%\n", pan_power/10);
+        Turret_pan_set_speed(&turret.tp, pan_power);
+        XMC_Delay(3000);
+        
+        puts("Turning off power");
+        Turret_pan_set_speed(&turret.tp, 0);
+        XMC_Delay(2000);
+        
+        printf("pan power to -%d%%\n", pan_power/10);
+        Turret_pan_set_speed(&turret.tp, -pan_power);
+        XMC_Delay(3000);
+        
+        puts("Turning off power");
+        Turret_pan_set_speed(&turret.tp, 0);
         XMC_Delay(2000);
     }
 }
