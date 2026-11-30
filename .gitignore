@@ -10,6 +10,11 @@
 # ModusToolbox library repos or information about library dependencies
 libs/
 
+# Computer-specific file paths -- do not commit
+.mtbqueryapi
+mtb-example-xmc-empty-app.code-workspace
+__pycache__
+
 # Eclipse IDE for ModusToolbox files
 .metadata/
 # .cyignore
