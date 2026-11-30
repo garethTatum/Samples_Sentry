@@ -1,4 +1,4 @@
-#include "i2c.h"
+#include "utility/i2c.h"
 #include "xmc_common.h"
 
 /* Hardware selector syntax: XMC_I2C<USIC number>_CH<channel number>.

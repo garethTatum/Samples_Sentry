@@ -1,4 +1,4 @@
-#include "vl53l4cx.h"
+#include "devices/tof/vl53l4cx.h"
 
 extern void vl53_platform_timebase_init(void);
 

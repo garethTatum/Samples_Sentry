@@ -39,26 +39,10 @@
 
 #include "cybsp.h"
 #include "cy_utils.h"
-#include "vl53l4cx.h"
-#include "servo.h"
+
+#include "utility/printf.h"
 #include <stdio.h>
 
-int _write(int file, char *ptr, int len)
-{
-   (void)file;
-   for (int i = 0; i < len; i++){
-       if (ptr[i] == '\n'){
-           XMC_UART_CH_Transmit(CYBSP_DEBUG_UART_HW, '\r');
-       }
-       XMC_UART_CH_Transmit(CYBSP_DEBUG_UART_HW, ptr[i]);
-   }
-   return len;
-}
-
-static VL53LX_Dev_t           vl53_dev;        // static/global, the struct is large
-static VL53LX_MultiRangingData_t ranging;
-
-static Servo_t  tof_servo;
 
 int main(void)
 {
@@ -71,69 +55,7 @@ int main(void)
         CY_ASSERT(0);
     }
 
-    // Initialize devices
-    TOF_Init(&vl53_dev, 0x29);
-    Servo_Init(&tof_servo, CCU41, CCU41_CC41, 44999, 1100, 5400);
-
-    Servo_SetAngle(&tof_servo, 1350);
-
-    int mm;
-    bool down = false;
-    uint16_t CR_val = 1350;
-    int i = 0;
-    int min_distance = 6000; // Max rated distance of TOF
-    int min_angle = 0;
-    while (1) {
-        // Test to make sure code is executing
-        uint32_t input = XMC_GPIO_GetInput(CYBSP_USER_BTN_PORT, CYBSP_USER_BTN_PIN);
-        if (input == 0) {
-            XMC_GPIO_SetOutputHigh(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
-        }
-        else {
-            XMC_GPIO_SetOutputLow(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
-        }
-
-        TOF_TakeMeasurement(&vl53_dev, &ranging);
-        for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
-            // printf("no error\n");
-            if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
-                mm = ranging.RangeData[i].RangeMilliMeter;
-                // printf("obj %d: %d mm\n", i, mm);
-                if (mm < min_distance) {
-                    min_distance = mm;
-                    min_angle = Servo_GetAngle(&tof_servo);
-                }
-            }
-        }
-
-        XMC_Delay(100);
-        Servo_SetAngle(&tof_servo, CR_val);
-        // printf("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
-
-        if (down) {
-            // CR_val = 5400 - 225*i;
-            CR_val = 180 - 10*i;
-        }
-        else {
-            // CR_val = 1350 + 225*i;
-            CR_val = 10*i;
-        }
-        i = (i + 1);
-
-        if (i == 18) {
-            down = !down;
-            i = 0;
-
-            // Quick and dirty, will fix later
-            if (min_distance != 6000) {
-                printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
-            }
-            else {
-                printf("No target detected\n");
-            }
-            min_distance = 6000;
-        }
-    }
+    for (;;) {}
 }
 
 /* [] END OF FILE */
