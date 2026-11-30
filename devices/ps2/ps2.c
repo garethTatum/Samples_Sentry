@@ -1,9 +1,4 @@
-#include "cybsp.h"
-#include "cy_utils.h"
 #include "devices/ps2/ps2.h"
-#include <stdio.h>
-#include <stdbool.h>
-#include <stdint.h>
 
 /*******************************************************************************
 * Defines
@@ -18,7 +13,7 @@
 static volatile uint32_t ps2_timeout_count;
 
 
-static void print_packet(const char *label, const volatile uint8_t *bytes, uint8_t length)
+void print_packet(const char *label, const volatile uint8_t *bytes, uint8_t length)
 {
     #if ENABLE_XMC_DEBUG_PRINT
         printf("%s", label);
@@ -31,7 +26,7 @@ static void print_packet(const char *label, const volatile uint8_t *bytes, uint8
     #endif
 }
 
-static bool ps2_byte(uint8_t tx, uint8_t *rx)
+bool ps2_byte(uint8_t tx, uint8_t *rx)
 {
     uint32_t timeout = 100000;
 
@@ -52,14 +47,14 @@ static bool ps2_byte(uint8_t tx, uint8_t *rx)
     return true;
 }
 
-static void enter_config_mode(void){
+void enter_config_mode(void){
     static const uint8_t tx[5] = {
         0x01, 0x43, 0x00, 0x01, 0x00
     };
     uint8_t rx[5] = {0};
     bool transfer_ok = true;
 
-    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 2);
     XMC_DelayUs(100);
 
     for (uint8_t i = 0; i < sizeof(tx); ++i)
@@ -72,7 +67,7 @@ static void enter_config_mode(void){
         
         XMC_DelayUs(30);
     }
-    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 2);
 
     printf("CONFIG enter %s\r\n", transfer_ok ? "complete" : "SPI timeout");
     print_packet("  TX:", tx, sizeof(tx));
@@ -80,14 +75,14 @@ static void enter_config_mode(void){
 
 }
 
-static void analog(void){
+void analog(void){
     static const uint8_t tx[9] = {
         0x01, 0x44, 0x00, 0x01, 0x03, 0x00, 0x00, 0x00, 0x00
     };
     uint8_t rx[9] = {0};
     bool transfer_ok = true;
 
-    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 2);
     XMC_DelayUs(100);
 
     for (uint8_t i = 0; i < sizeof(tx); ++i){
@@ -99,20 +94,20 @@ static void analog(void){
         
         XMC_DelayUs(30);
     }
-    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 2);
     printf("CONFIG analog %s\r\n", transfer_ok ? "complete" : "SPI timeout");
     print_packet("  TX:", tx, sizeof(tx));
     print_packet("  RX:", rx, sizeof(rx));
 }
 
-static void exit_config_mode(void)
+void exit_config_mode(void)
 {
     static const uint8_t tx[9] = {
         0x01, 0x43, 0x00, 0x00, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A
     };
     uint8_t rx[9] = {0};
     uint8_t received = 0;
-    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 2);
     XMC_DelayUs(100);
     for (; received < sizeof(tx); ++received)
     {
@@ -120,12 +115,12 @@ static void exit_config_mode(void)
             break;
         XMC_DelayUs(30);
     }
-    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 2);
     printf("CONFIG exit received=%u/9\r\n", (unsigned int)received);
     print_packet("  RX:", rx, received);
 }
 
-static void send_controller_poll(void)
+void send_controller_poll(void)
 {
     static const uint8_t tx[9] = {
         0x01, 0x42, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00
@@ -140,7 +135,7 @@ static void send_controller_poll(void)
     }
     XMC_SPI_CH_ClearStatusFlag(SPI0_HW, RX_FLAGS);
 
-    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 2);
     XMC_DelayUs(100);
 
     for (uint8_t i = 0; i < sizeof(tx); ++i)
@@ -154,7 +149,7 @@ static void send_controller_poll(void)
 
         XMC_DelayUs(30);
     }
-    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 2);
 
     printf("CONTROLLER poll %s received=%u/9 timeouts=%lu\r\n",
            transfer_ok ? "complete" : "SPI timeout",
@@ -216,7 +211,7 @@ void ps2_init(void)
         .mode = XMC_GPIO_MODE_OUTPUT_PUSH_PULL,
         .output_level = XMC_GPIO_OUTPUT_LEVEL_HIGH
     };
-    XMC_GPIO_Init(XMC_GPIO_PORT0, 9, &att_config);
+    XMC_GPIO_Init(XMC_GPIO_PORT0, 2, &att_config);
     ps2_timeout_count = 0;
 
     /* Preserve the existing controller configuration sequence for now. */
@@ -252,7 +247,7 @@ char ps2_udlrs(void)
     }
     XMC_SPI_CH_ClearStatusFlag(SPI0_HW, RX_FLAGS);
 
-    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 2);
     XMC_DelayUs(100);
 
     for (uint8_t i = 0; i < sizeof(tx); ++i)
@@ -266,7 +261,7 @@ char ps2_udlrs(void)
 
         XMC_DelayUs(30);
     }
-    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 9);
+    XMC_GPIO_SetOutputHigh(XMC_GPIO_PORT0, 2);
 
     printf("CONTROLLER poll %s received=%u/9 timeouts=%lu\r\n",
            transfer_ok ? "complete" : "SPI timeout",

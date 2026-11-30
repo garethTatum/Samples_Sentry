@@ -5,9 +5,10 @@
 #include "cy_utils.h"
 #include "utility/printf.h"
 #include <stdio.h>
+#include "devices/ps2/ps2.h"
 
 // This was in workingmain.c file
-void ps2_main_1(void) {
+static void ps2_main_1(void) {
     // start SPI
     XMC_SPI_CH_Start( SPI0_HW );
     XMC_SPI_CH_DisableSlaveSelect(SPI0_HW);
@@ -15,19 +16,19 @@ void ps2_main_1(void) {
         .mode = XMC_GPIO_MODE_OUTPUT_PUSH_PULL,
         .output_level = XMC_GPIO_OUTPUT_LEVEL_HIGH
     };
-    XMC_GPIO_Init(XMC_GPIO_PORT0, 9, &att_config);
+    XMC_GPIO_Init(XMC_GPIO_PORT0, 2, &att_config);
     XMC_Delay(500);
     uint32_t probe_count = 0;
     while (1)
     {
         printf("Starting digital poll %lu\r\n", (unsigned long)++probe_count);
-        send_digital_poll();
+        ps2_udlrs();
         XMC_Delay(1000);
     }
 }
 
 // This was in workingmain.txt file
-void ps2_main_2(void) {
+static void ps2_main_2(void) {
     // start SPI
     XMC_SPI_CH_Start( SPI0_HW );
     XMC_SPI_CH_DisableSlaveSelect(SPI0_HW);

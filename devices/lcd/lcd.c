@@ -12,10 +12,10 @@ static bool lcd_spi_failed;
 
 static void lcd_send_byte(uint8_t value)
 {
-    XMC_SPI_CH_ClearStatusFlag(usic_2_ch_1_HW, LCD_RX_FLAGS);
+    XMC_SPI_CH_ClearStatusFlag(usic_0_ch_1_HW, LCD_RX_FLAGS);
     if (lcd_spi_failed) return;
     uint32_t ready_timeout = 1000000;
-    while (XMC_USIC_CH_GetTransmitBufferStatus(usic_2_ch_1_HW) == XMC_USIC_CH_TBUF_STATUS_BUSY)
+    while (XMC_USIC_CH_GetTransmitBufferStatus(usic_0_ch_1_HW) == XMC_USIC_CH_TBUF_STATUS_BUSY)
     {
         if (--ready_timeout == 0)
         {
@@ -24,17 +24,17 @@ static void lcd_send_byte(uint8_t value)
             return;
         }
     }
-    XMC_SPI_CH_Transmit(usic_2_ch_1_HW, value, XMC_SPI_CH_MODE_STANDARD);
+    XMC_SPI_CH_Transmit(usic_0_ch_1_HW, value, XMC_SPI_CH_MODE_STANDARD);
     uint32_t timeout = 1000000;
-    while ((XMC_SPI_CH_GetStatusFlag(usic_2_ch_1_HW) & LCD_RX_FLAGS) == 0)
+    while ((XMC_SPI_CH_GetStatusFlag(usic_0_ch_1_HW) & LCD_RX_FLAGS) == 0)
     {
         if (--timeout == 0)
         {
             lcd_spi_failed = true; printf("LCD: receive timeout; LCD disabled\r\n"); return;
         }
     }
-    (void)XMC_SPI_CH_GetReceivedData(usic_2_ch_1_HW);
-    XMC_SPI_CH_ClearStatusFlag(usic_2_ch_1_HW, LCD_RX_FLAGS);
+    (void)XMC_SPI_CH_GetReceivedData(usic_0_ch_1_HW);
+    XMC_SPI_CH_ClearStatusFlag(usic_0_ch_1_HW, LCD_RX_FLAGS);
 }
 
 void lcd_write_command(uint8_t command)
@@ -66,16 +66,16 @@ static void lcd_write_register(uint8_t command, uint8_t value)
 void lcd_init(void)
 {
     printf("LCD: configured SPI rate %lu bit/s\r\n",
-           (unsigned long)XMC_USIC_CH_GetBaudrate(usic_2_ch_1_HW));
+           (unsigned long)XMC_USIC_CH_GetBaudrate(usic_0_ch_1_HW));
     /* Recalculate dividers after generated initialization. */
-    if (XMC_SPI_CH_SetBaudrate(usic_2_ch_1_HW, 5000000U) != XMC_SPI_CH_STATUS_OK)
+    if (XMC_SPI_CH_SetBaudrate(usic_0_ch_1_HW, 5000000U) != XMC_SPI_CH_STATUS_OK)
     {
         lcd_spi_failed = true;
         printf("LCD: cannot configure 5 MHz SPI\r\n");
         return;
     }
     printf("LCD: corrected SPI rate %lu bit/s\r\n",
-           (unsigned long)XMC_USIC_CH_GetBaudrate(usic_2_ch_1_HW));
+           (unsigned long)XMC_USIC_CH_GetBaudrate(usic_0_ch_1_HW));
     /* GPIO modes come from cybsp_init(). */
     XMC_Delay(10);
     XMC_GPIO_SetOutputLow(XMC_GPIO_PORT0, 15);
