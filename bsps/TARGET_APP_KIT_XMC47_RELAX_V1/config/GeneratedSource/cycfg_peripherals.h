@@ -30,6 +30,7 @@
 #define CYCFG_PERIPHERALS_H
 
 #include "cycfg_notices.h"
+#include "xmc_ccu4.h"
 #include "cycfg_routing.h"
 #include "xmc_uart.h"
 #include "xmc_spi.h"
@@ -38,6 +39,13 @@
 extern "C" {
 #endif /* defined(__cplusplus) */
 
+#define ccu4_1_ENABLED 1U
+#define ccu4_1_NUM 1U
+#define ccu4_1_HW CCU41
+#define ccu4_1_ch_1_ENABLED 1U
+#define ccu4_1_ch_1_NUM 1U
+#define ccu4_1_ch_1_HW CCU41_CC41
+#define ccu4_1_ch_1_TICK_NS 444U
 #define CYBSP_DEBUG_UART_ENABLED 1U
 #define CYBSP_DEBUG_UART_NUM 0U
 #define CYBSP_DEBUG_UART_HW XMC_UART0_CH0
@@ -53,6 +61,10 @@ extern "C" {
 #define usic_2_ch_1_HW XMC_SPI2_CH1
 #define usic_2_ch_1_SS_0_CHANNEL XMC_SPI_CH_SLAVE_SELECT_0
 
+extern const XMC_CCU4_SLICE_COMPARE_CONFIG_t ccu4_1_ch_1_compare_config;
+extern const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event0_config;
+extern const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event1_config;
+extern const XMC_CCU4_SLICE_EVENT_CONFIG_t ccu4_1_ch_1_event2_config;
 extern const XMC_UART_CH_CONFIG_t CYBSP_DEBUG_UART_config;
 extern const XMC_SPI_CH_CONFIG_t SPI0_config;
 extern const XMC_SPI_CH_CONFIG_t usic_2_ch_1_config;

@@ -106,7 +106,7 @@ VFP_SELECT=
 #
 # NOTE: Includes and defines should use the INCLUDES and DEFINES variable
 # above.
-CFLAGS=
+CFLAGS=-O0
 
 # Additional / custom C++ compiler flags.
 #
@@ -121,7 +121,7 @@ CXXFLAGS=
 ASFLAGS=
 
 # Additional / custom linker flags.
-LDFLAGS=--specs=nosys.specs
+LDFLAGS=--specs=nosys.specs -u_printf_float
 
 # Additional / custom libraries to link in to the application.
 LDLIBS=

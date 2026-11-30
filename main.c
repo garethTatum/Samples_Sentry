@@ -46,21 +46,6 @@
 #include "utility/printf.h"
 #include <stdio.h>
 
-/*******************************************************************************
- * Function Name: main
- ********************************************************************************
- * Summary:
- * This is the main function. It initializes the SPI interface and configures
- * SPI block for transmitting data.
- *
- * Parameters:
- *  void
- *
- * Return:
- *  int
- *
-*******************************************************************************/
-
 int main(void)
 {
     cy_rslt_t result;
@@ -82,6 +67,9 @@ int main(void)
     // 
     // #include "drivers/ps2_lcd_drivers.h"
     // ps2_lcd_main();
+    //
+    // #include "drivers/servo_drivers.h"
+    // servo_tof_main();
 }
 
 /* [] END OF FILE */
