@@ -14,7 +14,7 @@ void Turret_tilt_set_speed(Turret_tilt *tt, const int16_t speed) {
 }
 
 
-int Turret_pan_get_position(Turret_tilt *tt) {
+int Turret_tilt_get_position(Turret_tilt *tt) {
     XMC_VADC_GROUP_ScanTriggerConversion(VADC_G0);
     return XMC_VADC_GROUP_GetResult(VADC_G0, tt->adc_channel);
 }

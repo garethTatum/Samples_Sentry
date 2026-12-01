@@ -14,12 +14,12 @@ static void turret_main(void) {
     Turret turret;
     Turret_init(&turret);
 
-    const int16_t tilt_power = 900;
-    const int16_t pan_power = 900;
+    const int16_t tilt_power = 1000;
+    const int16_t pan_power = 1000;
     for (;;) {
         printf("Tilt power to %d%%\n", tilt_power/10);
         Turret_tilt_set_speed(&turret.tt, tilt_power);
-        XMC_Delay(1000);
+        XMC_Delay(750);
         
         puts("Turning off power");
         Turret_tilt_set_speed(&turret.tt, 0);
@@ -27,7 +27,7 @@ static void turret_main(void) {
         
         printf("Tilt power to -%d%%\n", tilt_power/10);
         Turret_tilt_set_speed(&turret.tt, -tilt_power);
-        XMC_Delay(2000);
+        XMC_Delay(750);
         
         puts("Turning off power");
         Turret_tilt_set_speed(&turret.tt, 0);
@@ -35,15 +35,15 @@ static void turret_main(void) {
         
         printf("pan power to %d%%\n", pan_power/10);
         Turret_pan_set_speed(&turret.tp, pan_power);
-        XMC_Delay(3000);
+        XMC_Delay(2000);
         
         puts("Turning off power");
         Turret_pan_set_speed(&turret.tp, 0);
-        XMC_Delay(2000);
+        XMC_Delay(1000);
         
         printf("pan power to -%d%%\n", pan_power/10);
         Turret_pan_set_speed(&turret.tp, -pan_power);
-        XMC_Delay(3000);
+        XMC_Delay(2000);
         
         puts("Turning off power");
         Turret_pan_set_speed(&turret.tp, 0);
