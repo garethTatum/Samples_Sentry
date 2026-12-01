@@ -114,6 +114,7 @@ extern "C" {
 #define vadc_0_group_1_ENABLED 1U
 #define vadc_0_group_1_HW VADC_G1
 #define vadc_0_group_1_NUM 1U
+#define vadc_0_group_1_SCAN_CHANNELS 3U
 #define vadc_0_group_1_SR0_INTERRUPT_HANDLER VADC0_G1_0_IRQHandler
 #define vadc_0_group_1_SR1_INTERRUPT_HANDLER VADC0_G1_1_IRQHandler
 #define vadc_0_group_1_SR2_INTERRUPT_HANDLER VADC0_G1_2_IRQHandler
@@ -153,6 +154,7 @@ extern const XMC_SPI_CH_CONFIG_t SPI0_config;
 extern const XMC_UART_CH_CONFIG_t usic_2_ch_0_config;
 extern const XMC_VADC_RESULT_CONFIG_t vadc_0_group_1_result_0_config;
 extern const XMC_VADC_RESULT_CONFIG_t vadc_0_group_1_result_1_config;
+extern const XMC_VADC_SCAN_CONFIG_t vadc_0_group_1_scan_config;
 extern const XMC_VADC_GROUP_CLASS_t vadc_0_1_iclass_0;
 extern const XMC_VADC_GROUP_CLASS_t vadc_0_1_iclass_1;
 extern const XMC_VADC_CHANNEL_CONFIG_t vadc_0_group_1_ch_0_config;

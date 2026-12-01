@@ -278,6 +278,18 @@ const XMC_VADC_RESULT_CONFIG_t vadc_0_group_1_result_1_config =
     .part_of_fifo = (uint32_t) false,
     .event_gen_enable = false,
 };
+const XMC_VADC_SCAN_CONFIG_t vadc_0_group_1_scan_config =
+{
+    .conv_start_mode = (uint32_t) XMC_VADC_STARTMODE_WFS,
+    .req_src_priority = (uint32_t) XMC_VADC_GROUP_RS_PRIORITY_0,
+    .trigger_edge = (uint32_t) XMC_VADC_TRIGGER_EDGE_NONE,
+    .timer_mode = (uint32_t) false,
+    .external_trigger = (uint32_t) false,
+    .req_src_interrupt = (uint32_t) false,
+    .enable_auto_scan = (uint32_t) true,
+    .load_mode = (uint32_t) XMC_VADC_SCAN_LOAD_OVERWRITE,
+    .src_specific_result_reg = (uint32_t) 0,
+};
 const XMC_VADC_GROUP_CLASS_t vadc_0_1_iclass_0 =
 {
     .sample_time_std_conv = (uint32_t) 0,
@@ -451,10 +463,21 @@ void init_cycfg_peripherals(void)
     XMC_USIC_CH_SetFractionalDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL, 969U);
     XMC_USIC_CH_SetBaudrateDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 36U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 15U);
     XMC_UART_CH_Start(usic_2_ch_0_HW);
+    /* Request source initializations. */
+    XMC_VADC_GROUP_ScanSetGatingMode(vadc_0_group_1_HW, (XMC_VADC_GATEMODE_t) XMC_VADC_GATEMODE_IGNORE );
+    XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR0);
+    XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR1);
+    XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR2);
+    XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR3);
+    XMC_VADC_GROUP_ScanDisableArbitrationSlot(vadc_0_group_1_HW); 
+    XMC_VADC_GROUP_ScanInit(vadc_0_group_1_HW, &vadc_0_group_1_scan_config);
     
     /* RESULT init. */
     XMC_VADC_GROUP_ResultInit(vadc_0_group_1_HW, (uint32_t)0, &vadc_0_group_1_result_0_config);
     XMC_VADC_GROUP_ResultInit(vadc_0_group_1_HW, (uint32_t)1, &vadc_0_group_1_result_1_config);
+    
+    /* Insert channels into the scan request sources. */
+    XMC_VADC_GROUP_ScanAddMultipleChannels(vadc_0_group_1_HW, vadc_0_group_1_SCAN_CHANNELS);
     /* Channel init. */
     XMC_VADC_GROUP_ChannelInit(vadc_0_group_1_HW, (uint32_t)0, &vadc_0_group_1_ch_0_config);
     /* Channel init. */

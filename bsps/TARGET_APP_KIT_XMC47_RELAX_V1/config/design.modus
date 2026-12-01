@@ -1469,9 +1469,9 @@
                         <Param id="group_request_sources_assigned_channel_id_3" value="false"/>
                         <Param id="group_request_sources_assigned_channel_id_4" value="false"/>
                         <Param id="group_request_sources_assigned_channel_id_5" value="false"/>
-                        <Param id="group_request_sources_assigned_channel_id_6" value="false"/>
-                        <Param id="group_request_sources_assigned_channel_id_7" value="false"/>
-                        <Param id="group_request_sources_autoscan_enabled_id" value="false"/>
+                        <Param id="group_request_sources_assigned_channel_id_6" value="true"/>
+                        <Param id="group_request_sources_assigned_channel_id_7" value="true"/>
+                        <Param id="group_request_sources_autoscan_enabled_id" value="true"/>
                         <Param id="group_request_sources_background_assigned_channel_id_0" value="false"/>
                         <Param id="group_request_sources_background_assigned_channel_id_1" value="false"/>
                         <Param id="group_request_sources_background_assigned_channel_id_2" value="false"/>
@@ -1510,7 +1510,7 @@
                         <Param id="group_request_sources_refill_id_6" value="false"/>
                         <Param id="group_request_sources_refill_id_7" value="false"/>
                         <Param id="group_request_sources_scan_external_trigger_id" value="false"/>
-                        <Param id="group_request_sources_scan_gating_functionality_id" value="BLOCK"/>
+                        <Param id="group_request_sources_scan_gating_functionality_id" value="IGNORE"/>
                         <Param id="group_request_sources_scan_request_interrupt_id" value="false"/>
                         <Param id="group_request_sources_scan_specific_result_id" value="16"/>
                         <Param id="group_request_sources_scan_timer_mode_id" value="false"/>

@@ -63,14 +63,14 @@ int main(void)
     // for (;;) {}
 
     // Case 2: Starting with a premade driver
-    // #include "drivers/ps2_drivers.h"
-    // ps2_main_1(); or ps2_main_2();
+    #include "drivers/ps2_drivers.h"
+    ps2_main_1(); //or ps2_main_2();
     // 
     // #include "drivers/ps2_lcd_drivers.h"
     // ps2_lcd_main();
     //
-    #include "drivers/servo_drivers.h"
-    servo_tof_main();
+    // #include "drivers/servo_drivers.h"
+    // servo_tof_main();
 }
 
 /* [] END OF FILE */
