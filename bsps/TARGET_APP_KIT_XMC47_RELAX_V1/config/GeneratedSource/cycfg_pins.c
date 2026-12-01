@@ -76,9 +76,9 @@ const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_RX_config =
     .mode = (XMC_GPIO_MODE_t)CYBSP_DEBUG_UART_RX_MODE,
     .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
 };
-const XMC_GPIO_CONFIG_t CYBSP_DEBUG_UART_TX_config =
+const XMC_GPIO_CONFIG_t ioss_0_port_5_pin_0_config =
 {
-    .mode = (XMC_GPIO_MODE_t)CYBSP_DEBUG_UART_TX_MODE,
+    .mode = (XMC_GPIO_MODE_t)ioss_0_port_5_pin_0_MODE,
     .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
 };
 const XMC_GPIO_CONFIG_t ioss_0_port_1_pin_8_config =

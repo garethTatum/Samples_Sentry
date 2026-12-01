@@ -328,6 +328,28 @@ extern "C" {
 #define CYBSP_QSPI_D0_PORT XMC_GPIO_PORT4
 #define CYBSP_QSPI_D0_PORT_NUM 4U
 #define CYBSP_QSPI_D0_PIN 7U
+#define ioss_0_port_5_pin_0_ENABLED 1U
+#define ioss_0_port_5_pin_0_PORT XMC_GPIO_PORT5
+#define ioss_0_port_5_pin_0_PORT_NUM 5U
+#define ioss_0_port_5_pin_0_PIN 0U
+#ifndef ioss_0_port_5_pin_0_ALT
+    #define ioss_0_port_5_pin_0_ALT 0U
+#endif
+#define ioss_0_port_5_pin_0_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_5_pin_0_ALT)
+#ifndef ioss_0_port_5_pin_0_HWO
+    #define ioss_0_port_5_pin_0_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
+#define ioss_0_port_5_pin_1_ENABLED 1U
+#define ioss_0_port_5_pin_1_PORT XMC_GPIO_PORT5
+#define ioss_0_port_5_pin_1_PORT_NUM 5U
+#define ioss_0_port_5_pin_1_PIN 1U
+#ifndef ioss_0_port_5_pin_1_INPUT
+    #define ioss_0_port_5_pin_1_INPUT 0U
+#endif
+#define ioss_0_port_5_pin_1_MODE (XMC_GPIO_MODE_INPUT_TRISTATE | ioss_0_port_5_pin_1_INPUT)
+#ifndef ioss_0_port_5_pin_1_HWO
+    #define ioss_0_port_5_pin_1_HWO XMC_GPIO_HWCTRL_DISABLED
+#endif
 #define CYBSP_USER_LED2_ENABLED 1U
 #define CYBSP_USER_LED2_PORT XMC_GPIO_PORT5
 #define CYBSP_USER_LED2_PORT_NUM 5U
