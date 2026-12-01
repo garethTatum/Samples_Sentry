@@ -5,10 +5,10 @@ extern void vl53_platform_timebase_init(void);
 
 VL53LX_Error TOF_Reset(VL53LX_Dev_t *Dev) {
     // Reset by setting XSHUT low then high
-    XMC_GPIO_SetOutputLow(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN);
+    XMC_GPIO_SetOutputLow(ioss_0_port_0_pin_6_PORT, ioss_0_port_0_pin_6_PIN);
     VL53LX_WaitMs(Dev, 10);
 
-    XMC_GPIO_SetOutputHigh(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN);
+    XMC_GPIO_SetOutputHigh(ioss_0_port_0_pin_6_PORT, ioss_0_port_0_pin_6_PIN);
     VL53LX_WaitMs(Dev, 10);
 
     VL53LX_Error st;

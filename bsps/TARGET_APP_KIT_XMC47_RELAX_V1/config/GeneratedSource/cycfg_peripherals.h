@@ -45,6 +45,9 @@ extern "C" {
 #define ccu4_0_ENABLED 1U
 #define ccu4_0_NUM 0U
 #define ccu4_0_HW CCU40
+#define ccu4_1_ENABLED 1U
+#define ccu4_1_NUM 1U
+#define ccu4_1_HW CCU41
 #define ccu4_2_ENABLED 1U
 #define ccu4_2_NUM 2U
 #define ccu4_2_HW CCU42

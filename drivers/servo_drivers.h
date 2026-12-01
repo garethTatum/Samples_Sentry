@@ -9,10 +9,10 @@ static VL53LX_MultiRangingData_t ranging;
 
 static Servo_t  tof_servo;
 
-static void servo_tof_main(void) {
+void servo_tof_main(void) {
     // Initialize devices
     TOF_Init(&vl53_dev, 0x29);
-    Servo_Init(&tof_servo, CCU41, CCU41_CC41, 44999, 1100, 5400);
+    Servo_Init(&tof_servo, CCU42, CCU42_CC42, 44999, 1100, 5400);
 
     Servo_SetAngle(&tof_servo, 1350);
 
@@ -53,7 +53,7 @@ static void servo_tof_main(void) {
 
         XMC_Delay(100);
         Servo_SetAngle(&tof_servo, CR_val);
-        // printf("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
+        printf("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
 
         if (down) {
             // CR_val = 5400 - 225*i;

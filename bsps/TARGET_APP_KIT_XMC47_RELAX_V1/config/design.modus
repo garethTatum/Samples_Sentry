@@ -297,13 +297,19 @@
                         <Param id="trap_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                     </Parameters>
                 </Personality>
+                <Personality template="xmc_ccu4_global" version="1.0" instance="7MZXej2tu4Q">
+                    <Block location="ccu4[1]" locked="true"/>
+                    <Parameters>
+                        <Param id="mc_shadow_tx_function" value="XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR"/>
+                    </Parameters>
+                </Personality>
                 <Personality template="xmc_ccu4_global" version="1.0" instance="gd7tdgkmqVQ">
                     <Block location="ccu4[2]" locked="true"/>
                     <Parameters>
                         <Param id="mc_shadow_tx_function" value="XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_ccu4" version="2.0" instance="zg8MznHdFlQ">
+                <Personality template="xmc_ccu4" version="2.0" instance="2Aka3cbBaxM">
                     <Block location="ccu4[2].ch[2]" locked="true"/>
                     <Parameters>
                         <Param id="automatic_shadow_transfer_request_on_compare_write" value="false"/>
@@ -387,7 +393,7 @@
                         <Param id="trap_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_ccu4" version="2.0" instance="hqlj6MRI-y0">
+                <Personality template="xmc_ccu4" version="2.0" instance="aWoFbbONjzE">
                     <Block location="ccu4[2].ch[3]" locked="true"/>
                     <Parameters>
                         <Param id="automatic_shadow_transfer_request_on_compare_write" value="false"/>

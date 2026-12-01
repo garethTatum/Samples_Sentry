@@ -19,5 +19,5 @@ uint8_t Servo_GetAngle(Servo_t * servo) {
 void Servo_SetAngle(Servo_t * servo, uint16_t angle) {
     uint16_t compare_val = (angle / (float)(180.0/(servo->deg180 - servo->deg0))) + servo->deg0;
     XMC_CCU4_SLICE_SetTimerCompareMatch(servo->slice, compare_val);
-    XMC_CCU4_EnableShadowTransfer(servo->module, 0b10000);
+    XMC_CCU4_EnableShadowTransfer(servo->module, 0xffffffff);
 }

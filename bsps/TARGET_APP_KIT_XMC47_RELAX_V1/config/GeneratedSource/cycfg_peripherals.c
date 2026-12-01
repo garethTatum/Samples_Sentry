@@ -329,6 +329,8 @@ void init_cycfg_peripherals(void)
 {
     XMC_CCU4_Init(ccu4_0_HW, XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR);
     XMC_CCU4_StartPrescaler(ccu4_0_HW);
+    XMC_CCU4_Init(ccu4_1_HW, XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR);
+    XMC_CCU4_StartPrescaler(ccu4_1_HW);
     XMC_CCU4_Init(ccu4_2_HW, XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR);
     XMC_CCU4_StartPrescaler(ccu4_2_HW);
     /* Update group input classes configuration. */
