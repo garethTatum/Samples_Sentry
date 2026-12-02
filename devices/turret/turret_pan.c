@@ -1,8 +1,8 @@
 #include "devices/turret/turret_pan.h"
 
 void Turret_pan_init(Turret_pan *tp) {
-    Gpio_pin gp1 = { P0_12 };
-    Gpio_pin gp2 = { P3_11 };
+    Gpio_pin gp1 = { P3_12 };
+    Gpio_pin gp2 = { P3_13 };
     Hbridge_motor_init(&tp->hm, gp1, gp2, CCU40, CCU40_CC41, 1124, 0);
     tp->adc_channel = 0;
     tp->speed = 0;

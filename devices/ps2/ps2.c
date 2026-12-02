@@ -301,6 +301,11 @@ char ps2_udlrs(void)
                     printf("down\n");
                     test = 'd';
                 }
+                //right trigger press
+                if ((rx[4] & 0x02) == 0){
+                    printf("right trigger pressed\n");
+                    test = 's';
+                }
             } else {
                 printf("  Analog mode confirmed: Right X=%u Y=%u | Left X=%u Y=%u\r\n",
                        (unsigned int)rx[5], (unsigned int)rx[6],

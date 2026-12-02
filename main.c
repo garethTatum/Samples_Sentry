@@ -47,6 +47,8 @@
 #include "drivers/servo_drivers.h"
 #include "drivers/ps2_drivers.h"
 #include "drivers/turret_drivers.h"
+#include "drivers/manual_driver.h"
+
 
 int main(void)
 {
@@ -64,17 +66,15 @@ int main(void)
     // for (;;) {}
 
     // Case 2: Starting with a premade driver
-    // #include "drivers/ps2_drivers.h"
-    // ps2_main_1(); //or ps2_main_2();
-    // 
+    //ps2_main_1(); //or ps2_main_2();
+    // s
     // #include "drivers/ps2_lcd_drivers.h"
     // ps2_lcd_main();
     //
     // #include "drivers/servo_drivers.h"
     // servo_tof_main();
-
-    
-    turret_main();
+   
+    manual();
 }
 
 /* [] END OF FILE */
