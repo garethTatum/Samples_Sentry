@@ -353,6 +353,7 @@ void init_cycfg_peripherals(void)
     XMC_VADC_GROUP_Init(vadc_0_group_1_HW, &vadc_0_group1_init_config);
     XMC_VADC_GROUP_SetPowerMode(vadc_0_group_1_HW, (XMC_VADC_GROUP_POWERMODE_t) XMC_VADC_GROUP_POWERMODE_NORMAL);
     XMC_VADC_GLOBAL_DisablePostCalibration(vadc_0_HW, 1U);
+    XMC_VADC_GLOBAL_StartupCalibration(vadc_0_HW);
     XMC_CCU4_SLICE_CompareInit(ccu4_0_ch_0_HW, &ccu4_0_ch_0_compare_config);
     XMC_CCU4_SLICE_SetTimerCompareMatch(ccu4_0_ch_0_HW, 0U);
     XMC_CCU4_SLICE_SetTimerPeriodMatch(ccu4_0_ch_0_HW, 1124U);
@@ -469,7 +470,6 @@ void init_cycfg_peripherals(void)
     XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR1);
     XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR2);
     XMC_VADC_GROUP_ScanSetReqSrcEventInterruptNode(vadc_0_group_1_HW, (XMC_VADC_SR_t) XMC_VADC_SR_GROUP_SR3);
-    XMC_VADC_GROUP_ScanDisableArbitrationSlot(vadc_0_group_1_HW); 
     XMC_VADC_GROUP_ScanInit(vadc_0_group_1_HW, &vadc_0_group_1_scan_config);
     
     /* RESULT init. */

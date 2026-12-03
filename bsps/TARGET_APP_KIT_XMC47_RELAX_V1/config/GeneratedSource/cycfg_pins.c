@@ -92,6 +92,11 @@ const XMC_GPIO_CONFIG_t ioss_0_port_1_pin_9_config =
     .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
     .output_strength = XMC_GPIO_OUTPUT_STRENGTH_STRONG_MEDIUM_EDGE,
 };
+const XMC_GPIO_CONFIG_t ioss_0_port_3_pin_3_config =
+{
+    .mode = (XMC_GPIO_MODE_t)ioss_0_port_3_pin_3_MODE,
+    .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
+};
 const XMC_GPIO_CONFIG_t ioss_0_port_3_pin_4_config =
 {
     .mode = (XMC_GPIO_MODE_t)ioss_0_port_3_pin_4_MODE,
@@ -214,6 +219,8 @@ void init_cycfg_pins(void)
     XMC_GPIO_SetHardwareControl(ioss_0_port_1_pin_8_PORT, ioss_0_port_1_pin_8_PIN, ioss_0_port_1_pin_8_HWO);
     XMC_GPIO_Init(ioss_0_port_1_pin_9_PORT, ioss_0_port_1_pin_9_PIN, &ioss_0_port_1_pin_9_config);
     XMC_GPIO_SetHardwareControl(ioss_0_port_1_pin_9_PORT, ioss_0_port_1_pin_9_PIN, ioss_0_port_1_pin_9_HWO);
+    XMC_GPIO_Init(ioss_0_port_3_pin_3_PORT, ioss_0_port_3_pin_3_PIN, &ioss_0_port_3_pin_3_config);
+    XMC_GPIO_SetHardwareControl(ioss_0_port_3_pin_3_PORT, ioss_0_port_3_pin_3_PIN, ioss_0_port_3_pin_3_HWO);
     XMC_GPIO_Init(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN, &ioss_0_port_3_pin_4_config);
     XMC_GPIO_SetHardwareControl(ioss_0_port_3_pin_4_PORT, ioss_0_port_3_pin_4_PIN, ioss_0_port_3_pin_4_HWO);
     XMC_GPIO_Init(CYBSP_MMC_CMD_PORT, CYBSP_MMC_CMD_PIN, &CYBSP_MMC_CMD_config);

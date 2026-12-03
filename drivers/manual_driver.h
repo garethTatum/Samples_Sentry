@@ -43,21 +43,27 @@ static void manual(void) {
                 tilt = -speed;
                 break;
             case 'l':
-                pan = speed;
+                // pan = speed
+                Turret_pan_set_position(&turret.tp, 50);
                 break;
             case 'r':
-                pan = -speed;
+                // pan = -speed;
+                Turret_pan_set_position(&turret.tp, -50);
                 break;
             case 's':
                 shoot = shoot_speed;
                 break;
             default:
+                Turret_pan_set_speed(&turret.tp, 0);
                 break;
         }
-        Turret_pan_set_speed(&turret.tp, pan);
+        // Turret_pan_set_speed(&turret.tp, pan);
         Turret_tilt_set_speed(&turret.tt, tilt);
         Turret_shooter_shoot(&turret.ts, shoot);
-        
+        printf("Pan position: %d\n", Turret_pan_get_position(&turret.tp));
+        printf("Tilt position: %d\n", Turret_tilt_get_position(&turret.tt));
+
+        Turret_tick(&turret);
         XMC_Delay(50);
     }
 }

@@ -6,3 +6,8 @@ void Turret_init(Turret *t) {
     Turret_tilt_init(&t->tt);
     Turret_pan_init(&t->tp);
 }
+
+void Turret_tick(Turret *t) {
+    Turret_pan_tick(&t->tp);
+    Turret_tilt_tick(&t->tt);
+}

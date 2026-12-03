@@ -11,6 +11,8 @@ typedef struct Turret_t {
     Turret_pan     tp;
 } Turret;
 
+
 void Turret_init(Turret *t);
+void Turret_tick(Turret *t);
 
 #endif //__TURRET_H__

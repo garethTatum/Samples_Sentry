@@ -1360,7 +1360,7 @@
                         <Param id="external_event_select_type_3" value="GROUP_SR0"/>
                         <Param id="function_configuration_background_source_init_id" value="false"/>
                         <Param id="function_configuration_enable_gain_offset_calibration_id" value="true"/>
-                        <Param id="function_configuration_startup_calibration_id" value="false"/>
+                        <Param id="function_configuration_startup_calibration_id" value="true" note="Recommended by Gemini to ADC calibrates upon initialization"/>
                         <Param id="general_settings_analog_clock_divider_id" value="2"/>
                         <Param id="general_settings_analog_reference_voltage_id" value="2"/>
                         <Param id="general_settings_arbiter_clock_divider_id" value="1"/>
@@ -1426,8 +1426,10 @@
                     <Block location="vadc[0].group[1]" locked="true"/>
                     <Parameters>
                         <Param id="group_arbitration_slot_enable_id_0" value="false"/>
-                        <Param id="group_arbitration_slot_enable_id_1" value="false"/>
+                        <Param id="group_arbitration_slot_enable_id_1" value="true"/>
                         <Param id="group_arbitration_slot_enable_id_2" value="false"/>
+                        <Param id="group_arbitration_slot_mode_id_1" value="WFS"/>
+                        <Param id="group_arbitration_slot_priority_id_1" value="0"/>
                         <Param id="group_channels_result_register_id_0" value="0"/>
                         <Param id="group_channels_result_register_id_1" value="1"/>
                         <Param id="group_channels_result_register_id_2" value="2"/>
@@ -1503,7 +1505,7 @@
                         <Param id="group_request_sources_external_trigger_edge_id" value="XMC_VADC_TRIGGER_EDGE_NONE"/>
                         <Param id="group_request_sources_external_trigger_event_id" value="XMC_VADC_TRIGGER_EDGE_NONE"/>
                         <Param id="group_request_sources_external_trigger_id" value="false"/>
-                        <Param id="group_request_sources_gating_functionality_id" value="BLOCK"/>
+                        <Param id="group_request_sources_gating_functionality_id" value="IGNORE"/>
                         <Param id="group_request_sources_queue_input_id_0" value="None"/>
                         <Param id="group_request_sources_queue_input_id_1" value="None"/>
                         <Param id="group_request_sources_queue_input_id_2" value="None"/>

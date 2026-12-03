@@ -48,6 +48,7 @@ extern "C" {
 #define ioss_0_port_1_pin_5_ALT XMC_GPIO_MODE_OUTPUT_ALT2
 #define ioss_0_port_1_pin_8_ALT XMC_GPIO_MODE_OUTPUT_ALT4
 #define ioss_0_port_1_pin_9_ALT XMC_GPIO_MODE_OUTPUT_ALT4
+#define ioss_0_port_3_pin_3_ALT XMC_GPIO_MODE_OUTPUT_ALT3
 #define ioss_0_port_3_pin_4_ALT XMC_GPIO_MODE_OUTPUT_ALT3
 #define ioss_0_port_3_pin_14_INPUT XMC_GPIO_MODE_INPUT_TRISTATE
 #define ioss_0_port_6_pin_1_ALT XMC_GPIO_MODE_OUTPUT_ALT2
