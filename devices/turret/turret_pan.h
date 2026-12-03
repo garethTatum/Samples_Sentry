@@ -12,7 +12,6 @@
 #define RIGHT_PAN  2600
 #define LEFT_PAN   1400
 
-
 #define PAN_BOUNDS 8
  
 typedef struct Turret_pan_t {

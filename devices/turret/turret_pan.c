@@ -9,7 +9,7 @@ void Turret_pan_init(Turret_pan *tp) {
     tp->adc_channel = 0;
     tp->speed = 0;
     tp->mode = VELOCITY;
-    init_pid(&tp->pid, 8.0, 0.0, 0.0, 900, 500);
+    init_pid(&tp->pid, 10.0, 0.5, 0.5, 900, 650);
 }
 
 void Turret_pan_set_speed(Turret_pan *tp, const int16_t speed) {
@@ -27,6 +27,7 @@ int16_t Turret_pan_get_position(Turret_pan *tp) {
 void Turret_pan_set_position(Turret_pan *tp, const int16_t position) {
     tp->mode = POSITION;
     tp->desired_position = position;
+    reset_pid(&tp->pid);
 }
 
 void Turret_pan_tick(Turret_pan *tp) {

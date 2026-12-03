@@ -46,8 +46,10 @@
 #include <stdio.h>
 #include "drivers/servo_drivers.h"
 #include "drivers/ps2_drivers.h"
+#include "drivers/pixycam_drivers.h"
 #include "drivers/turret_drivers.h"
 #include "drivers/manual_driver.h"
+#include "drivers/automatic_driver.h"
 
 
 int main(void)
@@ -75,6 +77,8 @@ int main(void)
     // servo_tof_main();
    
     manual();
+    // automatic();
+    // pixycam_turret_main();
 }
 
 /* [] END OF FILE */

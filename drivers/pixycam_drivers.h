@@ -65,7 +65,7 @@ static void pixycam_turret_main(void) {
                 speed = clamp16((block.w * block.h) / 20, 0, 400);
                 printf("w=%u, h=%u, A=w*h=%u, clamp(%u / 20=%u, 0, 400)=%u\n", block.w, block.h, block.w*block.h, block.w*block.h, block.w*block.h/20, speed);
 
-                Turret_shooter_shoot(&turret.ts, speed);
+                // Turret_shooter_shoot(&turret.ts, speed);
             } else {
                 puts("no block error but also no block found");
             }
@@ -74,7 +74,7 @@ static void pixycam_turret_main(void) {
         }
                 
         printf("Shooting with speed=%u%%\n", speed/10);
-        Turret_shooter_shoot(&turret.ts, speed);
+        // Turret_shooter_shoot(&turret.ts, speed);
     }
 }
 
