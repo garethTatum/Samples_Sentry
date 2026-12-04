@@ -1,3 +1,6 @@
+#ifndef  __UTILITY_PID_H__
+#define  __UTILITY_PID_H__
+
 #include <stdint.h>
 #include <stdio.h>
 #include "utility/math.h"
@@ -18,3 +21,5 @@ typedef struct pid_constants_t {
 void init_pid(pid_constants* pid, double p, double i, double d, double max_value, double base_offset);
 void reset_pid(pid_constants* pid);
 double get_pid_value(pid_constants* pid, double error);
+
+#endif //__UTILITY_PID_H__
