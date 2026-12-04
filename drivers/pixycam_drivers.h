@@ -27,7 +27,7 @@ static void pixycam_turret_main(void) {
 
     for (;;)
     {
-        XMC_Delay(500);
+        XMC_Delay(50);
         printf("\033[2J\033[H");
        
         // Wait until the pixycam is alive

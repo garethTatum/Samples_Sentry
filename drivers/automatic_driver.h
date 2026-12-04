@@ -30,15 +30,21 @@ static void automatic(void) {
 
     Pixy2 pixy2;
     Pixy2_init(&pixy2, &uart_ch2_0);
+
+    pid_constants tilt_pid, pan_pid;
+
+    init_pid(&tilt_pid, 2.5, 0.01, 0, 1000, 700);
+    init_pid(&pan_pid, 3, 0, 0, 1000, 600);
     
     bool inited = false;
 
-    const int16_t speed = 900;
+    // const int16_t speed = 900;
     const uint16_t shoot_speed = 700;
 
     uint32_t probe_count = 0;
     while (1)
     {       
+        printf("\033[2J\033[H");
         // ====== PIXYCAM INITIALIZATION ======
         // Wait until the pixycam is alive
         if (!inited && Pixy2_is_live(&pixy2) == PIXY_TIMEDOUT) {
@@ -50,6 +56,9 @@ static void automatic(void) {
             Pixy2_result ver_res = Pixy2_get_version(&pixy2, &pixy_ver);
             if (ver_res == PIXY_OK) {
                 Pixycam_version_print(&pixy_ver);
+                uint16_t frame_width, frame_height;
+                Pixy2_result resolution_res = Pixy2_get_resolution(&pixy2, &frame_width, &frame_height);
+                printf("width %u, height %u\n", frame_width, frame_height);
             } else {
                 puts("Couldn't fetch version");
                 continue;
@@ -60,7 +69,6 @@ static void automatic(void) {
         }
 
         // ====== PS2 POLLING ======
-        printf("\033[2J\033[H");
         printf("Starting digital poll %lu\r\n", (unsigned long)++probe_count);
         char direction = ps2_udlrs();
         // int16_t pan = 0;
@@ -69,6 +77,8 @@ static void automatic(void) {
 
         if (direction == 's') {
             Turret_shooter_shoot(&turret.ts, shoot_speed);
+        } else {
+            Turret_shooter_shoot(&turret.ts, 0);
         }
         // switch (direction)
         // {
@@ -107,6 +117,7 @@ static void automatic(void) {
         Pixycam_block block;
         uint8_t blocks_written;
         Pixy2_result blocks_res = Pixy2_get_blocks(&pixy2, true, 1, 1, &block, &blocks_written);
+
         if (blocks_res == PIXY_OK) {
             if (blocks_written > 0) {
                 Pixycam_block_print(&block);
@@ -115,8 +126,18 @@ static void automatic(void) {
                 // largest block found.
 
                 // TODO: PID to point turret at object
+                double tilt_error = PIXY_TARGET_CENTER_Y - (block.y+(1/2)*block.h);
+                int16_t tilt_speed = (int16_t)get_pid_value(&tilt_pid, tilt_error);
+                Turret_tilt_set_speed(&turret.tt, tilt_speed);
+                printf("Block y: %d, Block h: %d, Error: %f, Speed: %d\n", block.y, block.h, tilt_error, tilt_speed);
 
+                double pan_error = PIXY_TARGET_CENTER_X - (block.x+(1/2)*block.w);
+                int16_t pan_speed = (int16_t)get_pid_value(&pan_pid, pan_error);
+                Turret_pan_set_speed(&turret.tp, pan_speed);
+                printf("Block x: %d, Block w: %d, Error: %f, Speed: %d\n", block.x, block.w, pan_error, pan_speed);
             } else {
+                Turret_tilt_set_speed(&turret.tt, 0);
+                Turret_pan_set_speed(&turret.tp, 0);
                 puts("no block error but also no block found");
             }
         } else {

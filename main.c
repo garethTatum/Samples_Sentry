@@ -76,9 +76,9 @@ int main(void)
     // #include "drivers/servo_drivers.h"
     // servo_tof_main();
    
-    manual();
-    // automatic();
-    // pixycam_turret_main();
+    // manual();
+    automatic();
+//    pixycam_turret_main();
 }
 
 /* [] END OF FILE */
