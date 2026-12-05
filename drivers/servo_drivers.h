@@ -14,8 +14,12 @@ void servo_tof_main(void) {
     TOF_Init(&vl53_dev, 0x29);
     Servo_Init(&tof_servo, CCU42, CCU42_CC42, 44999, 1100, 5400);
 
-    Servo_SetAngle(&tof_servo, 1350);
+    Servo_SetAngle(&tof_servo, 90);
 
+    Turret turret;
+    Turret_init(&turret);
+
+    int mm;
     bool down = false;
     uint16_t CR_val = 90;
     int i = 0;
