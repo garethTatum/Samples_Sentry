@@ -3,6 +3,7 @@
 
 #include "devices/tof/vl53l4cx.h"
 #include "devices/servo/servo.h"
+#include "devices/turret/turret.h"
 
 static VL53LX_Dev_t              vl53_dev;        // static/global, the struct is large
 static VL53LX_MultiRangingData_t ranging;
@@ -10,20 +11,17 @@ static VL53LX_MultiRangingData_t ranging;
 static Servo_t  tof_servo;
 
 void servo_tof_main(void) {
-    // Initialize devices
     TOF_Init(&vl53_dev, 0x29);
     Servo_Init(&tof_servo, CCU42, CCU42_CC42, 44999, 1100, 5400);
 
     Servo_SetAngle(&tof_servo, 1350);
 
-    int mm;
     bool down = false;
-    uint16_t CR_val = 1350;
+    uint16_t CR_val = 90;
     int i = 0;
     int min_distance = 6000; // Max rated distance of TOF
     int min_angle = 0;
     while (1) {
-        // Test to make sure code is executing
         uint32_t input = XMC_GPIO_GetInput(CYBSP_USER_BTN_PORT, CYBSP_USER_BTN_PIN);
         if (input == 0) {
             XMC_GPIO_SetOutputHigh(CYBSP_USER_LED2_PORT, CYBSP_USER_LED2_PIN);
@@ -54,32 +52,28 @@ void servo_tof_main(void) {
         XMC_Delay(100);
         Servo_SetAngle(&tof_servo, CR_val);
         printf("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
-
         if (down) {
-            // CR_val = 5400 - 225*i;
-            CR_val = 180 - 10*i;
+            CR_val = 135 - 10 * i;
+        } else {
+            CR_val = 45 + 10 * i;
         }
-        else {
-            // CR_val = 1350 + 225*i;
-            CR_val = 10*i;
-        }
-        i = (i + 1);
-
-        if (i == 18) {
+        i++;
+        if (i == 10) {
             down = !down;
             i = 0;
-
-            // Quick and dirty, will fix later
-            if (down) { // every other pass
+            if (down) {
                 if (min_distance != 6000) {
                     printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
-                }
-                else {
+                    int16_t pan_target = 2 * (min_angle - 90);
+                    Turret_pan_set_position(&turret.tp, pan_target);
+                } else {
                     printf("No target detected\n");
                 }
                 min_distance = 6000;
             }
         }
+        Turret_tick(&turret);
+        XMC_Delay(50);
     }
 }
 
