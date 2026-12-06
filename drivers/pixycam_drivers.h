@@ -5,8 +5,7 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 
-#include "utility/printf.h"
-#include <stdio.h>
+#include "utility/log.h"
 
 #include "utility/uart.h"
 #include "utility/math.h"
@@ -28,11 +27,11 @@ static void pixycam_robot_arm_main(void) {
     for (;;)
     {
         XMC_Delay(50);
-        printf("\033[2J\033[H");
+        LOG("\033[2J\033[H");
        
         // Wait until the pixycam is alive
         if (!inited && Pixy2_is_live(&pixy2) == PIXY_TIMEDOUT) {
-            puts("Can't connect to the pixycam.");
+            LOG_ERROR("Can't connect to the pixycam.\n");
             continue;
         } else {
             // Once it is, print the version
@@ -41,7 +40,7 @@ static void pixycam_robot_arm_main(void) {
             if (ver_res == PIXY_OK) {
                 Pixycam_version_print(&pixy_ver);
             } else {
-                puts("Couldn't fetch version");
+                LOG_WARN("Couldn't fetch version\n");
                 continue;
             }
 
@@ -63,17 +62,17 @@ static void pixycam_robot_arm_main(void) {
                 // Set the motor speed proportional to the area of the
                 // largest block found.
                 speed = clamp16((block.w * block.h) / 20, 0, 400);
-                printf("w=%u, h=%u, A=w*h=%u, clamp(%u / 20=%u, 0, 400)=%u\n", block.w, block.h, block.w*block.h, block.w*block.h, block.w*block.h/20, speed);
+                LOG_DEBUG("w=%u, h=%u, A=w*h=%u, clamp(%u / 20=%u, 0, 400)=%u\n", block.w, block.h, block.w*block.h, block.w*block.h, block.w*block.h/20, speed);
 
                 // Robot_arm_led_intensity(&robot_arm.ts, speed);
             } else {
-                puts("no block error but also no block found");
+                LOG_DEBUG("no block error but also no block found\n");
             }
         } else {
-            puts("could not find the block");
+            LOG_WARN("could not find the block\n");
         }
                 
-        printf("Shooting with speed=%u%%\n", speed/10);
+        LOG_DEBUG("Shooting with speed=%u%%\n", speed/10);
         // Robot_arm_led_intensity(&robot_arm.ts, speed);
     }
 }

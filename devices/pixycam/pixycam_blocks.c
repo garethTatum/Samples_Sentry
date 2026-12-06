@@ -2,7 +2,7 @@
 #include "devices/pixycam/pixycam_constants.h"
 
 #include <stdbool.h>
-#include <stdio.h>
+#include "utility/log.h"
 
 void Pixycam_block_print(Pixycam_block *block) {
     if (block->signature > PIXY_CCC_MAX_SIGNATURE) {
@@ -23,11 +23,11 @@ void Pixycam_block_print(Pixycam_block *block) {
             }
         }
         sig[sig_index] = '\0';
-        printf("CC block sig: %s (%d decimal) x: %d y: %d width: %d height: %d angle: %d index: %d age: %d\n", 
+        LOG_DEBUG("CC block sig: %s (%d decimal) x: %d y: %d width: %d height: %d angle: %d index: %d age: %d\n", 
             sig, block->signature, block->x, block->y, block->w, block->h, block->angle, block->index, block->age);
     } else {
         // Regular block has angle always 0 so no need to print.
-        printf("sig: %d x: %d y: %d width: %d height: %d index: %d age: %d\n", 
+        LOG_DEBUG("sig: %d x: %d y: %d width: %d height: %d index: %d age: %d\n", 
             block->signature, block->x, block->y, block->w, block->h, block->index, block->age);
     }
 }

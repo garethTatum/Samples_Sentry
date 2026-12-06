@@ -1,11 +1,18 @@
-#ifndef  __UTILITY_LOG_H__
-#define  __UTILITY_LOG_H__
+#ifndef UTILITY_LOG_H
+#define UTILITY_LOG_H
 
 #include <stdio.h>
 
-#define LOG(...)       do { printf(__VA_ARGS__); } while (0)
-#define LOG_ERROR(...) do { printf("[ERROR] "); printf(__VA_ARGS__); } while (0)
-#define LOG_WARN(...)  do { printf("[WARN] ");  printf(__VA_ARGS__); } while (0)
-#define LOG_INFO(...)  do { printf("[INFO] ");  printf(__VA_ARGS__); } while (0)
+#ifdef ENABLE_PRINTF
+#define LOG(...) do { printf(__VA_ARGS__); } while (0)
+#else
+// Keep format checking without evaluating arguments or emitting output.
+#define LOG(...) do { if (0) { printf(__VA_ARGS__); } } while (0)
+#endif
 
-#endif //__UTILITY_LOG_H__
+#define LOG_ERROR(...) do { LOG("[ERROR] "); LOG(__VA_ARGS__); } while (0)
+#define LOG_WARN(...)  do { LOG("[WARN] ");  LOG(__VA_ARGS__); } while (0)
+#define LOG_DEBUG(...) do { LOG("[DEBUG] "); LOG(__VA_ARGS__); } while (0)
+#define LOG_INFO(...)  do { LOG("[INFO] ");  LOG(__VA_ARGS__); } while (0)
+
+#endif // UTILITY_LOG_H

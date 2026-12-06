@@ -2,7 +2,7 @@
 
 #include "utility/math.h"
 
-#include <stdio.h>
+#include "utility/log.h"
 
 void Hbridge_motor_init(
     Hbridge_motor *hm, 
@@ -58,7 +58,7 @@ void Hbridge_motor_set_speed(
     const int16_t speed
 ) {
     if (speed < -1000 || speed > 1000) {
-        printf("[ALERT] The provided speed %d is NOT between -1000 and 1000.\nNOT CHANGING\n", speed);
+        LOG_WARN("The provided speed %d is NOT between -1000 and 1000.\nNOT CHANGING\n", speed);
         return;
     }
 

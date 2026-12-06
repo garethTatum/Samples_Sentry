@@ -1,6 +1,6 @@
 #include "devices/robot_arm/robot_arm_pan.h"
 #include "utility/math.h"
-#include <stdio.h>
+#include "utility/log.h"
 
 void Robot_arm_pan_init(Robot_arm_pan *tp) {
     Gpio_pin gp1 = { P3_12 };
@@ -50,7 +50,7 @@ void Robot_arm_pan_tick(Robot_arm_pan *tp) {
             // Fun pid logic
             double error =(double)mapped_position - tp->desired_position;
             int16_t pid_value = (int16_t)get_pid_value(&tp->pid, error);
-            // printf("PAN mapped position: %f, pid: %d\n", error, pid_value);
+            // LOG_DEBUG("PAN mapped position: %f, pid: %d\n", error, pid_value);
             Hbridge_motor_set_speed(&tp->hm, -pid_value);
         break;
     }

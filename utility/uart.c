@@ -1,4 +1,5 @@
 #include "utility/uart.h"
+#include "utility/log.h"
 
 void Uart_init(Uart *uart, XMC_USIC_CH_t *const channel) {
     uart->channel     = channel;
@@ -147,7 +148,7 @@ Uart_result Uart_rx_8bit_with_checksum(Uart *uart, uint8_t *data, const size_t b
 
 void Uart_print_status(XMC_UART_CH_STATUS_FLAG_t status) {
     if (status == 0U) {
-        puts("No UART status flags set");
+        LOG_DEBUG("No UART status flags set\n");
         return;
     }
 
@@ -155,7 +156,7 @@ void Uart_print_status(XMC_UART_CH_STATUS_FLAG_t status) {
     #define PRINT_FLAG(flag)            \
         do {                           \
             if ((status & (flag)) != 0U) { \
-                puts(#flag);           \
+                LOG_DEBUG(#flag "\n");           \
             }                          \
         } while (0)
 

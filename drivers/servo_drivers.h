@@ -1,6 +1,7 @@
 #ifndef  __DRIVERS_SERVO_H__
 #define  __DRIVERS_SERVO_H__
 
+#include "utility/log.h"
 #include "devices/tof/vl53l4cx.h"
 #include "devices/servo/servo.h"
 #include "devices/robot_arm/robot_arm.h"
@@ -37,15 +38,17 @@ void servo_tof_main(void) {
 
         VL53LX_Error e = TOF_TakeMeasurement(&vl53_dev, &ranging);
         if (e != VL53LX_ERROR_NONE) {
-            printf("Error: %d\n", e);
-            printf("SDA=%d SCL=%d\n", XMC_GPIO_GetInput(XMC_GPIO_PORT0, 5), XMC_GPIO_GetInput(XMC_GPIO_PORT0, 11));
+            LOG_ERROR("Error: %d\n", e);
+            LOG_DEBUG("SDA=%lu SCL=%lu\n",
+                (unsigned long)XMC_GPIO_GetInput(XMC_GPIO_PORT0, 5),
+                (unsigned long)XMC_GPIO_GetInput(XMC_GPIO_PORT0, 11));
             TOF_Reset(&vl53_dev); // Reset the ToF because otherwise it keeps outputting stale data
         }
         for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
-            // printf("no error\n");
+            // LOG_DEBUG("no error\n");
             if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
                 mm = ranging.RangeData[i].RangeMilliMeter;
-                // printf("obj %d: %d mm\n", i, mm);
+                // LOG_DEBUG("obj %d: %d mm\n", i, mm);
                 if (mm < min_distance) {
                     min_distance = mm;
                     min_angle = Servo_GetAngle(&tof_servo);
@@ -55,7 +58,7 @@ void servo_tof_main(void) {
 
         XMC_Delay(100);
         Servo_SetAngle(&tof_servo, CR_val);
-        printf("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
+        LOG_DEBUG("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
         if (down) {
             CR_val = 135 - 10 * i;
         } else {
@@ -67,11 +70,11 @@ void servo_tof_main(void) {
             i = 0;
             if (down) {
                 if (min_distance != 6000) {
-                    printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+                    LOG_DEBUG("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
                     int16_t pan_target = 2 * (min_angle - 90);
                     Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
                 } else {
-                    printf("No target detected\n");
+                    LOG_DEBUG("No target detected\n");
                 }
                 min_distance = 6000;
             }

@@ -55,10 +55,11 @@ const char *PS2_button_to_label(PS2_button button) {
 
 void PS2_button_print_active(PS2_button_set *buttons) {
     if (*buttons == 0) {
-        LOG("NONE\n");
+        LOG_DEBUG("Active buttons: NONE\n");
         return;
     } 
 
+    LOG_DEBUG("Active buttons: ");
     const char *separator = "";
     for (PS2_button btn = 0; btn < BUTTONS_MAX; ++btn) {
         if (*buttons & (1u << btn)) {

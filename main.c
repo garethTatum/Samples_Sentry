@@ -1,9 +1,9 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 
-// This includes an overloaded _write() call that uses the UART channel connected to USB for printf calls.
+// Provide the UART _write implementation for logging.
 #include "utility/printf.h"
-#include <stdio.h>
+#include "utility/log.h"
 #include "drivers/manual_driver.h"
 #include "drivers/automatic_driver.h"
 // #include "drivers/pos_diagnostic.h"
@@ -47,7 +47,7 @@ int main(void)
     Pixy2 pixy2;
     Pixy2_init(&pixy2, &uart_ch2_0);
     if (Pixy2_is_live(&pixy2) == PIXY_TIMEDOUT) {
-        puts("Pixycam timed out");
+        LOG_ERROR("Pixycam timed out\n");
     }
 
     Pixycam_version pixy_ver;
@@ -55,14 +55,14 @@ int main(void)
     if (ver_res == PIXY_OK) {
         Pixycam_version_print(&pixy_ver);
     } else {
-        puts("Couldn't fetch version");
+        LOG_WARN("Couldn't fetch version\n");
     }
 
     // ====== Main Loop ======
     while (1)
     {
         // Clear screen
-        printf("\033[2J\033[H");
+        LOG("\033[2J\033[H");
 
         // Poll controller
         PS2_poll result;
@@ -71,11 +71,11 @@ int main(void)
         // Switch mode if needed
         if (PS2_button_includes(&(result.buttons), UP)) {
             mode = 'm';
-            puts("Mode is MANUAL");
+            LOG_DEBUG("Mode is MANUAL\n");
         }
         else if (PS2_button_includes(&(result.buttons), DOWN)) {
             mode = 'a';
-            puts("Mode is AUTOMATIC");
+            LOG_DEBUG("Mode is AUTOMATIC\n");
         }
 
         if(mode == 'm'){

@@ -1,5 +1,7 @@
-#ifndef  __UTILITY_PRINTF_H__
-#define  __UTILITY_PRINTF_H__
+#ifndef UTILITY_PRINTF_H
+#define UTILITY_PRINTF_H
+
+#ifdef ENABLE_PRINTF
 
 #include <xmc_uart.h>
 #include "cybsp.h"
@@ -16,4 +18,6 @@ int _write(int file, char *ptr, int len)
    return len;
 }
 
-#endif //__UTILITY_PRINTF_H__
+#endif // ENABLE_PRINTF
+
+#endif // UTILITY_PRINTF_H
