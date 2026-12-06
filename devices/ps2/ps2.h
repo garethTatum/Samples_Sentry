@@ -22,7 +22,7 @@ static const uint8_t EXIT_CONFIG_MODE_CODE[9] = {
         0x01, 0x43, 0x00, 0x00, 0x5A, 0x5A, 0x5A, 0x5A, 0x5A
 };
 static const uint8_t ENTER_ANALOG_MODE_CODE[9] = {
-    0x01, 0x44, 0x00, 0x01, 0x03, 0x00, 0x00, 0x00, 0x00
+    0x01, 0x44, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00
 };
     
 static const uint8_t CONTROLLER_POLL_CODE[9] = {
@@ -46,6 +46,7 @@ typedef struct PS2_t {
 typedef struct PS2_poll_t {
     PS2_button_set buttons;
     PS2_sticks     sticks;
+    bool sticks_valid;
 } PS2_poll;
 
 // Initialize struct

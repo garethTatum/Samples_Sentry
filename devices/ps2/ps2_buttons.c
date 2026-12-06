@@ -43,7 +43,7 @@ void PS2_button_print_active(PS2_button_set *buttons) {
     const char *separator = "";
     for (PS2_button btn = 0; btn < BUTTONS_MAX; ++btn) {
         if (*buttons & (1u << btn)) {
-            LOG("%s%s", separator, button_to_label(btn));
+            LOG("%s%s", separator, PS2_button_to_label(btn));
             separator = ", ";
         }
     }

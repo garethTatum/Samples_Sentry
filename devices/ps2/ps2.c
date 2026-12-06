@@ -30,8 +30,8 @@ void ps2_init(PS2 *ps2, XMC_USIC_CH_t *spi_channel, Gpio_pin chip_select)
     XMC_Delay(10);
     ps2_exit_config_mode(ps2);
     XMC_Delay(10);
-    ps2_enter_config_mode(ps2);
-    ps2_enter_analog_mode(ps2);
+    // ps2_enter_config_mode(ps2);
+    // ps2_enter_analog_mode(ps2);
 }
 
 PS2_result ps2_byte(PS2 *ps2, uint8_t tx, uint8_t *rx, uint32_t timeout_iterations)
@@ -81,7 +81,7 @@ PS2_result ps2_transmit_message(
     // Send the message bytes over
     for (uint8_t i = 0; i < message_length; ++i)
     {
-        if (!ps2_byte(ps2, message[i], &response[i], 100000))
+        if (ps2_byte(ps2, message[i], &response[i], 100000) == PS2_TIMEOUT)
         {
             flag = PS2_TIMEOUT;
             break;
@@ -126,7 +126,7 @@ PS2_result ps2_enter_analog_mode(PS2 *ps2){
     uint8_t bytes_returned = 0;
 
     return ps2_transmit_message(ps2, 
-        ENTER_ANALOG_MODE_CODE, sizeof(ENTER_CONFIG_MODE_CODE) / sizeof(uint8_t), 
+        ENTER_ANALOG_MODE_CODE, sizeof(ENTER_ANALOG_MODE_CODE) / sizeof(uint8_t), 
         &reply[0], 9, &bytes_returned, 
         100000, "Enter analog mode");
 }
@@ -143,60 +143,51 @@ PS2_result ps2_exit_config_mode(PS2 *ps2){
 
 PS2_result ps2_send_controller_poll(PS2 *ps2, PS2_poll *poll_result)
 {
-    uint8_t reply[9] = {0}; 
+    uint8_t reply[9] = {0};
     uint8_t bytes_returned = 0;
+    poll_result->sticks_valid = false;
 
-    PS2_result transmit_response = ps2_transmit_message(ps2, 
-        EXIT_CONFIG_MODE_CODE, sizeof(EXIT_CONFIG_MODE_CODE) / sizeof(uint8_t), 
-        &reply[0], 9, &bytes_returned, 
-        100000, "Enter analog mode");
+    PS2_result result = ps2_transmit_message(
+        ps2, CONTROLLER_POLL_CODE, sizeof(CONTROLLER_POLL_CODE),
+        reply, sizeof(reply), &bytes_returned, 100000, "Controller poll"
+    );
 
-    if (transmit_response != PS2_SUCCESS) {
-        return transmit_response;
-    }
-    
-    if (reply[0] != 0xF9) {
-        LOG_WARN("First byte=%02X, normally FF\r\n", (unsigned int)reply[0]);
+    if (result != PS2_SUCCESS) {
+        return result;
     }
 
-    if (    reply[2] != 0x5A 
-        || (reply[1] != 0x41 && reply[1] != 0x73 && reply[1] != 0x79 && reply[1] != 0xF3)) {
-            
-        LOG_ERROR("  No recognized controller response; expected FF <ID> 5A\r\n");
+    if (bytes_returned < 5 || reply[2] != 0x5A) {
         return PS2_FAILED;
     }
 
-    printf("  Controller response detected (ID=%02X)\r\n", (unsigned int)reply[1]);
-    
-    PS2_sticks_init_from_bytes(&poll_result->sticks, &reply[5], 4);
-    LOG_INFO("  Analog mode confirmed: Right X=%u Y=%u | Left X=%u Y=%u\r\n",
-            poll_result->sticks.right_stick.x_direction,
-            poll_result->sticks.right_stick.y_direction,
-            poll_result->sticks.left_stick.x_direction,
-            poll_result->sticks.left_stick.y_direction);
-
-    // TODO: When does this happen?
-    if (reply[1] != 0xF3) {
-        return PS2_ANALOG;
+    if (reply[0] != 0xFF) {
+        LOG_WARN("First byte=%02X, normally FF\n", (unsigned int)reply[0]);
     }
 
-    // Get buttons
+    switch (reply[1]) {
+    case 0x41:
+        LOG_INFO("Digital mode\n");
+        break;
+
+    case 0x73:
+    case 0x79:
+        if (bytes_returned < 9) {
+            return PS2_FAILED;
+        }
+        PS2_sticks_init_from_bytes(&poll_result->sticks, &reply[5], 4);
+        poll_result->sticks_valid = true;
+        break;
+
+    case 0xF3:
+        LOG_WARN("Controller is still in config mode\n");
+        return PS2_FAILED;
+
+    default:
+        LOG_WARN("Unexpected controller ID %02X\n", (unsigned int)reply[1]);
+        return PS2_FAILED;
+    }
+
     PS2_button_set_init_from_bytes(&poll_result->buttons, &reply[3], 2);
-    PS2_button_print_active(&poll_result->buttons);
-    
-    if (poll_result->sticks.left_stick.x_direction >= 0x80){
-        printf("left\n");
-    }
-    if (poll_result->sticks.left_stick.x_direction  < 0x80){
-        printf("right\n");
-    }
-    if (poll_result->sticks.right_stick.y_direction >= 0x80){
-        printf("up\n");
-    }
-    if (poll_result->sticks.left_stick.y_direction < 0x80){
-        printf("down\n");
-    }
-
     return PS2_SUCCESS;
 }
 
@@ -205,7 +196,7 @@ void print_packet(const char *label, const volatile uint8_t *bytes, uint8_t leng
 {
     LOG_INFO("%s", label);
     for (uint8_t i = 0; i < length; ++i) 
-        LOG_INFO(" %02X", (unsigned int)bytes[i]);
+        LOG(" %02X", (unsigned int)bytes[i]);
 
-    LOG_INFO("\n");
+    LOG("\n");
 }

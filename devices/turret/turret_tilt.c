@@ -4,8 +4,11 @@
 #include <stdio.h>
 
 void Turret_tilt_init(Turret_tilt *tt) {
-    Gpio_pin gp1 = { P0_12 };
-    Gpio_pin gp2 = { P3_11 };
+    // Gpio_pin gp1 = { P0_12 };
+    // Gpio_pin gp2 = { P3_11 };
+    
+    Gpio_pin gp1 = { P3_11 };
+    Gpio_pin gp2 = { P0_12 };
     Hbridge_motor_init(&tt->hm, gp1, gp2, CCU40, CCU40_CC40, 1124, 0);
     tt->adc_channel = 1;
     tt->speed = 0;
