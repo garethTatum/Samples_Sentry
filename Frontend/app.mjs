@@ -1,4 +1,4 @@
-import { BUTTONS, createLineReader, parseSnapshot } from "./protocol.mjs";
+import { BUTTONS, PIXY_WIDTH, PIXY_HEIGHT, createLineReader, parseSnapshot } from "./protocol.mjs";
 
 const connect = document.querySelector("#connect");
 const status = document.querySelector("#status");
@@ -13,8 +13,13 @@ let port;
 let reader;
 let session;
 let lastMessage = 0;
+let lastRobotMessage;
+let lastControllerMessage;
 
-function render(snapshot) {
+function renderController(snapshot) {
+  document.querySelector("#controller-status").textContent = snapshot
+    ? snapshot.connected ? "PS2 controller connected" : "PS2 controller unavailable"
+    : "PS2 controller";
   const available = snapshot?.connected === true;
   for (const [name, indicator] of indicators) {
     indicator.classList.toggle("pressed", available && snapshot.buttons.includes(name));
@@ -33,16 +38,83 @@ function render(snapshot) {
   }
 }
 
+function drawCamera(snapshot) {
+  const canvas = document.querySelector("#camera");
+  const context = canvas.getContext("2d");
+  const target = snapshot?.target;
+  const cameraStatus = document.querySelector("#camera-status");
+  cameraStatus.textContent = target
+    ? `Signature ${target.signature} · Center (${target.x}, ${target.y}) · ${target.w} × ${target.h} px`
+    : snapshot?.camera === "error" ? "PixyCam read failed"
+      : snapshot?.camera === "ok" ? "No block detected" : "Waiting for camera telemetry";
+
+  context.setTransform(canvas.width / PIXY_WIDTH, 0, 0, canvas.height / PIXY_HEIGHT, 0, 0);
+  context.fillStyle = "#10141c";
+  context.fillRect(0, 0, PIXY_WIDTH, PIXY_HEIGHT);
+  context.strokeStyle = "#344157";
+  context.lineWidth = 0.5;
+  context.beginPath();
+  for (let x = 32; x < PIXY_WIDTH; x += 32) {
+    context.moveTo(x, 0);
+    context.lineTo(x, PIXY_HEIGHT);
+  }
+  for (let y = 32; y < PIXY_HEIGHT; y += 32) {
+    context.moveTo(0, y);
+    context.lineTo(PIXY_WIDTH, y);
+  }
+  context.stroke();
+
+  if (target) {
+    const left = target.x - target.w / 2;
+    const top = target.y - target.h / 2;
+    context.fillStyle = "rgba(120, 227, 191, 0.18)";
+    context.fillRect(left, top, target.w, target.h);
+    context.strokeStyle = "#78e3bf";
+    context.lineWidth = 1.5;
+    context.strokeRect(left, top, target.w, target.h);
+  }
+}
+
+function renderRobot(snapshot) {
+  const automatic = snapshot?.mode === "auto";
+  document.querySelector("#manual-view").hidden = automatic;
+  document.querySelector("#auto-view").hidden = !automatic;
+  for (const mode of ["manual", "auto"]) {
+    const label = document.querySelector(`#mode-${mode}`);
+    if (snapshot?.mode === mode) {
+      label.setAttribute("aria-current", "true");
+    } else {
+      label.removeAttribute("aria-current");
+    }
+  }
+  for (const axis of ["pan", "tilt"]) {
+    const position = snapshot?.[`${axis}_position`];
+    const reading = Number.isInteger(position) ? Math.max(-100, Math.min(100, position)) : undefined;
+    const meter = document.querySelector(`#${axis}-meter`);
+    meter.hidden = reading === undefined;
+    meter.value = reading ?? 0;
+    document.querySelector(`#${axis}-position`).textContent =
+      reading === undefined ? "Unavailable" : reading > 0 ? `+${reading}` : String(reading);
+  }
+  drawCamera(snapshot);
+}
+
 async function listen(serialPort) {
   const decoder = new TextDecoder();
   const consume = createLineReader((line) => {
     const snapshot = parseSnapshot(line);
     if (!snapshot) return;
     lastMessage = performance.now();
-    status.textContent = snapshot.connected
-      ? `Controller connected · packet ${snapshot.seq}`
-      : "Board connected · PS2 controller unavailable";
-    render(snapshot);
+    if (snapshot.type === "status") {
+      lastRobotMessage = lastMessage;
+      status.textContent = snapshot.mode === "auto"
+        ? "Board connected · Automatic mode" : "Board connected · Manual mode";
+      renderRobot(snapshot);
+    } else {
+      lastControllerMessage = lastMessage;
+      if (lastRobotMessage === undefined) status.textContent = "Board connected · waiting for mode telemetry";
+      renderController(snapshot);
+    }
   });
 
   let ending = "Disconnected";
@@ -65,7 +137,10 @@ async function listen(serialPort) {
     reader = null;
     port = null;
     session = null;
-    render(null);
+    lastRobotMessage = undefined;
+    lastControllerMessage = undefined;
+    renderRobot(null);
+    renderController(null);
     status.textContent = ending;
     connect.textContent = "Connect";
     connect.disabled = false;
@@ -89,7 +164,7 @@ connect.addEventListener("click", async () => {
     await selectedPort.open({ baudRate: 115200 });
     port = selectedPort;
     lastMessage = performance.now();
-    status.textContent = "Board connected · waiting for PS2 telemetry";
+    status.textContent = "Board connected · waiting for telemetry";
     connect.textContent = "Disconnect";
     session = listen(selectedPort);
     connect.disabled = false;
@@ -100,9 +175,19 @@ connect.addEventListener("click", async () => {
 });
 
 setInterval(() => {
-  if (port && performance.now() - lastMessage > 3000) {
-    render(null);
-    status.textContent = "Board connected · no recent PS2 telemetry";
+  if (!port) return;
+  const now = performance.now();
+  if (lastRobotMessage !== undefined && now - lastRobotMessage > 3000) {
+    lastRobotMessage = undefined;
+    renderRobot(null);
+    status.textContent = "Board connected · mode telemetry stale";
+  }
+  if (lastControllerMessage !== undefined && now - lastControllerMessage > 3000) {
+    lastControllerMessage = undefined;
+    renderController(null);
+  }
+  if (now - lastMessage > 3000) {
+    status.textContent = "Board connected · no recent telemetry";
   }
 }, 300);
 

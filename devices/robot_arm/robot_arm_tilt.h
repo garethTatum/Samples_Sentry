@@ -18,6 +18,8 @@ typedef struct Robot_arm_tilt_t {
     // Handle to hbridge motor
     Hbridge_motor hm;
     uint16_t adc_channel;
+    uint16_t raw_position;
+    int16_t position;
 
     Robot_arm_mode mode;
 

@@ -7,6 +7,7 @@
 #include "drivers/manual_driver.h"
 #include "drivers/automatic_driver.h"
 #include "drivers/ps2_telemetry.h"
+#include "drivers/robot_telemetry.h"
 // #include "drivers/pos_diagnostic.h"
 
 #include "utility/uart.h"
@@ -77,11 +78,18 @@ int main(void)
             LOG_DEBUG("Mode is AUTOMATIC\n");
         }
 
-        if(mode == 'm'){
+        Pixycam_block block;
+        uint8_t blocks_written = 0;
+        Pixy2_result camera_result = PIXY_OK;
+        if (mode == 'm') {
             manual(&result, &robot_arm);
-        } else if(mode == 'a'){
-            automatic(&result, &robot_arm, &pixy2, &tilt_pid, &pan_pid);
+        } else if (mode == 'a') {
+            camera_result = automatic(&result, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
+                                      &block, &blocks_written);
         }
+
+        Robot_telemetry_update(mode, &robot_arm, camera_result,
+            camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL);
 
         XMC_Delay(50);
     }

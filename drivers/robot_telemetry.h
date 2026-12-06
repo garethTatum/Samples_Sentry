@@ -1,0 +1,11 @@
+#ifndef DRIVERS_ROBOT_TELEMETRY_H
+#define DRIVERS_ROBOT_TELEMETRY_H
+
+#include "devices/pixycam/pixycam.h"
+#include "devices/robot_arm/robot_arm.h"
+
+// A null block means the camera returned no detection or is inactive.
+void Robot_telemetry_update(char mode, const Robot_arm *arm,
+                            Pixy2_result camera_result, const Pixycam_block *block);
+
+#endif

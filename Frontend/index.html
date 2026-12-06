@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sentry Controller Monitor</title>
+  <title>Sentry Control Monitor</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
@@ -11,12 +11,32 @@
   <main>
     <header>
       <div>
-        <h1>Sentry Controller Monitor</h1>
-        <p>Live PS2 input over USB serial</p>
+        <h1>Sentry Control Monitor</h1>
+        <p>Robot arm telemetry over USB serial</p>
       </div>
       <button id="connect" type="button">Connect</button>
     </header>
     <p id="status" role="status">Disconnected</p>
+    <div class="mode-strip" aria-label="Firmware mode">
+      <span id="mode-manual">Manual mode</span>
+      <span id="mode-auto">Automatic mode</span>
+    </div>
+    <section class="sensors" aria-label="Potentiometer readings">
+      <article>
+        <h2>Pan</h2>
+        <p id="pan-position">Unavailable</p>
+        <meter id="pan-meter" aria-label="Calibrated pan position" dir="rtl" min="-100" max="100" hidden></meter>
+        <div class="scale"><span>Left +100</span><span>0</span><span>Right −100</span></div>
+      </article>
+      <article>
+        <h2>Tilt</h2>
+        <p id="tilt-position">Unavailable</p>
+        <meter id="tilt-meter" aria-label="Calibrated tilt position" min="-100" max="100" hidden></meter>
+        <div class="scale"><span>Down −100</span><span>0</span><span>Up +100</span></div>
+      </article>
+    </section>
+    <section id="manual-view" aria-label="Manual mode controller">
+      <h2 id="controller-status">PS2 controller</h2>
     <section class="sticks" aria-label="Analog sticks">
       <article><h2>Left stick</h2><div class="plot" id="left"><span></span></div><p id="left-value">Unavailable</p></article>
       <article><h2>Right stick</h2><div class="plot" id="right"><span></span></div><p id="right-value">Unavailable</p></article>
@@ -24,6 +44,14 @@
     <section class="buttons" aria-labelledby="buttons-title">
       <h2 id="buttons-title">Buttons</h2>
       <ul id="buttons"></ul>
+    </section>
+    </section>
+    <section id="auto-view" aria-labelledby="camera-title" hidden>
+      <article class="camera">
+        <h2 id="camera-title">PixyCam detection</h2>
+        <canvas id="camera" width="632" height="416" aria-label="PixyCam detection frame"></canvas>
+        <p id="camera-status">Waiting for camera telemetry</p>
+      </article>
     </section>
   </main>
 </body>

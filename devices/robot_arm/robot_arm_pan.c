@@ -7,6 +7,8 @@ void Robot_arm_pan_init(Robot_arm_pan *tp) {
     Gpio_pin gp2 = { P3_13 };
     Hbridge_motor_init(&tp->hm, gp1, gp2, CCU40, CCU40_CC41, 1124, 0);
     tp->adc_channel = 0;
+    tp->raw_position = 0;
+    tp->position = 0;
     tp->speed = 0;
     tp->mode = VELOCITY;
     init_pid(&tp->pid, 10.0, 0.5, 0.5, 900, 650);
@@ -19,10 +21,10 @@ void Robot_arm_pan_set_speed(Robot_arm_pan *tp, const int16_t speed) {
 
 int16_t Robot_arm_pan_get_position(Robot_arm_pan *tp) {
     XMC_VADC_GROUP_ScanTriggerConversion(VADC_G1);
-    uint16_t raw_position = XMC_VADC_GROUP_GetResult(VADC_G1, tp->adc_channel);
-    int16_t mapped_position = signed_map16((int16_t)raw_position, RIGHT_PAN, LEFT_PAN, -100, 100);
-    int16_t clamped = signed_clamp16(mapped_position, -100, 100);
-    return clamped;
+    tp->raw_position = XMC_VADC_GROUP_GetResult(VADC_G1, tp->adc_channel);
+    int16_t mapped_position = signed_map16((int16_t)tp->raw_position, RIGHT_PAN, LEFT_PAN, -100, 100);
+    tp->position = signed_clamp16(mapped_position, -100, 100);
+    return tp->position;
 }
 
 void Robot_arm_pan_set_position(Robot_arm_pan *tp, const int16_t position) {

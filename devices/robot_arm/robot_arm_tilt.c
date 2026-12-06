@@ -11,6 +11,8 @@ void Robot_arm_tilt_init(Robot_arm_tilt *tt) {
     Gpio_pin gp2 = { P0_12 };
     Hbridge_motor_init(&tt->hm, gp1, gp2, CCU40, CCU40_CC40, 1124, 0);
     tt->adc_channel = 1;
+    tt->raw_position = 0;
+    tt->position = 0;
     tt->speed = 0;
     tt->mode = VELOCITY;
 }
@@ -23,10 +25,10 @@ void Robot_arm_tilt_set_speed(Robot_arm_tilt *tt, const int16_t speed) {
 // Returns a number between -100 to 100
 int16_t Robot_arm_tilt_get_position(Robot_arm_tilt *tt) {
     XMC_VADC_GROUP_ScanTriggerConversion(VADC_G1); 
-    uint16_t raw_position = XMC_VADC_GROUP_GetResult(VADC_G1, tt->adc_channel);
-    int16_t mapped_position = signed_map16((int16_t)raw_position, DOWN_TILT, UP_TILT, -100, 100);
-    int16_t clamped = signed_clamp16(mapped_position, -100, 100);
-    return clamped;
+    tt->raw_position = XMC_VADC_GROUP_GetResult(VADC_G1, tt->adc_channel);
+    int16_t mapped_position = signed_map16((int16_t)tt->raw_position, DOWN_TILT, UP_TILT, -100, 100);
+    tt->position = signed_clamp16(mapped_position, -100, 100);
+    return tt->position;
 }
 
 

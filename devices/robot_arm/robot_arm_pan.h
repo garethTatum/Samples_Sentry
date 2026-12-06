@@ -17,6 +17,8 @@
 typedef struct Robot_arm_pan_t {
     Hbridge_motor hm;
     uint16_t adc_channel;
+    uint16_t raw_position;
+    int16_t position;
 
     Robot_arm_mode mode;
 

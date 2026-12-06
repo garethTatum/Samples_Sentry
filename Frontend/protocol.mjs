@@ -1,4 +1,6 @@
 const MAX_LINE_LENGTH = 1024;
+export const PIXY_WIDTH = 316;
+export const PIXY_HEIGHT = 208;
 
 export const BUTTONS = [
   "SELECT", "L3", "R3", "START", "UP", "RIGHT", "DOWN", "LEFT",
@@ -11,12 +13,31 @@ function isStick(value) {
   ));
 }
 
+function inRange(value, minimum, maximum) {
+  return Number.isInteger(value) && value >= minimum && value <= maximum;
+}
+
+function isTarget(target) {
+  return target === null || (target
+    && inRange(target.signature, 1, 65535)
+    && inRange(target.x, 0, PIXY_WIDTH - 1)
+    && inRange(target.y, 0, PIXY_HEIGHT - 1)
+    && inRange(target.w, 1, PIXY_WIDTH)
+    && inRange(target.h, 1, PIXY_HEIGHT));
+}
+
 export function parseSnapshot(line) {
   try {
     const message = JSON.parse(line);
-    if (message?.v === 1 && message.type === "ps2"
-      && Number.isInteger(message.seq) && message.seq >= 0 && message.seq <= 0xffffffff
-      && typeof message.connected === "boolean"
+    if (message?.v !== 1 || !inRange(message.seq, 0, 0xffffffff)) return null;
+    if (message.type === "status"
+      && (message.mode === "manual" ? message.camera === "inactive"
+        : message.mode === "auto" && ["ok", "error"].includes(message.camera))
+      && inRange(message.pan_adc, 0, 4095) && inRange(message.tilt_adc, 0, 4095)
+      && (message.camera === "ok" ? isTarget(message.target) : message.target === null)) {
+      return message;
+    }
+    if (message.type === "ps2" && typeof message.connected === "boolean"
       && Array.isArray(message.buttons) && message.buttons.every((button) => BUTTONS.includes(button))
       && isStick(message.left) && isStick(message.right)) {
       return message;
