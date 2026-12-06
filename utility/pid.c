@@ -28,8 +28,6 @@ double get_pid_value(pid_constants *pid, double error) {
         pid_output = 0.0;
     }
     else if (error > 0) {
-        printf("PID: %f\n", pid->p * error);
-        printf("PID (offset): %f\n", pid->p * error + pid->base_offset);
         pid_output =double_clamp( pid_val + pid->base_offset, 0.0, pid->max_value);
         pid->prev_error = error;
         pid->sum_error += error;

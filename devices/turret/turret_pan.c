@@ -13,6 +13,7 @@ void Turret_pan_init(Turret_pan *tp) {
 }
 
 void Turret_pan_set_speed(Turret_pan *tp, const int16_t speed) {
+    tp->mode = VELOCITY;
     tp->speed = speed;
 }
 
@@ -36,13 +37,11 @@ void Turret_pan_tick(Turret_pan *tp) {
 
     switch (tp->mode) {
         case VELOCITY:
-            printf("PAN Velocity mode\n");
             if ((mapped_position >  100 - PAN_BOUNDS && tp->speed > 0)
               ||(mapped_position < -100 + PAN_BOUNDS && tp->speed < 0)) {
                 tp->speed = 0;
             }
 
-            printf("Commanding PAN speed: %d\n", tp->speed);
             // Update the speed respecting the bounds check
             Hbridge_motor_set_speed(&tp->hm, tp->speed);
         break;
@@ -52,7 +51,6 @@ void Turret_pan_tick(Turret_pan *tp) {
             double error =(double)mapped_position - tp->desired_position;
             int16_t pid_value = (int16_t)get_pid_value(&tp->pid, error);
             // printf("PAN mapped position: %f, pid: %d\n", error, pid_value);
-            printf("PAN Position mode, error: %f, pid: %d\n", error, pid_value);
             Hbridge_motor_set_speed(&tp->hm, -pid_value);
         break;
     }

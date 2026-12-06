@@ -50,6 +50,7 @@
 #include "drivers/turret_drivers.h"
 #include "drivers/manual_driver.h"
 #include "drivers/automatic_driver.h"
+#include "drivers/pos_diagnostic.h"
 
 
 int main(void)
@@ -73,13 +74,44 @@ int main(void)
     // #include "drivers/ps2_lcd_drivers.h"
     // ps2_lcd_main();
     //
-    // #include "drivers/servo_drivers.h"
-    // servo_tof_main();
+    servo_tof_main();
+    //pos_diagnostic();
    
     // manual();
-    automatic();
+    //automatic();
 //    pixycam_turret_main();
+
+
+
+    /*
+    // initialize a character
+    // char mode = '';
+
+    while (1)
+    {
+        //modes
+        mode = modes();   
+        if(mode == 'm'){
+            manual();
+        }
+        else if(mode == 'a'){
+            automatic();
+        }
+    }
+    */
+
+    
 }
+
+/* general fsm structure:
+- init
+- int main(void)
+- while(1)
+    - read inputs (joystick or like left trigger button triggered, then change based off that)
+    - update state
+    - write 
+
+*/
 
 /* [] END OF FILE */
 

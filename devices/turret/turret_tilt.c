@@ -43,7 +43,6 @@ void Turret_tilt_tick(Turret_tilt *tt) {
                 tt->speed = 0;
             }
 
-            printf("Commanding TILT speed: %d\n", tt->speed);
             // Update the speed respecting the bounds check
             Hbridge_motor_set_speed(&tt->hm, tt->speed);
         break;
