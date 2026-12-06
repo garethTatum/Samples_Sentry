@@ -17,11 +17,16 @@
       <button id="connect" type="button">Connect</button>
     </header>
     <p id="status" role="status">Disconnected</p>
-    <div class="mode-strip" aria-label="Firmware mode">
-      <span id="mode-manual">Manual mode</span>
-      <span id="mode-auto">Automatic mode</span>
-    </div>
-    <section class="sensors" aria-label="Potentiometer readings">
+    <section id="home-view" class="menu" aria-labelledby="home-title">
+      <h2 id="home-title">Home</h2>
+      <ol class="menu-options" aria-label="Pages">
+        <li id="menu-telemetry">Controller Telemetry</li>
+        <li id="menu-manual">Manual Mode</li>
+        <li id="menu-auto">Automatic Mode</li>
+      </ol>
+      <p>PS2 D-pad ↑ / ↓ to move · Cross to open</p>
+    </section>
+    <section id="sensors" class="sensors" aria-label="Potentiometer readings" hidden>
       <article>
         <h2>Pan</h2>
         <p id="pan-position">Unavailable</p>
@@ -35,16 +40,19 @@
         <div class="scale"><span>Down −100</span><span>0</span><span>Up +100</span></div>
       </article>
     </section>
-    <section id="manual-view" aria-label="Manual mode controller">
+    <section id="telemetry-view" aria-labelledby="controller-status" hidden>
       <h2 id="controller-status">PS2 controller</h2>
-    <section class="sticks" aria-label="Analog sticks">
-      <article><h2>Left stick</h2><div class="plot" id="left"><span></span></div><p id="left-value">Unavailable</p></article>
-      <article><h2>Right stick</h2><div class="plot" id="right"><span></span></div><p id="right-value">Unavailable</p></article>
+      <section class="sticks" aria-label="Analog sticks">
+        <article><h2>Left stick</h2><div class="plot" id="left"><span></span></div><p id="left-value">Unavailable</p></article>
+        <article><h2>Right stick</h2><div class="plot" id="right"><span></span></div><p id="right-value">Unavailable</p></article>
+      </section>
+      <section class="buttons" aria-labelledby="buttons-title">
+        <h2 id="buttons-title">Buttons</h2>
+        <ul id="buttons"></ul>
+      </section>
     </section>
-    <section class="buttons" aria-labelledby="buttons-title">
-      <h2 id="buttons-title">Buttons</h2>
-      <ul id="buttons"></ul>
-    </section>
+    <section id="manual-view" aria-label="Manual mode controls" hidden>
+      <p>Left stick controls tilt · Right stick controls pan · R2 controls the LED</p>
     </section>
     <section id="auto-view" aria-labelledby="camera-title" hidden>
       <article class="camera">
@@ -53,6 +61,7 @@
         <p id="camera-status">Waiting for camera telemetry</p>
       </article>
     </section>
+    <p id="home-hint" hidden>PS2 Circle to return to Home</p>
   </main>
 </body>
 </html>

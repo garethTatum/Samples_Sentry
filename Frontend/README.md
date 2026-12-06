@@ -19,8 +19,13 @@ movement of at least three counts since the previous snapshot. It also sends
 an idle snapshot every 20 polls. Telemetry works with or without
 `ENABLE_PRINTF`. Diagnostic text and invalid frames are ignored.
 
-The firmware also sends a version 1 `status` snapshot every other main-loop
-iteration and immediately on a mode change. The dashboard follows `mode` and
+The XMC starts on Home. Use D-pad Up and Down to highlight Controller
+Telemetry, Manual Mode, or Automatic Mode. Press Cross to open the highlighted
+page and Circle to return to Home. Home and Controller Telemetry idle the arm.
+
+The firmware sends a version 1 `status` snapshot every other main-loop
+iteration and on a page or highlight change. The dashboard follows `page` and
+`selected` and
 shows the firmware's calibrated positions, clamped to −100 through +100, in
 both views. Pan runs from right (−100) to left (+100). Tilt runs from down
 (−100) to up (+100). In Automatic mode, the
@@ -28,8 +33,8 @@ canvas uses the same PixyCam block as the arm controller. Target coordinates
 are the center of the block in the 316 × 208 image.
 
 ```json
-{"v":1,"type":"status","seq":1,"mode":"auto","pan_adc":2150,"tilt_adc":1830,"pan_position":-25,"tilt_position":-68,"camera":"ok","target":{"signature":1,"x":158,"y":104,"w":38,"h":24}}
+{"v":1,"type":"status","seq":1,"page":"auto","selected":"auto","pan_adc":2150,"tilt_adc":1830,"pan_position":-25,"tilt_position":-68,"camera":"ok","target":{"signature":1,"x":158,"y":104,"w":38,"h":24}}
 ```
 
 `target` is null for an empty detection or camera error. `camera` is
-`inactive` in Manual mode.
+`inactive` outside Automatic Mode.

@@ -1,4 +1,4 @@
-import { BUTTONS, PIXY_WIDTH, PIXY_HEIGHT, createLineReader, parseSnapshot } from "./protocol.mjs";
+import { BUTTONS, MENU_PAGES, PIXY_WIDTH, PIXY_HEIGHT, createLineReader, parseSnapshot } from "./protocol.mjs";
 
 const connect = document.querySelector("#connect");
 const status = document.querySelector("#status");
@@ -76,12 +76,14 @@ function drawCamera(snapshot) {
 }
 
 function renderRobot(snapshot) {
-  const automatic = snapshot?.mode === "auto";
-  document.querySelector("#manual-view").hidden = automatic;
-  document.querySelector("#auto-view").hidden = !automatic;
-  for (const mode of ["manual", "auto"]) {
-    const label = document.querySelector(`#mode-${mode}`);
-    if (snapshot?.mode === mode) {
+  const page = snapshot?.page ?? "home";
+  document.querySelector("#home-view").hidden = page !== "home";
+  document.querySelector("#sensors").hidden = page !== "auto" && page !== "manual";
+  document.querySelector("#home-hint").hidden = page === "home";
+  for (const destination of MENU_PAGES) {
+    document.querySelector(`#${destination}-view`).hidden = page !== destination;
+    const label = document.querySelector(`#menu-${destination}`);
+    if (snapshot?.selected === destination) {
       label.setAttribute("aria-current", "true");
     } else {
       label.removeAttribute("aria-current");
@@ -107,12 +109,18 @@ async function listen(serialPort) {
     lastMessage = performance.now();
     if (snapshot.type === "status") {
       lastRobotMessage = lastMessage;
-      status.textContent = snapshot.mode === "auto"
-        ? "Board connected · Automatic mode" : "Board connected · Manual mode";
+      const pageNames = {
+        home: "Home",
+        telemetry: "Controller Telemetry",
+        manual: "Manual Mode",
+        auto: "Automatic Mode",
+      };
+      const controllerLost = document.querySelector("#controller-status").textContent === "PS2 controller unavailable";
+      status.textContent = `Board connected · ${pageNames[snapshot.page]}${controllerLost ? " · PS2 controller unavailable" : ""}`;
       renderRobot(snapshot);
     } else {
       lastControllerMessage = lastMessage;
-      if (lastRobotMessage === undefined) status.textContent = "Board connected · waiting for mode telemetry";
+      if (lastRobotMessage === undefined) status.textContent = "Board connected · waiting for page telemetry";
       renderController(snapshot);
     }
   });
@@ -180,7 +188,7 @@ setInterval(() => {
   if (lastRobotMessage !== undefined && now - lastRobotMessage > 3000) {
     lastRobotMessage = undefined;
     renderRobot(null);
-    status.textContent = "Board connected · mode telemetry stale";
+    status.textContent = "Board connected · page telemetry stale";
   }
   if (lastControllerMessage !== undefined && now - lastControllerMessage > 3000) {
     lastControllerMessage = undefined;

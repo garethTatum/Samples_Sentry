@@ -36,9 +36,11 @@ article p { margin-bottom: 0; font-variant-numeric: tabular-nums; }
 ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
 li { text-align: center; padding: 9px 4px; color: #c1ccdc; border: 1px solid #344157; border-radius: 7px; font-size: .8rem; font-weight: 600; }
 li.pressed { color: #111a20; background: #78e3bf; border-color: #78e3bf; }
-.mode-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 12px; }
-.mode-strip span { padding: 8px 14px; border: 1px solid #344157; border-radius: 8px; color: #aebcd1; }
-.mode-strip [aria-current] { border-color: #78e3bf; color: #78e3bf; background: #203832; }
+.menu { padding: 20px; border: 1px solid #344157; border-radius: 12px; background: #171e2a; }
+.menu-options { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.menu-options li { padding: 12px 16px; text-align: left; font-size: 1rem; }
+.menu-options [aria-current] { border-color: #78e3bf; color: #78e3bf; background: #203832; }
+[hidden] { display: none !important; }
 .sensors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
 .sensors p { margin: 8px 0; }
 meter { width: 100%; accent-color: #78e3bf; }

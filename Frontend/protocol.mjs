@@ -1,6 +1,7 @@
 const MAX_LINE_LENGTH = 1024;
 export const PIXY_WIDTH = 316;
 export const PIXY_HEIGHT = 208;
+export const MENU_PAGES = ["telemetry", "manual", "auto"];
 
 export const BUTTONS = [
   "SELECT", "L3", "R3", "START", "UP", "RIGHT", "DOWN", "LEFT",
@@ -30,12 +31,16 @@ export function parseSnapshot(line) {
   try {
     const message = JSON.parse(line);
     if (message?.v !== 1 || !inRange(message.seq, 0, 0xffffffff)) return null;
-    if (message.type === "status"
-      && (message.mode === "manual" ? message.camera === "inactive"
-        : message.mode === "auto" && ["ok", "error"].includes(message.camera))
-      && inRange(message.pan_adc, 0, 4095) && inRange(message.tilt_adc, 0, 4095)
-      && (message.camera === "ok" ? isTarget(message.target) : message.target === null)) {
-      return message;
+    if (message.type === "status") {
+      const page = message.page ?? message.mode;
+      const selected = message.selected ?? (message.page === undefined ? "telemetry" : null);
+      if ((page === "home" || MENU_PAGES.includes(page))
+        && MENU_PAGES.includes(selected)
+        && (page === "auto" ? ["ok", "error"].includes(message.camera) : message.camera === "inactive")
+        && inRange(message.pan_adc, 0, 4095) && inRange(message.tilt_adc, 0, 4095)
+        && (message.camera === "ok" ? isTarget(message.target) : message.target === null)) {
+        return { ...message, page, selected };
+      }
     }
     if (message.type === "ps2" && typeof message.connected === "boolean"
       && Array.isArray(message.buttons) && message.buttons.every((button) => BUTTONS.includes(button))

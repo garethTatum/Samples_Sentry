@@ -3,3 +3,4 @@ workingmain.c
 drivers/lcd.c
 drivers/ps2.c
 Frontend/
+drivers/legacy_main.c

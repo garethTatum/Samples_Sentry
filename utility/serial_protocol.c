@@ -5,7 +5,7 @@
 
 bool Serial_protocol_send(const char *type, uint32_t sequence, const char *fields)
 {
-    char frame[256];
+    char frame[320];
     int length = snprintf(frame, sizeof(frame),
         "{\"v\":1,\"type\":\"%s\",\"seq\":%lu%s}\n",
         type, (unsigned long)sequence, fields);
