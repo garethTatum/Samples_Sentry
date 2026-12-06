@@ -111,6 +111,9 @@ extern "C" {
 #define usic_2_ch_0_NUM 0U
 #define usic_2_ch_0_HW XMC_UART2_CH0
 #define usic_2_ch_0_DX0_INPUT USIC2_CH0_DX0CR_DSEL_VALUE
+#define usic_2_ch_0_RXFIFO_SIZE XMC_USIC_CH_FIFO_SIZE_32WORDS
+#define usic_2_ch_0_RXFIFO_DPTR 0
+#define usic_2_ch_0_RXFIFO_LIMIT 0
 #define vadc_0_group_1_ENABLED 1U
 #define vadc_0_group_1_HW VADC_G1
 #define vadc_0_group_1_NUM 1U

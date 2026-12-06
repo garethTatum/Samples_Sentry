@@ -463,6 +463,7 @@ void init_cycfg_peripherals(void)
     XMC_UART_CH_SetSamplePoint(usic_2_ch_0_HW, 8U);
     XMC_USIC_CH_SetFractionalDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL, 969U);
     XMC_USIC_CH_SetBaudrateDivider(usic_2_ch_0_HW, XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER, false, 36U, XMC_USIC_CH_BRG_CTQSEL_PDIV, 0U, 15U);
+    XMC_USIC_CH_RXFIFO_Configure(usic_2_ch_0_HW, usic_2_ch_0_RXFIFO_DPTR, usic_2_ch_0_RXFIFO_SIZE, usic_2_ch_0_RXFIFO_LIMIT);
     XMC_UART_CH_Start(usic_2_ch_0_HW);
     /* Request source initializations. */
     XMC_VADC_GROUP_ScanSetGatingMode(vadc_0_group_1_HW, (XMC_VADC_GATEMODE_t) XMC_VADC_GATEMODE_IGNORE );

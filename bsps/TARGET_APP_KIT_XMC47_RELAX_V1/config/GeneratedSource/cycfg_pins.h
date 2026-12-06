@@ -417,10 +417,10 @@ extern "C" {
 #define ioss_0_port_6_pin_5_PORT XMC_GPIO_PORT6
 #define ioss_0_port_6_pin_5_PORT_NUM 6U
 #define ioss_0_port_6_pin_5_PIN 5U
-#ifndef ioss_0_port_6_pin_5_ALT
-    #define ioss_0_port_6_pin_5_ALT 0U
+#ifndef ioss_0_port_6_pin_5_INPUT
+    #define ioss_0_port_6_pin_5_INPUT 0U
 #endif
-#define ioss_0_port_6_pin_5_MODE (XMC_GPIO_MODE_OUTPUT_PUSH_PULL | ioss_0_port_6_pin_5_ALT)
+#define ioss_0_port_6_pin_5_MODE (XMC_GPIO_MODE_INPUT_TRISTATE | ioss_0_port_6_pin_5_INPUT)
 #ifndef ioss_0_port_6_pin_5_HWO
     #define ioss_0_port_6_pin_5_HWO XMC_GPIO_HWCTRL_DISABLED
 #endif

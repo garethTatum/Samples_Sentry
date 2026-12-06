@@ -50,7 +50,7 @@
 #include "drivers/turret_drivers.h"
 #include "drivers/manual_driver.h"
 #include "drivers/automatic_driver.h"
-#include "drivers/pos_diagnostic.h"
+// #include "drivers/pos_diagnostic.h"
 
 
 int main(void)
@@ -65,41 +65,81 @@ int main(void)
         CY_ASSERT(0);
     }
 
-    // Case 1: Starting from Scratch
-    // for (;;) {}
-
-    // Case 2: Starting with a premade driver
-    //ps2_main_1(); //or ps2_main_2();
-    // s
-    // #include "drivers/ps2_lcd_drivers.h"
-    // ps2_lcd_main();
-    //
-    servo_tof_main();
-    //pos_diagnostic();
+    // servo_tof_main();
+    // pos_diagnostic();
    
     // manual();
     //automatic();
 //    pixycam_turret_main();
 
-
-
-    /*
     // initialize a character
-    // char mode = '';
+    char mode = 'm';
 
+    // ====== Initialize components ======
+
+    // PS2 Controller
+    PS2 ps2;
+    Gpio_pin chip_select;
+    chip_select.port = XMC_GPIO_PORT0;
+    chip_select.pin  = 2;
+
+    ps2_init(&ps2, SPI0_HW, chip_select);
+
+    // Turret
+    Turret turret;
+    Turret_init(&turret);
+
+    // Pixycam
+    Uart uart_ch2_0;
+    Uart_init(&uart_ch2_0, XMC_USIC2_CH0);
+
+    Pixy2 pixy2;
+    Pixy2_init(&pixy2, &uart_ch2_0);
+
+    // PID (for auto mode)
+    pid_constants tilt_pid, pan_pid;
+
+    init_pid(&tilt_pid, 2.5, 0.01, 0, 1000, 700);
+    init_pid(&pan_pid, 3, 0, 0, 1000, 600);
+    
+    if (Pixy2_is_live(&pixy2) == PIXY_TIMEDOUT) {
+        puts("Pixycam timed out");
+    }
+
+    Pixycam_version pixy_ver;
+    Pixy2_result ver_res = Pixy2_get_version(&pixy2, &pixy_ver);
+    if (ver_res == PIXY_OK) {
+        Pixycam_version_print(&pixy_ver);
+    } else {
+        puts("Couldn't fetch version");
+    }
+
+    // ====== Main Loop ======
     while (1)
     {
-        //modes
-        mode = modes();   
+        // Poll controller
+        PS2_poll result;
+        ps2_send_controller_poll(&ps2, &result);
+        
+        // Switch mode if needed
+        if (PS2_button_includes(&(result.buttons), UP)) {
+            mode = 'm';
+            puts("Mode is MANUAL");
+        }
+        else if (PS2_button_includes(&(result.buttons), UP)) {
+            mode = 'a';
+            puts("Mode is AUTOMATIC");
+        }
+
         if(mode == 'm'){
-            manual();
+            manual(&result, &turret);
         }
         else if(mode == 'a'){
-            automatic();
+            automatic(&result, &turret, &pixy2, &tilt_pid, &pan_pid);
         }
-    }
-    */
 
+        XMC_Delay(50);
+    }
     
 }
 

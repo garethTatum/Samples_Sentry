@@ -165,7 +165,6 @@ const XMC_GPIO_CONFIG_t ioss_0_port_6_pin_4_config =
 const XMC_GPIO_CONFIG_t ioss_0_port_6_pin_5_config =
 {
     .mode = (XMC_GPIO_MODE_t)ioss_0_port_6_pin_5_MODE,
-    .output_level = XMC_GPIO_OUTPUT_LEVEL_LOW,
 };
 const XMC_GPIO_CONFIG_t ioss_0_port_6_pin_6_config =
 {

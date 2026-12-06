@@ -1,4 +1,5 @@
 #include "devices/ps2/ps2_sticks.h"
+#include "utility/log.h"
 
 #include <stdint.h>
 
