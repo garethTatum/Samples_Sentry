@@ -8,20 +8,20 @@
 #include "utility/math.h"
 #include <stdio.h>
 #include "devices/ps2/ps2.h"
-#include "devices/turret/turret.h"
+#include "devices/robot_arm/robot_arm.h"
 #include "devices/pixycam/pixycam.h"
 
-static void automatic(PS2_poll * ps2_result, Turret * turret, Pixy2 * pixy2, pid_constants * tilt_pid, pid_constants * pan_pid) {
+static void automatic(PS2_poll * ps2_result, Robot_arm * robot_arm, Pixy2 * pixy2, pid_constants * tilt_pid, pid_constants * pan_pid) {
     printf("\033[2J\033[H");
-    const uint16_t shoot_speed = 700;
+    const uint16_t intensity = 700;
     if (PS2_button_includes(&(ps2_result->buttons), R2)) {
-        Turret_shooter_shoot(&(turret->ts), shoot_speed);
+        Robot_arm_led_intensity(&(robot_arm->ts), intensity);
     } else {
-        Turret_shooter_shoot(&(turret->ts), 0);
+        Robot_arm_led_intensity(&(robot_arm->ts), 0);
     }
     
     // ====== MOVE USING PIXYCAM ======
-    // We will set a speed to the turret proportional to the area found of the biggest block signature
+    // We will set a speed to the robot_arm proportional to the area found of the biggest block signature
     uint16_t speed = 0;
 
     // Get 1 block for the first signature.
@@ -36,26 +36,26 @@ static void automatic(PS2_poll * ps2_result, Turret * turret, Pixy2 * pixy2, pid
             // Set the motor speed proportional to the area of the
             // largest block found.
 
-            // TODO: PID to point turret at object
+            // TODO: PID to point robot_arm at object
             double tilt_error = PIXY_TARGET_CENTER_Y - (block.y+(1/2)*block.h);
             int16_t tilt_speed = (int16_t)get_pid_value(tilt_pid, tilt_error);
-            Turret_tilt_set_speed(&(turret->tt), tilt_speed);
+            Robot_arm_tilt_set_speed(&(robot_arm->tt), tilt_speed);
             printf("Block y: %d, Block h: %d, Error: %f, Speed: %d\n", block.y, block.h, tilt_error, tilt_speed);
 
             double pan_error = PIXY_TARGET_CENTER_X - (block.x+(1/2)*block.w);
             int16_t pan_speed = (int16_t)get_pid_value(pan_pid, pan_error);
-            Turret_pan_set_speed(&(turret->tp), pan_speed);
+            Robot_arm_pan_set_speed(&(robot_arm->tp), pan_speed);
             printf("Block x: %d, Block w: %d, Error: %f, Speed: %d\n", block.x, block.w, pan_error, pan_speed);
         } else {
-            Turret_tilt_set_speed(&(turret->tt), 0);
-            Turret_pan_set_speed(&(turret->tp), 0);
+            Robot_arm_tilt_set_speed(&(robot_arm->tt), 0);
+            Robot_arm_pan_set_speed(&(robot_arm->tp), 0);
             puts("no block error but also no block found");
         }
     } else {
         puts("could not find the block");
     }
 
-    Turret_tick(turret);
+    Robot_arm_tick(robot_arm);
 }
 
 #endif // DRIVERS_AUTOMATIC_H

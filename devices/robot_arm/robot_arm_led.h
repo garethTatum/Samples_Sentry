@@ -1,5 +1,5 @@
-#ifndef  __TURRET_SHOOTER_H__
-#define  __TURRET_SHOOTER_H__
+#ifndef  __ROBOT_ARM_LED_H__
+#define  __ROBOT_ARM_LED_H__
 
 #include <stdint.h>
 
@@ -16,21 +16,21 @@
 // Passive HIGH (means that increasing period increases duty cycle from 0 -> 100)
 
 // Pin configurations:
-// Use 15.12 as debug button to trigger the shooter.
+// Use 15.12 as debug button to trigger the led.
 // Use 1.2 with CCU40_CC41 as the timer for PWM
 
 #define TIMER_PERIOD 1125-1
 
-typedef struct Turret_shooter_t {
+typedef struct Robot_arm_led_t {
     Pwm pwm; // Own the PWM object.
-} Turret_shooter;
+} Robot_arm_led;
 
-// Initialize the turret.
-void Turret_shooter_init(Turret_shooter *ts);
+// Initialize the robot_arm.
+void Robot_arm_led_init(Robot_arm_led *ts);
 
-// Shoot the turret at a certain speed.
+// Shoot the robot_arm at a certain speed.
 // Speed \in [0, 1000] for 0 to 100% throttle.
-void Turret_shooter_shoot(Turret_shooter *ts, uint16_t speed);
+void Robot_arm_led_intensity(Robot_arm_led *ts, uint16_t speed);
 
 
-#endif //__TURRET_SHOOTER_H__
+#endif //__ROBOT_ARM_LED_H__

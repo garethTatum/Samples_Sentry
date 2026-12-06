@@ -1,9 +1,9 @@
-#include "devices/turret/turret_tilt.h"
+#include "devices/robot_arm/robot_arm_tilt.h"
 #include "utility/math.h"
 
 #include <stdio.h>
 
-void Turret_tilt_init(Turret_tilt *tt) {
+void Robot_arm_tilt_init(Robot_arm_tilt *tt) {
     // Gpio_pin gp1 = { P0_12 };
     // Gpio_pin gp2 = { P3_11 };
     
@@ -15,13 +15,13 @@ void Turret_tilt_init(Turret_tilt *tt) {
     tt->mode = VELOCITY;
 }
 
-void Turret_tilt_set_speed(Turret_tilt *tt, const int16_t speed) {
+void Robot_arm_tilt_set_speed(Robot_arm_tilt *tt, const int16_t speed) {
     tt->mode = VELOCITY;
     tt->speed = speed;
 }
 
 // Returns a number between -100 to 100
-int16_t Turret_tilt_get_position(Turret_tilt *tt) {
+int16_t Robot_arm_tilt_get_position(Robot_arm_tilt *tt) {
     XMC_VADC_GROUP_ScanTriggerConversion(VADC_G1); 
     uint16_t raw_position = XMC_VADC_GROUP_GetResult(VADC_G1, tt->adc_channel);
     int16_t mapped_position = signed_map16((int16_t)raw_position, DOWN_TILT, UP_TILT, -100, 100);
@@ -30,14 +30,14 @@ int16_t Turret_tilt_get_position(Turret_tilt *tt) {
 }
 
 
-void Turret_tilt_set_position(Turret_tilt *tt, const int16_t position) {
+void Robot_arm_tilt_set_position(Robot_arm_tilt *tt, const int16_t position) {
     tt->mode = POSITION;
     tt->desired_position = position;
 }
 
-void Turret_tilt_tick(Turret_tilt *tt) {
+void Robot_arm_tilt_tick(Robot_arm_tilt *tt) {
     // Get the current position
-    int16_t mapped_position = Turret_tilt_get_position(tt);
+    int16_t mapped_position = Robot_arm_tilt_get_position(tt);
 
     switch (tt->mode) {
         case VELOCITY:

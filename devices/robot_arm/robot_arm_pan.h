@@ -1,11 +1,11 @@
-#ifndef  __TURRET_PAN_H__
-#define  __TURRET_PAN_H__
+#ifndef  __ROBOT_ARM_PAN_H__
+#define  __ROBOT_ARM_PAN_H__
 
 #include "utility/hbridge_motor.h"
 #include "cybsp.h"
 #include "cy_utils.h"
 
-#include "devices/turret/turret_utils.h"
+#include "devices/robot_arm/robot_arm_utils.h"
 #include "utility/pid.h"
 
 #define CENTER_PAN 2048
@@ -14,11 +14,11 @@
 
 #define PAN_BOUNDS 8
  
-typedef struct Turret_pan_t {
+typedef struct Robot_arm_pan_t {
     Hbridge_motor hm;
     uint16_t adc_channel;
 
-    Turret_mode mode;
+    Robot_arm_mode mode;
 
     // When in VelocityControl
     int16_t speed;
@@ -26,16 +26,16 @@ typedef struct Turret_pan_t {
     // When in PositionControl
     int16_t desired_position;
     pid_constants pid;
-} Turret_pan;
+} Robot_arm_pan;
 
-void Turret_pan_init(Turret_pan *tp);
-void Turret_pan_set_speed(Turret_pan *tp, const int16_t speed);
-int16_t Turret_pan_get_position(Turret_pan *tp);
-void Turret_pan_set_position(Turret_pan *tp, const int16_t position);
+void Robot_arm_pan_init(Robot_arm_pan *tp);
+void Robot_arm_pan_set_speed(Robot_arm_pan *tp, const int16_t speed);
+int16_t Robot_arm_pan_get_position(Robot_arm_pan *tp);
+void Robot_arm_pan_set_position(Robot_arm_pan *tp, const int16_t position);
 
 // When in velocity mode, read position and stop speed if at edge (safe guard)
 // When in position mode, read get position and update duty cycle to 
 // rotate towards desired (PID)
-void Turret_pan_tick(Turret_pan *tp);
+void Robot_arm_pan_tick(Robot_arm_pan *tp);
 
-#endif //__TURRET_PAN_H__
+#endif //__ROBOT_ARM_PAN_H__

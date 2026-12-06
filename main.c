@@ -11,7 +11,7 @@
 #include "utility/uart.h"
 #include "utility/math.h"
 #include "devices/pixycam/pixycam.h"
-#include "devices/turret/turret.h"
+#include "devices/robot_arm/robot_arm.h"
 #include "devices/ps2/ps2.h"
 
 int main(void)
@@ -32,9 +32,9 @@ int main(void)
     chip_select.pin  = 2;
     ps2_init(&ps2, SPI0_HW, chip_select);
 
-    // Turret
-    Turret turret;
-    Turret_init(&turret);
+    // Robot_arm
+    Robot_arm robot_arm;
+    Robot_arm_init(&robot_arm);
     // PID (for auto mode)
     pid_constants tilt_pid, pan_pid;
 
@@ -79,9 +79,9 @@ int main(void)
         }
 
         if(mode == 'm'){
-            manual(&result, &turret);
+            manual(&result, &robot_arm);
         } else if(mode == 'a'){
-            automatic(&result, &turret, &pixy2, &tilt_pid, &pan_pid);
+            automatic(&result, &robot_arm, &pixy2, &tilt_pid, &pan_pid);
         }
 
         XMC_Delay(50);

@@ -302,7 +302,7 @@ Pixy2_result Pixy2_change_program(Pixy2 *pixy, const char *program) {
     if (recv_res == PIXY_OK) {
         if (pixy->payload_len == 4) {
         // What is received?
-            printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
+            // printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
             return PIXY_OK;
         }
         return PIXY_RECV_ERROR;
@@ -326,7 +326,7 @@ Pixy2_result Pixy2_set_lamp(Pixy2 *pixy, uint8_t upper, uint8_t lower) {
     if (recv_res == PIXY_OK) {
         if (pixy->payload_len == 4) {
         // What is received?
-            printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
+            // printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
             return PIXY_OK;
         }
         return PIXY_RECV_ERROR;
@@ -351,7 +351,7 @@ Pixy2_result Pixy2_set_led(Pixy2 *pixy, uint8_t r, uint8_t g, uint8_t b) {
     if (recv_res == PIXY_OK) {
         if (pixy->payload_len == 4) {
         // What is received?
-            printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
+            // printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
             return PIXY_OK;
         }
         return PIXY_RECV_ERROR;
@@ -374,7 +374,7 @@ Pixy2_result Pixy2_set_camera_brightness(Pixy2 *pixy, uint8_t brightness) {
     if (recv_res == PIXY_OK) {
         if (pixy->payload_len == 4) {
         // What is received?
-            printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
+            // printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
             return PIXY_OK;
         }
         return PIXY_RECV_ERROR;
@@ -398,7 +398,7 @@ Pixy2_result Pixy2_set_servos(Pixy2 *pixy, int16_t servo_0, int16_t servo_1) {
     if (recv_res == PIXY_OK) {
         if (pixy->payload_len == 4) {
         // What is received?
-            printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
+            // printf("What is this??: %08X\n", *(uint32_t *)pixy->payload);
             return PIXY_OK;
         }
         return PIXY_RECV_ERROR;

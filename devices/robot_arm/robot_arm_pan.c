@@ -1,8 +1,8 @@
-#include "devices/turret/turret_pan.h"
+#include "devices/robot_arm/robot_arm_pan.h"
 #include "utility/math.h"
 #include <stdio.h>
 
-void Turret_pan_init(Turret_pan *tp) {
+void Robot_arm_pan_init(Robot_arm_pan *tp) {
     Gpio_pin gp1 = { P3_12 };
     Gpio_pin gp2 = { P3_13 };
     Hbridge_motor_init(&tp->hm, gp1, gp2, CCU40, CCU40_CC41, 1124, 0);
@@ -12,12 +12,12 @@ void Turret_pan_init(Turret_pan *tp) {
     init_pid(&tp->pid, 10.0, 0.5, 0.5, 900, 650);
 }
 
-void Turret_pan_set_speed(Turret_pan *tp, const int16_t speed) {
+void Robot_arm_pan_set_speed(Robot_arm_pan *tp, const int16_t speed) {
     tp->mode = VELOCITY;
     tp->speed = speed;
 }
 
-int16_t Turret_pan_get_position(Turret_pan *tp) {
+int16_t Robot_arm_pan_get_position(Robot_arm_pan *tp) {
     XMC_VADC_GROUP_ScanTriggerConversion(VADC_G1);
     uint16_t raw_position = XMC_VADC_GROUP_GetResult(VADC_G1, tp->adc_channel);
     int16_t mapped_position = signed_map16((int16_t)raw_position, RIGHT_PAN, LEFT_PAN, -100, 100);
@@ -25,15 +25,15 @@ int16_t Turret_pan_get_position(Turret_pan *tp) {
     return clamped;
 }
 
-void Turret_pan_set_position(Turret_pan *tp, const int16_t position) {
+void Robot_arm_pan_set_position(Robot_arm_pan *tp, const int16_t position) {
     tp->mode = POSITION;
     tp->desired_position = position;
     reset_pid(&tp->pid);
 }
 
-void Turret_pan_tick(Turret_pan *tp) {
+void Robot_arm_pan_tick(Robot_arm_pan *tp) {
     // Get the current position
-    int16_t mapped_position = Turret_pan_get_position(tp);
+    int16_t mapped_position = Robot_arm_pan_get_position(tp);
 
     switch (tp->mode) {
         case VELOCITY:

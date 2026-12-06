@@ -31,24 +31,6 @@ typedef enum PS2_button_t {
     BUTTONS_MAX      = 16
 } PS2_button;
 
-static const char *button_labels[BUTTONS_MAX] = {
-    "SELECT",
-    "L3",
-    "R3",
-    "START",
-    "UP",
-    "RIGHT",
-    "DOWN",
-    "LEFT",
-    "L2",
-    "R2",
-    "L1",
-    "R1",
-    "TRIANGLE",
-    "CIRCLE",
-    "X",
-    "SQUARE",
-};
 
 void PS2_button_set_init_from_bytes(PS2_button_set *button_set, uint8_t *bytes, uint8_t size);
 const char *PS2_button_to_label(PS2_button button);

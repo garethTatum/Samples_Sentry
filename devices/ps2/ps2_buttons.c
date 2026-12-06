@@ -13,6 +13,25 @@ void PS2_button_set_init_from_bytes(PS2_button_set *button_set, uint8_t *bytes, 
 }
 
 const char *PS2_button_to_label(PS2_button button) {
+    const char *button_labels[BUTTONS_MAX] = {
+        "SELECT",
+        "L3",
+        "R3",
+        "START",
+        "UP",
+        "RIGHT",
+        "DOWN",
+        "LEFT",
+        "L2",
+        "R2",
+        "L1",
+        "R1",
+        "TRIANGLE",
+        "CIRCLE",
+        "X",
+        "SQUARE",
+    };
+
     switch (button) {
         case SELECT:   return button_labels[0];
         case L3:       return button_labels[1];

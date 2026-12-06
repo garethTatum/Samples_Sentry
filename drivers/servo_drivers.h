@@ -3,7 +3,7 @@
 
 #include "devices/tof/vl53l4cx.h"
 #include "devices/servo/servo.h"
-#include "devices/turret/turret.h"
+#include "devices/robot_arm/robot_arm.h"
 
 static VL53LX_Dev_t              vl53_dev;        // static/global, the struct is large
 static VL53LX_MultiRangingData_t ranging;
@@ -16,8 +16,8 @@ void servo_tof_main(void) {
 
     Servo_SetAngle(&tof_servo, 90);
 
-    Turret turret;
-    Turret_init(&turret);
+    Robot_arm robot_arm;
+    Robot_arm_init(&robot_arm);
 
     int mm;
     bool down = false;
@@ -69,14 +69,14 @@ void servo_tof_main(void) {
                 if (min_distance != 6000) {
                     printf("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
                     int16_t pan_target = 2 * (min_angle - 90);
-                    Turret_pan_set_position(&turret.tp, pan_target);
+                    Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
                 } else {
                     printf("No target detected\n");
                 }
                 min_distance = 6000;
             }
         }
-        Turret_tick(&turret);
+        Robot_arm_tick(&robot_arm);
         XMC_Delay(50);
     }
 }
