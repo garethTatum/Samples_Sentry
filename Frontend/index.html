@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentry Controller Monitor</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Sentry Controller Monitor</h1>
+        <p>Live PS2 input over USB serial</p>
+      </div>
+      <button id="connect" type="button">Connect</button>
+    </header>
+    <p id="status" role="status">Disconnected</p>
+    <section class="sticks" aria-label="Analog sticks">
+      <article><h2>Left stick</h2><div class="plot" id="left"><span></span></div><p id="left-value">Unavailable</p></article>
+      <article><h2>Right stick</h2><div class="plot" id="right"><span></span></div><p id="right-value">Unavailable</p></article>
+    </section>
+    <section class="buttons" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">Buttons</h2>
+      <ul id="buttons"></ul>
+    </section>
+  </main>
+</body>
+</html>

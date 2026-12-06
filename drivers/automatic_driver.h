@@ -11,7 +11,6 @@
 #include "devices/pixycam/pixycam.h"
 
 static void automatic(PS2_poll * ps2_result, Robot_arm * robot_arm, Pixy2 * pixy2, pid_constants * tilt_pid, pid_constants * pan_pid) {
-    LOG("\033[2J\033[H");
     const uint16_t intensity = 700;
     if (PS2_button_includes(&(ps2_result->buttons), R2)) {
         Robot_arm_led_intensity(&(robot_arm->ts), intensity);
@@ -20,9 +19,6 @@ static void automatic(PS2_poll * ps2_result, Robot_arm * robot_arm, Pixy2 * pixy
     }
     
     // ====== MOVE USING PIXYCAM ======
-    // We will set a speed to the robot_arm proportional to the area found of the biggest block signature
-    uint16_t speed = 0;
-
     // Get 1 block for the first signature.
     Pixycam_block block;
     uint8_t blocks_written;

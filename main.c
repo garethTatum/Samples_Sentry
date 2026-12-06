@@ -6,6 +6,7 @@
 #include "utility/log.h"
 #include "drivers/manual_driver.h"
 #include "drivers/automatic_driver.h"
+#include "drivers/ps2_telemetry.h"
 // #include "drivers/pos_diagnostic.h"
 
 #include "utility/uart.h"
@@ -61,12 +62,10 @@ int main(void)
     // ====== Main Loop ======
     while (1)
     {
-        // Clear screen
-        LOG("\033[2J\033[H");
-
         // Poll controller
-        PS2_poll result;
-        ps2_send_controller_poll(&ps2, &result);
+        PS2_poll result = { .sticks = { {128, 128}, {128, 128} } };
+        PS2_result poll_status = ps2_send_controller_poll(&ps2, &result);
+        PS2_telemetry_update(poll_status, &result);
         
         // Switch mode if needed
         if (PS2_button_includes(&(result.buttons), UP)) {
