@@ -4,6 +4,7 @@
 #include "drivers/manual_driver.h"
 #include "drivers/ps2_telemetry.h"
 #include "drivers/robot_telemetry.h"
+#include "drivers/servo_drivers.h"
 
 typedef enum {
     PAGE_HOME,
@@ -99,7 +100,25 @@ int Sentry_menu_run(void)
         LOG_WARN("Couldn't fetch version\n");
     }
 
+    // Menu
     Sentry_menu menu = { .page = PAGE_HOME, .selected = PAGE_TELEMETRY };
+
+    // Servo and ToF
+    static VL53LX_Dev_t              vl53_dev;        // static/global, the struct is large
+    static VL53LX_MultiRangingData_t ranging;
+
+    TOF_Init(&vl53_dev, 0x29);
+    Servo_Init(&tof_servo, CCU42, CCU42_CC42, 44999, 1350, 5400);
+
+    Servo_SetAngle(&tof_servo, 90);
+    int mm;
+    bool down = false;
+    uint16_t CR_val = 90;
+    int i = 0;
+    int min_distance = 3000;
+    int min_angle = 0;
+    bool increment = false;
+    int16_t pan_target = 0;
 
     while (1) {
         PS2_poll poll = { .sticks = { {128, 128}, {128, 128} } };
@@ -112,14 +131,66 @@ int Sentry_menu_run(void)
         Pixycam_block block;
         uint8_t blocks_written = 0;
         Pixy2_result camera_result = PIXY_ERROR;
+
+        // Get ToF Measurement
+        VL53LX_Error e = TOF_TakeMeasurement(&vl53_dev, &ranging);
+        if (e != VL53LX_ERROR_NONE) {
+            TOF_Reset(&vl53_dev); // Reset the ToF because otherwise it keeps outputting stale data
+        }
+        for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
+            // LOG_DEBUG("no error\n");
+            if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
+                mm = ranging.RangeData[i].RangeMilliMeter;
+                LOG_DEBUG("obj %d: %d mm\n", i, mm);
+                if (mm < min_distance) {
+                    min_distance = mm;
+                    min_angle = Servo_GetAngle(&tof_servo);
+                }
+            }
+        }
+
         if (poll_status == PS2_SUCCESS && menu.page == PAGE_MANUAL) {
-            manual(&poll, &robot_arm);
+            if (PS2_button_includes(&poll.buttons, L2)) { // Auto-aim
+                camera_result = automatic(&poll, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
+                                      &block, &blocks_written);
+            }
+            else {
+                manual(&poll, &robot_arm);
+            }
         } else if (poll_status == PS2_SUCCESS && menu.page == PAGE_AUTO) {
             camera_result = automatic(&poll, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
                                       &block, &blocks_written);
         } else {
             idle_arm(&robot_arm);
         }
+
+        // Move Servo
+        if (increment) {
+            Servo_SetAngle(&tof_servo, CR_val);
+            // LOG_DEBUG("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
+            if (down) {
+                CR_val = 135 - 10 * i;
+            } else {
+                CR_val = 45 + 10 * i;
+            }
+            i++;
+            if (i == 10) {
+                down = !down;
+                i = 0;
+                if (down) {
+                    if (min_distance != 3000) {
+                        LOG_DEBUG("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+                        
+                        pan_target = 2 * (min_angle - 90);
+                        // Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
+                    } else {
+                        LOG_DEBUG("No target detected\n");
+                    }
+                    min_distance = 3000;
+                }
+            }
+        }
+        increment = !increment;
 
         Robot_telemetry_update(page_names[menu.page], page_names[menu.selected], &robot_arm,
             camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL);

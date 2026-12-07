@@ -12,9 +12,9 @@ SESSION_INFO = _json.loads(r'''{
   "board_target": "TARGET_APP_KIT_XMC47_RELAX_V1",
   "cy_tools_path": "C:/Users/gtatu/ModusToolbox/tools_3.9",
   "modus_shell_path": "C:/Users/gtatu/ModusToolbox/tools_3.9/modus-shell",
-  "tcp_port": 58419,
-  "ext_port": 58417,
-  "pid": 37212,
+  "tcp_port": 63361,
+  "ext_port": 63648,
+  "pid": 42064,
   "log_level": "info",
   "log_file": "C:/Users/gtatu/AppData/Local/Temp/mtbai-logs/mtbai.log"
 }''')
