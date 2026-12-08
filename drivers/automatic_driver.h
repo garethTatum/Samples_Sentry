@@ -20,6 +20,8 @@ static Pixy2_result automatic(PS2_poll *ps2_result, Robot_arm *robot_arm, Pixy2 
         Robot_arm_led_intensity(&(robot_arm->ts), 0);
     }
     
+
+
     // ====== MOVE USING PIXYCAM ======
     // Get 1 block for the first signature.
     *blocks_written = 0;
@@ -33,12 +35,28 @@ static Pixy2_result automatic(PS2_poll *ps2_result, Robot_arm *robot_arm, Pixy2 
             // largest block found.
 
             // TODO: PID to point robot_arm at object
-            double tilt_error = PIXY_TARGET_CENTER_Y - (block->y+(1/2)*block->h);
+            // First try
+            // double tilt_error = PIXY_TARGET_CENTER_Y - (block->y+(1/2)*block->h);
+
+             // Increasing y goes left, increasing x goes down
+             // target center x is currently 100, item x is currently 160, which is below, so the error is
+            // Second try
+            double tilt_error = PIXY_TARGET_CENTER_X - (block->x+(1/2)*block->w);
             int16_t tilt_speed = (int16_t)get_pid_value(tilt_pid, tilt_error);
             Robot_arm_tilt_set_speed(&(robot_arm->tt), tilt_speed);
+            LOG("\033[2J\033[H");
             LOG_DEBUG("Block y: %d, Block h: %d, Error: %f, Speed: %d\n", block->y, block->h, tilt_error, tilt_speed);
 
-            double pan_error = PIXY_TARGET_CENTER_X - (block->x+(1/2)*block->w);
+            // First try
+            //double pan_error = PIXY_TARGET_CENTER_X - (block->x+(1/2)*block->w);
+            
+            // Second try
+            // double pan_error = PIXY_TARGET_CENTER_X - (block->y+(1/2)*block->h);
+
+
+            // Increasing y goes left, increasing x goes down
+            // Third try
+            double pan_error = -PIXY_TARGET_CENTER_Y + (block->y+(1/2)*block->h);
             int16_t pan_speed = (int16_t)get_pid_value(pan_pid, pan_error);
             Robot_arm_pan_set_speed(&(robot_arm->tp), pan_speed);
             LOG_DEBUG("Block x: %d, Block w: %d, Error: %f, Speed: %d\n", block->x, block->w, pan_error, pan_speed);

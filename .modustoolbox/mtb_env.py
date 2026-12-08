@@ -2,21 +2,21 @@
 import json as _json
 
 SESSION_INFO = _json.loads(r'''{
-  "extension_dir": "c:/Users/gtatu/.vscode/extensions/infineonag.modustoolbox-ai-0.8.0-win32-x64",
-  "workspace_path": "c:/Users/gtatu/EECS373/Samples_Sentry",
+  "extension_dir": "c:/Users/jacky/.vscode/extensions/infineonag.modustoolbox-ai-0.8.0-win32-x64",
+  "workspace_path": "c:/Users/jacky/Documents/eecs373/samplesentry/Samples_Sentry",
   "projects": [
     "Samples_Sentry"
   ],
   "device_name": "XMC4700-F144x2048",
   "bsp_name": "APP_KIT_XMC47_RELAX_V1",
   "board_target": "TARGET_APP_KIT_XMC47_RELAX_V1",
-  "cy_tools_path": "C:/Users/gtatu/ModusToolbox/tools_3.9",
-  "modus_shell_path": "C:/Users/gtatu/ModusToolbox/tools_3.9/modus-shell",
-  "tcp_port": 63361,
-  "ext_port": 63648,
-  "pid": 42064,
+  "cy_tools_path": "C:/Users/jacky/ModusToolbox/tools_3.9",
+  "modus_shell_path": "C:/Users/jacky/ModusToolbox/tools_3.9/modus-shell",
+  "tcp_port": 53975,
+  "ext_port": 53974,
+  "pid": 53072,
   "log_level": "info",
-  "log_file": "C:/Users/gtatu/AppData/Local/Temp/mtbai-logs/mtbai.log"
+  "log_file": "C:/Users/jacky/AppData/Local/Temp/mtbai-logs/mtbai.log"
 }''')
 
 for _key, _value in SESSION_INFO.items():

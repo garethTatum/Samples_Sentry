@@ -16,22 +16,22 @@ static void manual(PS2_poll * ps2_result, Robot_arm * robot_arm) {
     uint16_t shoot = 0;
 
     // Up
-    if (ps2_result->sticks.left_stick.y_direction < 128) {
+    if (ps2_result->sticks.right_stick.y_direction < 128) {
         LOG_DEBUG("  Moving the robot_arm up.\n");
         tilt = speed;
     }
     // Down
-    else if (ps2_result->sticks.left_stick.y_direction > 128) {
+    else if (ps2_result->sticks.right_stick.y_direction > 128) {
         LOG_DEBUG("  Moving the robot_arm down.\n");
         tilt = -speed;
     }
     // Left
-    if (ps2_result->sticks.right_stick.x_direction < 128) {
+    if (ps2_result->sticks.left_stick.x_direction < 128) {
         LOG_DEBUG("  Moving the robot_arm left.\n");
         pan = speed;
     }
     // Right
-    else if (ps2_result->sticks.right_stick.x_direction > 128) {
+    else if (ps2_result->sticks.left_stick.x_direction > 128) {
         LOG_DEBUG("  Moving the robot_arm right.\n");
         pan = -speed;
     }

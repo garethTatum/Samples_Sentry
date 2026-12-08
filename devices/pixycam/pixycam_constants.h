@@ -2,8 +2,8 @@
 #define  __PIXYCAM_CONSTANTS_H__
 
 // Define Pixy camera constants
-#define PIXY_TARGET_CENTER_X 158
-#define PIXY_TARGET_CENTER_Y 130 // adjust down from true center of 208/2=104 because the height over bore.
+#define PIXY_TARGET_CENTER_X 225
+#define PIXY_TARGET_CENTER_Y 104 // adjust down from true center of 208/2=104 because the height over bore.
 
 // Define Pixy Constants
 #define PIXY_DEFAULT_ARGVAL                  0x80000000

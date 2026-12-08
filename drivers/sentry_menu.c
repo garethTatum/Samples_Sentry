@@ -119,6 +119,9 @@ int Sentry_menu_run(void)
     int min_angle = 0;
     bool increment = false;
     int16_t pan_target = 0;
+    char state = 't'; 
+    bool moving_to_target = false;
+    //Sentry_page previous_page = PAGE_HOME;
 
     while (1) {
         PS2_poll poll = { .sticks = { {128, 128}, {128, 128} } };
@@ -137,7 +140,7 @@ int Sentry_menu_run(void)
         if (e != VL53LX_ERROR_NONE) {
             TOF_Reset(&vl53_dev); // Reset the ToF because otherwise it keeps outputting stale data
         }
-        for (int i = 0; i < ranging.NumberOfObjectsFound; i++) {
+        for (int i = 0; e == VL53LX_ERROR_NONE && i < ranging.NumberOfObjectsFound; i++) {
             // LOG_DEBUG("no error\n");
             if (ranging.RangeData[i].RangeStatus == 0) {   // 0 = valid
                 mm = ranging.RangeData[i].RangeMilliMeter;
@@ -158,12 +161,65 @@ int Sentry_menu_run(void)
                 manual(&poll, &robot_arm);
             }
         } else if (poll_status == PS2_SUCCESS && menu.page == PAGE_AUTO) {
-            camera_result = automatic(&poll, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
+            LOG_DEBUG("state: %c\n", state);
+            if (state == 't') {
+                if (moving_to_target) {
+                    int16_t position = Robot_arm_pan_get_position(&robot_arm.tp);
+                    int16_t error = position - pan_target;
+                    if (error >= -10 && error <= 10) {
+                        Robot_arm_pan_set_speed(&robot_arm.tp, 0);
+                        moving_to_target = false;
+                        state = 'p';
+                    }
+                } else {
+                    if (increment) {
+                        Servo_SetAngle(&tof_servo, CR_val);
+                        // LOG_DEBUG("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
+                        if (down) {
+                            CR_val = 135 - 10 * i;
+                        } else {
+                            CR_val = 45 + 10 * i;
+                        }
+                        i++;
+                        if (i == 10) {
+                            down = !down;
+                            i = 0;
+                            if (down) {
+                                if (min_distance != 3000) {
+                                    LOG_DEBUG("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+                                    pan_target = 2 * (min_angle - 90);
+                                    if (pan_target > 100) pan_target = 100;
+                                    if (pan_target < -100) pan_target = -100;
+                                    Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
+                                    moving_to_target = true;
+                                } else {
+                                    LOG_DEBUG("No target detected\n");
+                                }
+                                min_distance = 3000;
+                            }
+                        }
+                    }
+                    increment = !increment;
+                }
+                Robot_arm_tick(&robot_arm);
+            } else if (state == 'p') {
+                camera_result = automatic(&poll, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
                                       &block, &blocks_written);
+                if (camera_result == PIXY_OK && blocks_written < 1) {
+                    state = 't';
+                    min_distance = 3000;
+                    down = false;
+                    i = 0;
+                    increment = false;
+                    CR_val = 90;
+                } else if (camera_result != PIXY_OK) {
+                    idle_arm(&robot_arm);
+                }
+            }
         } else {
             idle_arm(&robot_arm);
         }
-
+        /*
         // Move Servo
         if (increment) {
             Servo_SetAngle(&tof_servo, CR_val);
@@ -191,7 +247,7 @@ int Sentry_menu_run(void)
             }
         }
         increment = !increment;
-
+        */
         Robot_telemetry_update(page_names[menu.page], page_names[menu.selected], &robot_arm,
             camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL);
         XMC_Delay(50);
