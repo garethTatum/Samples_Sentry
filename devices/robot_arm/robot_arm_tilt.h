@@ -6,6 +6,7 @@
 #include "cy_utils.h"
 
 #include "devices/robot_arm/robot_arm_utils.h"
+#include "utility/pid.h"
 
 #define DOWN_TILT  1648
 #define LEVEL_TILT 2048
@@ -27,13 +28,14 @@ typedef struct Robot_arm_tilt_t {
     int16_t speed;
     
     // Position (POSITION mode)
+    pid_constants pid;
     int16_t desired_position;
 } Robot_arm_tilt;
 
 void Robot_arm_tilt_init(Robot_arm_tilt *tt);
 void Robot_arm_tilt_set_speed(Robot_arm_tilt *tt, const int16_t speed);
 int16_t Robot_arm_tilt_get_position(Robot_arm_tilt *tt);
-
+void Robot_arm_tilt_set_position(Robot_arm_tilt *tt, const int16_t position);
 void Robot_arm_tilt_tick(Robot_arm_tilt *tt);
 
 

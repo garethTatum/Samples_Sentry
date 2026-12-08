@@ -15,6 +15,7 @@ void Robot_arm_tilt_init(Robot_arm_tilt *tt) {
     tt->position = 0;
     tt->speed = 0;
     tt->mode = VELOCITY;
+    init_pid(&tt->pid, "Potentiometer Arm Tilt", 10.0, 0.5, 0.5, 900, 50, 650);
 }
 
 void Robot_arm_tilt_set_speed(Robot_arm_tilt *tt, const int16_t speed) {
@@ -54,6 +55,10 @@ void Robot_arm_tilt_tick(Robot_arm_tilt *tt) {
 
         case POSITION:
             // Fun pid logic
+            double error =(double)mapped_position - tt->desired_position;
+            int16_t pid_value = (int16_t)get_pid_value(&tt->pid, error);
+            // LOG_DEBUG("PAN mapped position: %f, pid: %d\n", error, pid_value);
+            Hbridge_motor_set_speed(&tt->hm, -pid_value);
         break;
     }
 }

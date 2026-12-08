@@ -5,12 +5,14 @@
 #include "drivers/ps2_telemetry.h"
 #include "drivers/robot_telemetry.h"
 #include "drivers/servo_drivers.h"
+#include "drivers/testing_leaderboard.h"
 
 typedef enum {
     PAGE_HOME,
     PAGE_TELEMETRY,
     PAGE_MANUAL,
     PAGE_AUTO,
+    PAGE_LEADERBOARD,
     PAGE_COUNT
 } Sentry_page;
 
@@ -25,6 +27,7 @@ static const char *const page_names[PAGE_COUNT] = {
     [PAGE_TELEMETRY] = "telemetry",
     [PAGE_MANUAL] = "manual",
     [PAGE_AUTO] = "auto",
+    [PAGE_LEADERBOARD] = "leaderboard",
 };
 
 static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
@@ -35,6 +38,8 @@ static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
     if (menu->page != PAGE_HOME) {
         if (PS2_button_includes(&pressed, CIRCLE)) {
             menu->page = PAGE_HOME;
+        } else if (menu->page == PAGE_LEADERBOARD) {
+            Testing_leaderboard_handle(pressed);
         }
         return;
     }
@@ -42,12 +47,13 @@ static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
     bool up = PS2_button_includes(&pressed, UP);
     bool down = PS2_button_includes(&pressed, DOWN);
     if (up && !down) {
-        menu->selected = menu->selected == PAGE_TELEMETRY ? PAGE_AUTO : menu->selected - 1;
+        menu->selected = menu->selected == PAGE_TELEMETRY ? PAGE_LEADERBOARD : menu->selected - 1;
     } else if (down && !up) {
-        menu->selected = menu->selected == PAGE_AUTO ? PAGE_TELEMETRY : menu->selected + 1;
+        menu->selected = menu->selected == PAGE_LEADERBOARD ? PAGE_TELEMETRY : menu->selected + 1;
     }
     if (PS2_button_includes(&pressed, X)) {
         menu->page = menu->selected;
+        if (menu->page == PAGE_LEADERBOARD) Testing_leaderboard_enter();
     }
 }
 
@@ -78,10 +84,10 @@ int Sentry_menu_run(void)
     Robot_arm robot_arm;
     Robot_arm_init(&robot_arm);
     // PID (for auto mode)
-    pid_constants tilt_pid, pan_pid;
+    pid_constants pixy_tilt_pid, pixy_pan_pid;
 
-    init_pid(&tilt_pid, 2.5, 0.01, 0, 1000, 700);
-    init_pid(&pan_pid, 3, 0, 0, 1000, 600);
+    init_pid(&pixy_tilt_pid, "Pixy Tilt PID", 1, 0.1, 0, 1000, 50, 800);
+    init_pid(&pixy_pan_pid,  "Pixy Pan PID", 1, 0, 0, 1000, 100, 675);
     
     // Pixycam
     Uart uart_ch2_0;
@@ -124,15 +130,25 @@ int Sentry_menu_run(void)
     //Sentry_page previous_page = PAGE_HOME;
 
     while (1) {
+        LOG("\033[2J\033[H\n");
+
+        // Poll the sticks
         PS2_poll poll = { .sticks = { {128, 128}, {128, 128} } };
         PS2_result poll_status = ps2_send_controller_poll(&ps2, &poll);
+
+        // Update the menu if o or x is pressed
         if (poll_status == PS2_SUCCESS) {
             update_menu(&menu, poll.buttons);
         }
+
+        // Update the telemetry
         PS2_telemetry_update(poll_status, &poll);
 
+        // Pixycam value
         Pixycam_block block;
         uint8_t blocks_written = 0;
+        double pan_terms[3];
+        double tilt_terms[3];
         Pixy2_result camera_result = PIXY_ERROR;
 
         // Get ToF Measurement
@@ -152,104 +168,95 @@ int Sentry_menu_run(void)
             }
         }
 
-        if (poll_status == PS2_SUCCESS && menu.page == PAGE_MANUAL) {
-            if (PS2_button_includes(&poll.buttons, L2)) { // Auto-aim
-                camera_result = automatic(&poll, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
-                                      &block, &blocks_written);
-            }
-            else {
-                manual(&poll, &robot_arm);
-            }
-        } else if (poll_status == PS2_SUCCESS && menu.page == PAGE_AUTO) {
-            LOG_DEBUG("state: %c\n", state);
-            if (state == 't') {
-                if (moving_to_target) {
-                    int16_t position = Robot_arm_pan_get_position(&robot_arm.tp);
-                    int16_t error = position - pan_target;
-                    if (error >= -10 && error <= 10) {
-                        Robot_arm_pan_set_speed(&robot_arm.tp, 0);
-                        moving_to_target = false;
-                        state = 'p';
-                    }
-                } else {
-                    if (increment) {
-                        Servo_SetAngle(&tof_servo, CR_val);
-                        // LOG_DEBUG("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
-                        if (down) {
-                            CR_val = 135 - 10 * i;
-                        } else {
-                            CR_val = 45 + 10 * i;
-                        }
-                        i++;
-                        if (i == 10) {
-                            down = !down;
-                            i = 0;
-                            if (down) {
-                                if (min_distance != 3000) {
-                                    LOG_DEBUG("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
-                                    pan_target = 2 * (min_angle - 90);
-                                    if (pan_target > 100) pan_target = 100;
-                                    if (pan_target < -100) pan_target = -100;
-                                    Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
-                                    moving_to_target = true;
-                                } else {
-                                    LOG_DEBUG("No target detected\n");
-                                }
-                                min_distance = 3000;
-                            }
-                        }
-                    }
-                    increment = !increment;
-                }
-                Robot_arm_tick(&robot_arm);
-            } else if (state == 'p') {
-                camera_result = automatic(&poll, &robot_arm, &pixy2, &tilt_pid, &pan_pid,
-                                      &block, &blocks_written);
-                if (camera_result == PIXY_OK && blocks_written < 1) {
-                    state = 't';
-                    min_distance = 3000;
-                    down = false;
-                    i = 0;
-                    increment = false;
-                    CR_val = 90;
-                } else if (camera_result != PIXY_OK) {
-                    idle_arm(&robot_arm);
-                }
-            }
-        } else {
-            idle_arm(&robot_arm);
-        }
-        /*
-        // Move Servo
-        if (increment) {
-            Servo_SetAngle(&tof_servo, CR_val);
-            // LOG_DEBUG("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
-            if (down) {
-                CR_val = 135 - 10 * i;
-            } else {
-                CR_val = 45 + 10 * i;
-            }
-            i++;
-            if (i == 10) {
-                down = !down;
-                i = 0;
-                if (down) {
-                    if (min_distance != 3000) {
-                        LOG_DEBUG("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
-                        
-                        pan_target = 2 * (min_angle - 90);
-                        // Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
+        // If we are in manual mode
+        if (poll_status == PS2_SUCCESS) {
+            switch (menu.page) {
+                case PAGE_MANUAL: {
+                    if (PS2_button_includes(&poll.buttons, L2)) { // Auto-aim
+                        camera_result = automatic(&poll, &robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
+                                            &block, &blocks_written, pan_terms, tilt_terms);
                     } else {
-                        LOG_DEBUG("No target detected\n");
+                        manual(&poll, &robot_arm);
                     }
-                    min_distance = 3000;
+                    break;
+                }
+                case PAGE_AUTO: {
+                    LOG_DEBUG("state: %c\n", state);
+                    if (state == 't') {
+                        if (moving_to_target) {
+                            int16_t position = Robot_arm_pan_get_position(&robot_arm.tp);
+                            int16_t error = position - pan_target;
+                            if (error >= -10 && error <= 10) {
+                                Robot_arm_pan_set_speed(&robot_arm.tp, 0);
+                                moving_to_target = false;
+                                state = 'p';
+                            }
+                        } else {
+                            if (increment) {
+                                Servo_SetAngle(&tof_servo, CR_val);
+                                // LOG_DEBUG("Servo angle: %d\n", Servo_GetAngle(&tof_servo));
+                                if (down) {
+                                    CR_val = 135 - 10 * i;
+                                } else {
+                                    CR_val = 45 + 10 * i;
+                                }
+                                i++;
+                                if (i == 10) {
+                                    down = !down;
+                                    i = 0;
+                                    if (down) {
+                                        if (min_distance != 3000) {
+                                            // LOG_DEBUG("Closest target is %dmm away at angle %d degrees\n", min_distance, min_angle);
+                                            pan_target = 2 * (min_angle - 90);
+                                            if (pan_target > 100) pan_target = 100;
+                                            if (pan_target < -100) pan_target = -100;
+                                            Robot_arm_pan_set_position(&robot_arm.tp, pan_target);
+                                            moving_to_target = true;
+                                        } else {
+                                            // LOG_DEBUG("No target detected\n");
+                                        }
+                                        min_distance = 3000;
+                                    }
+                                }
+                            }
+                            increment = !increment;
+                        }
+                        Robot_arm_tick(&robot_arm);
+                    } else if (state == 'p') {
+                        camera_result = automatic(&poll, &robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
+                                            &block, &blocks_written, pan_terms, tilt_terms);
+                        if (camera_result == PIXY_OK && blocks_written < 1) {
+                            // Reset state for tracking mode
+                            state = 't';
+                            min_distance = 3000;
+                            down = false;
+                            i = 0;
+                            increment = false;
+                            CR_val = 90;
+
+                            // Set the tilt to neutral
+                            Robot_arm_tilt_set_position(&robot_arm.tt, -60);
+                            Robot_arm_tick(&robot_arm);
+                        } else if (camera_result != PIXY_OK) {
+                            idle_arm(&robot_arm);
+                        }
+                    }
+                    break;
+                }
+                default: {
+                    idle_arm(&robot_arm);
+                    break;
                 }
             }
         }
-        increment = !increment;
-        */
+
+
         Robot_telemetry_update(page_names[menu.page], page_names[menu.selected], &robot_arm,
-            camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL);
+            camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL, pan_terms, tilt_terms);
+
+        if (menu.page == PAGE_LEADERBOARD) Testing_leaderboard_send();
+
+        // 20Hz refresh rate
         XMC_Delay(50);
     }
 }

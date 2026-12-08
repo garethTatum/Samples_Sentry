@@ -45,4 +45,37 @@ li.pressed { color: #111a20; background: #78e3bf; border-color: #78e3bf; }
 .sensors p { margin: 8px 0; }
 meter { width: 100%; accent-color: #78e3bf; }
 .scale { display: flex; justify-content: space-between; color: #aebcd1; font-size: .8rem; }
-.camera canvas { display: block; width: min(100%, 632px); height: auto; margin: 0 auto; border: 1px solid #52657f; border-radius: 8px; }
+.camera { padding: 20px; border: 1px solid #344157; border-radius: 12px; background: #171e2a; text-align: center; }
+.camera canvas { display: block; width: min(100%, 416px); height: auto; margin: 0 auto; border: 1px solid #52657f; border-radius: 8px; }
+.auto-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; align-items: start; }
+.auto-layout.is-paused { display: block; margin-top: 16px; }
+.tracking-panel { min-width: 0; text-align: left; }
+.tracking-panel canvas { display: block; width: 100%; height: auto; border: 1px solid #52657f; border-radius: 8px; }
+.tracking-legend span:first-child { color: #78e3bf; }
+.tracking-legend span:nth-child(2) { color: #ffd179; margin-left: 8px; }
+.pid-bars h3 { margin: 18px 0 8px; font-size: 1rem; }
+.pid-row { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 5.5rem; align-items: center; gap: 8px; margin: 6px 0; font-size: .85rem; }
+.pid-track { position: relative; height: 10px; border-radius: 2px; background: #344157; }
+.pid-track::after { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid #aebcd1; }
+.pid-bar { position: absolute; top: 0; bottom: 0; background: #78e3bf; }
+.pid-bar.is-negative { background: #ffd179; }
+.pid-value { text-align: right; font-variant-numeric: tabular-nums; }
+.pid-bar-scale { font-size: .8rem; }
+@media (max-width: 690px) { .auto-layout { grid-template-columns: 1fr; } }
+
+.debug-console { margin-top: 18px; border: 1px solid #344157; border-radius: 12px; background: #171e2a; }
+.debug-console summary { padding: 12px 16px; cursor: pointer; font-weight: 700; }
+.debug-console pre { height: 26rem; overflow: auto; margin: 0; padding: 12px 16px; border-top: 1px solid #344157; background: #10141c; color: #c1ccdc; white-space: pre-wrap; word-break: break-word; }
+.debug-console pre:empty::before { content: "No firmware logs received"; color: #aebcd1; }
+
+.leaderboard { padding: clamp(14px, 4vw, 24px); border: 1px solid #344157; border-radius: 12px; background: #171e2a; }
+.initials { margin: 16px 0; color: #78e3bf; font: 700 2rem ui-monospace, monospace; letter-spacing: .12em; }
+.leaderboard-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 8px); }
+.leaderboard-keys span { display: grid; place-items: center; min-height: 44px; padding: 4px 0; border: 1px solid #52657f; border-radius: 7px; background: #10141c; font-size: clamp(.62rem, 2vw, 1rem); font-weight: 700; }
+.leaderboard-keys [aria-current] { border-color: #78e3bf; background: #78e3bf; color: #111a20; }
+#leaderboard-message { min-height: 1.5em; color: #ffd179; }
+.leaderboard h3 { margin: 14px 0 0; font-size: 1rem; }
+.leaderboard table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.leaderboard th, .leaderboard td { padding: 9px 6px; border-bottom: 1px solid #344157; text-align: left; }
+.leaderboard th:last-child, .leaderboard td:last-child { text-align: right; }
+

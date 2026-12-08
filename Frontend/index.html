@@ -23,6 +23,7 @@
         <li id="menu-telemetry">Controller Telemetry</li>
         <li id="menu-manual">Manual Mode</li>
         <li id="menu-auto">Automatic Mode</li>
+        <li id="menu-leaderboard">Testing Leaderboard</li>
       </ol>
       <p>PS2 D-pad ↑ / ↓ to move · Cross to open</p>
     </section>
@@ -54,14 +55,48 @@
     <section id="manual-view" aria-label="Manual mode controls" hidden>
       <p>Left stick controls tilt · Right stick controls pan · R2 controls the LED</p>
     </section>
-    <section id="auto-view" aria-labelledby="camera-title" hidden>
-      <article class="camera">
+    <div id="tracking-layout" class="auto-layout" hidden>
+      <section id="auto-view" class="camera" aria-labelledby="camera-title" hidden>
         <h2 id="camera-title">PixyCam detection</h2>
-        <canvas id="camera" width="632" height="416" aria-label="PixyCam detection frame"></canvas>
+        <canvas id="camera" width="416" height="632" aria-label="Rotated PixyCam detection frame with alignment crosshair"></canvas>
         <p id="camera-status">Waiting for camera telemetry</p>
+      </section>
+      <article class="tracking-panel" aria-labelledby="tracking-title">
+        <h2 id="tracking-title">PixyCam tracking error</h2>
+        <p id="tracking-error">Waiting for a detection</p>
+        <canvas id="tracking-chart" width="600" height="290" aria-label="Ten-second plot of pan and tilt error in camera pixels"></canvas>
+        <p class="tracking-legend"><span>Pan</span><span>Tilt</span> · <span id="tracking-window">Last 10 s</span></p>
+        <section class="pid-bars" aria-labelledby="pid-bars-title">
+          <h3 id="pid-bars-title">PID contributions</h3>
+          <div class="pid-row"><span>Pan P</span><span class="pid-track" aria-hidden="true"><span id="pid-bar-pan-p" class="pid-bar"></span></span><span id="pid-value-pan-p" class="pid-value">—</span></div>
+          <div class="pid-row"><span>Pan I</span><span class="pid-track" aria-hidden="true"><span id="pid-bar-pan-i" class="pid-bar"></span></span><span id="pid-value-pan-i" class="pid-value">—</span></div>
+          <div class="pid-row"><span>Pan D</span><span class="pid-track" aria-hidden="true"><span id="pid-bar-pan-d" class="pid-bar"></span></span><span id="pid-value-pan-d" class="pid-value">—</span></div>
+          <div class="pid-row"><span>Tilt P</span><span class="pid-track" aria-hidden="true"><span id="pid-bar-tilt-p" class="pid-bar"></span></span><span id="pid-value-tilt-p" class="pid-value">—</span></div>
+          <div class="pid-row"><span>Tilt I</span><span class="pid-track" aria-hidden="true"><span id="pid-bar-tilt-i" class="pid-bar"></span></span><span id="pid-value-tilt-i" class="pid-value">—</span></div>
+          <div class="pid-row"><span>Tilt D</span><span class="pid-track" aria-hidden="true"><span id="pid-bar-tilt-d" class="pid-bar"></span></span><span id="pid-value-tilt-d" class="pid-value">—</span></div>
+          <p id="pid-bar-scale" class="pid-bar-scale">−25 to +25 motor command units</p>
+        </section>
       </article>
+    </div>
+    <section id="leaderboard-view" class="leaderboard" aria-labelledby="leaderboard-title" hidden>
+      <h2 id="leaderboard-title">Testing Leaderboard</h2>
+      <p>Use the arrow keys on the PS2 to select a letter.</p>
+      <p>Cross activates the highlighted key. START submits your initials. SELECT clears the initials row.</p>
+      <div class="initials" id="leaderboard-initials" aria-label="Current initials">_ _ _</div>
+      <div id="leaderboard-keys" class="leaderboard-keys" aria-label="Initials keyboard"></div>
+      <p id="leaderboard-message" role="status"></p>
+      <h3>Entered names</h3>
+      <p id="leaderboard-names">No entries yet</p>
+      <table>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th></tr></thead>
+        <tbody id="leaderboard-scores"></tbody>
+      </table>
     </section>
     <p id="home-hint" hidden>PS2 Circle to return to Home</p>
+    <details class="debug-console">
+      <summary>Debug console</summary>
+      <pre id="debug-output" aria-label="Firmware debug output" tabindex="0"></pre>
+    </details>
   </main>
 </body>
 </html>

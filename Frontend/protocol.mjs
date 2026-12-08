@@ -1,7 +1,7 @@
 const MAX_LINE_LENGTH = 1024;
 export const PIXY_WIDTH = 316;
 export const PIXY_HEIGHT = 208;
-export const MENU_PAGES = ["telemetry", "manual", "auto"];
+export const MENU_PAGES = ["telemetry", "manual", "auto", "leaderboard"];
 
 export const BUTTONS = [
   "SELECT", "L3", "R3", "START", "UP", "RIGHT", "DOWN", "LEFT",
@@ -29,8 +29,38 @@ function isTarget(target) {
 
 export function parseSnapshot(line) {
   try {
-    const message = JSON.parse(line);
+    let message = JSON.parse(line);
     if (message?.v !== 1 || !inRange(message.seq, 0, 0xffffffff)) return null;
+    if (message.type === "s") {
+      const target = message.t;
+      message = {
+        v: message.v,
+        type: "status",
+        seq: message.seq,
+        page: message.p,
+        selected: message.s,
+        pan_adc: message.a,
+        tilt_adc: message.b,
+        pan_position: message.n,
+        tilt_position: message.m,
+        camera: message.c,
+        pid_extra_milli: message.q,
+        target: target && {
+          signature: target.s,
+          x: target.x, y: target.y, w: target.w, h: target.h,
+          pan_p_milli: target.p,
+        },
+      };
+    }
+    if (message.type === "leaderboard"
+      && inRange(message.key, 0, 27) && typeof message.initials === "string"
+      && /^[A-Z]{0,3}$/.test(message.initials)
+      && Array.isArray(message.entries) && message.entries.length <= 16
+      && message.entries.every((name) => typeof name === "string" && /^[A-Z]{1,3}$/.test(name))
+      && inRange(message.score, message.entries.length, 0xffffffff)
+      && typeof message.message === "string") {
+      return message;
+    }
     if (message.type === "status") {
       const page = message.page ?? message.mode;
       const selected = message.selected ?? (message.page === undefined ? "telemetry" : null);

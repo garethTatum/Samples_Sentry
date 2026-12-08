@@ -11,7 +11,7 @@ void Robot_arm_pan_init(Robot_arm_pan *tp) {
     tp->position = 0;
     tp->speed = 0;
     tp->mode = VELOCITY;
-    init_pid(&tp->pid, 10.0, 0.5, 0.5, 900, 650);
+    init_pid(&tp->pid, "Potentiometer Arm Pan", 10.0, 0.5, 0.5, 900, 50, 650);
 }
 
 void Robot_arm_pan_set_speed(Robot_arm_pan *tp, const int16_t speed) {
@@ -39,11 +39,13 @@ void Robot_arm_pan_tick(Robot_arm_pan *tp) {
 
     switch (tp->mode) {
         case VELOCITY:
+            LOG_DEBUG("Desired speed is %d\n", tp->speed);
             if ((mapped_position >  100 - PAN_BOUNDS && tp->speed > 0)
               ||(mapped_position < -100 + PAN_BOUNDS && tp->speed < 0)) {
                 tp->speed = 0;
             }
 
+            LOG_DEBUG("Supplied speed is %d\n", tp->speed);
             // Update the speed respecting the bounds check
             Hbridge_motor_set_speed(&tp->hm, tp->speed);
         break;
