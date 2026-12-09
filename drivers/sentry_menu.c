@@ -57,11 +57,48 @@ static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
     }
 }
 
+enum { LED_PULSE_MS = 315, LED_PULSE_INTENSITY = 900, LED_HOLD_INTENSITY = 700 };
+
+static Robot_arm_led *volatile pulsing_led;
+static volatile uint32_t pulse_started_ms;
+static volatile bool trigger_held;
+
+void vl53_platform_tick_hook(uint32_t now_ms)
+{
+    if (pulsing_led && now_ms - pulse_started_ms >= LED_PULSE_MS) {
+        Robot_arm_led_intensity(pulsing_led, trigger_held ? LED_HOLD_INTENSITY : 0);
+        pulsing_led = NULL;
+    }
+}
+
+static void update_led_controls(Robot_arm_led *led, VL53LX_Dev_t *timebase,
+                                bool enabled, bool hold, bool pulse_pressed)
+{
+    uint32_t primask = __get_PRIMASK();
+    __disable_irq();
+    bool hold_changed = hold != trigger_held;
+    trigger_held = hold;
+
+    if (!enabled && pulsing_led) {
+        pulsing_led = NULL;
+        Robot_arm_led_intensity(led, 0);
+    } else if (pulse_pressed) {
+        uint32_t now_ms;
+        VL53LX_GetTickCount(timebase, &now_ms);
+        pulse_started_ms = now_ms;
+        pulsing_led = led;
+        Robot_arm_led_intensity(led, LED_PULSE_INTENSITY);
+    } else if (!pulsing_led && hold_changed) {
+        Robot_arm_led_intensity(led, hold ? LED_HOLD_INTENSITY : 0);
+    }
+
+    __set_PRIMASK(primask);
+}
+
 static void idle_arm(Robot_arm *arm)
 {
     Robot_arm_pan_set_speed(&arm->tp, 0);
     Robot_arm_tilt_set_speed(&arm->tt, 0);
-    Robot_arm_led_intensity(&arm->ts, 0);
     Robot_arm_tick(arm);
 }
 
@@ -129,6 +166,7 @@ int Sentry_menu_run(void)
     bool moving_to_target = false;
     //Sentry_page previous_page = PAGE_HOME;
 
+    bool r1_was_down = false;
     while (1) {
         LOG("\033[2J\033[H\n");
 
@@ -142,6 +180,14 @@ int Sentry_menu_run(void)
         }
 
         // Update the telemetry
+        bool led_enabled = poll_status == PS2_SUCCESS
+            && (menu.page == PAGE_MANUAL || menu.page == PAGE_AUTO);
+        bool r1_down = PS2_button_includes(&poll.buttons, R1);
+        bool r2_down = PS2_button_includes(&poll.buttons, R2);
+        update_led_controls(&robot_arm.ts, &vl53_dev, led_enabled, led_enabled && r2_down,
+                            led_enabled && r1_down && !r1_was_down);
+        if (poll_status == PS2_SUCCESS) r1_was_down = r1_down;
+
         PS2_telemetry_update(poll_status, &poll);
 
         // Pixycam value
@@ -173,7 +219,7 @@ int Sentry_menu_run(void)
             switch (menu.page) {
                 case PAGE_MANUAL: {
                     if (PS2_button_includes(&poll.buttons, L2)) { // Auto-aim
-                        camera_result = automatic(&poll, &robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
+                        camera_result = automatic(&robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
                                             &block, &blocks_written, pan_terms, tilt_terms);
                     } else {
                         manual(&poll, &robot_arm);
@@ -223,7 +269,7 @@ int Sentry_menu_run(void)
                         }
                         Robot_arm_tick(&robot_arm);
                     } else if (state == 'p') {
-                        camera_result = automatic(&poll, &robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
+                        camera_result = automatic(&robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
                                             &block, &blocks_written, pan_terms, tilt_terms);
                         if (camera_result == PIXY_OK && blocks_written < 1) {
                             // Reset state for tracking mode

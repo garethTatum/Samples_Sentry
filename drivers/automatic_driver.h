@@ -30,15 +30,10 @@ static void capture_pid_terms(double terms[3], const pid_constants *pid, double 
     terms[2] = pid->prev_error_set == 1 ? pid->d * pid->prev_error : 0.0;
 }
 
-static Pixy2_result automatic(PS2_poll *ps2_result, Robot_arm *robot_arm, Pixy2 *pixy2,
+static Pixy2_result automatic(Robot_arm *robot_arm, Pixy2 *pixy2,
                               pid_constants *tilt_pid, pid_constants *pan_pid,
                               Pixycam_block *block, uint8_t *blocks_written, double pan_terms[3], double tilt_terms[3]) {
-    const uint16_t intensity = 700;
-    if (PS2_button_includes(&(ps2_result->buttons), R2)) {
-        Robot_arm_led_intensity(&(robot_arm->ts), intensity);
-    } else {
-        Robot_arm_led_intensity(&(robot_arm->ts), 0);
-    }
+
     
 
 
