@@ -23,16 +23,9 @@ static int16_t apply_tilt_assist(int16_t command, int16_t position, int16_t limi
     return signed_clamp16(command + assist, 0, limit);
 }
 
-static void capture_pid_terms(double terms[3], const pid_constants *pid, double error)
-{
-    terms[0] = pid->p * error;
-    terms[1] = pid->i * pid->sum_error;
-    terms[2] = pid->prev_error_set == 1 ? pid->d * pid->prev_error : 0.0;
-}
-
 static Pixy2_result automatic(Robot_arm *robot_arm, Pixy2 *pixy2,
                               pid_constants *tilt_pid, pid_constants *pan_pid,
-                              Pixycam_block *block, uint8_t *blocks_written, double pan_terms[3], double tilt_terms[3]) {
+                              Pixycam_block *block, uint8_t *blocks_written) {
 
     
 
@@ -56,12 +49,10 @@ static Pixy2_result automatic(Robot_arm *robot_arm, Pixy2 *pixy2,
              // target center x is currently 100, item x is currently 160, which is below, so the error is
             // Second try
             double tilt_error = PIXY_TARGET_CENTER_X - block->x;
-            capture_pid_terms(tilt_terms, tilt_pid, tilt_error);
             int16_t tilt_speed = (int16_t)get_pid_value(tilt_pid, tilt_error);
             int16_t tilt_limit = (int16_t)double_clamp(tilt_pid->max_value, 0.0, 1000.0);
             tilt_speed = apply_tilt_assist(tilt_speed, robot_arm->tt.position, tilt_limit);
             Robot_arm_tilt_set_speed(&(robot_arm->tt), tilt_speed);
-            LOG_DEBUG("Block x: %d, Block w: %d, Error: %f, Speed: %d\n", block->x, block->w, tilt_error, tilt_speed);
 
             // First try
             
@@ -71,10 +62,8 @@ static Pixy2_result automatic(Robot_arm *robot_arm, Pixy2 *pixy2,
             // Increasing y goes left, increasing x goes down
             // Third try
             double pan_error = block->y - PIXY_TARGET_CENTER_Y;
-            capture_pid_terms(pan_terms, pan_pid, pan_error);
             int16_t pan_speed = (int16_t)get_pid_value(pan_pid, pan_error);
             Robot_arm_pan_set_speed(&(robot_arm->tp), pan_speed);
-            LOG_DEBUG("Block y: %d, Block h: %d, Error: %f, Speed: %d\n", block->y, block->h, pan_error, pan_speed);
         } else {
             Robot_arm_tilt_set_speed(&(robot_arm->tt), 0);
             Robot_arm_pan_set_speed(&(robot_arm->tp), 0);

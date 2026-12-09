@@ -193,8 +193,6 @@ int Sentry_menu_run(void)
         // Pixycam value
         Pixycam_block block;
         uint8_t blocks_written = 0;
-        double pan_terms[3];
-        double tilt_terms[3];
         Pixy2_result camera_result = PIXY_ERROR;
 
         // Get ToF Measurement
@@ -220,7 +218,7 @@ int Sentry_menu_run(void)
                 case PAGE_MANUAL: {
                     if (PS2_button_includes(&poll.buttons, L2)) { // Auto-aim
                         camera_result = automatic(&robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
-                                            &block, &blocks_written, pan_terms, tilt_terms);
+                                            &block, &blocks_written);
                     } else {
                         manual(&poll, &robot_arm);
                     }
@@ -270,7 +268,7 @@ int Sentry_menu_run(void)
                         Robot_arm_tick(&robot_arm);
                     } else if (state == 'p') {
                         camera_result = automatic(&robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
-                                            &block, &blocks_written, pan_terms, tilt_terms);
+                                            &block, &blocks_written);
                         if (camera_result == PIXY_OK && blocks_written < 1) {
                             // Reset state for tracking mode
                             state = 't';
@@ -298,7 +296,7 @@ int Sentry_menu_run(void)
 
 
         Robot_telemetry_update(page_names[menu.page], page_names[menu.selected], &robot_arm,
-            camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL, pan_terms, tilt_terms);
+            camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL);
 
         if (menu.page == PAGE_LEADERBOARD) Testing_leaderboard_send();
 

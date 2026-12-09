@@ -134,122 +134,6 @@ function drawCamera(snapshot) {
   context.stroke();
 }
 
-const TRACKING_WINDOW_MS = 10000;
-let trackingSamples = [];
-let trackingActive = false;
-let pidBarRange = 25;
-
-function renderPidBars(snapshot) {
-  const extra = snapshot.target && Array.isArray(snapshot.pid_extra_milli)
-    && snapshot.pid_extra_milli.length === 5 ? snapshot.pid_extra_milli : [];
-  const values = [snapshot.target?.pan_p_milli, ...extra];
-  const ids = ["pan-p", "pan-i", "pan-d", "tilt-p", "tilt-i", "tilt-d"];
-  for (const value of values) {
-    if (Number.isSafeInteger(value)) {
-      pidBarRange = Math.max(pidBarRange, Math.ceil(Math.abs(value) / 25000) * 25);
-    }
-  }
-  for (const [index, id] of ids.entries()) {
-    const raw = values[index];
-    const value = Number.isSafeInteger(raw) ? raw / 1000 : null;
-    const bar = document.querySelector(`#pid-bar-${id}`);
-    const width = value === null ? 0 : Math.abs(value) / pidBarRange * 50;
-    bar.style.left = `${value < 0 ? 50 - width : 50}%`;
-    bar.style.width = `${width}%`;
-    bar.classList.toggle("is-negative", value < 0);
-    document.querySelector(`#pid-value-${id}`).textContent = value === null ? "—" : value.toFixed(3);
-  }
-  document.querySelector("#pid-bar-scale").textContent =
-    `−${pidBarRange} to +${pidBarRange} motor command units`;
-}
-
-function drawTrackingError(snapshot) {
-  const layout = document.querySelector("#tracking-layout");
-  const caption = document.querySelector("#tracking-window");
-  if (snapshot?.page !== "auto") {
-    trackingActive = false;
-    layout.hidden = !trackingSamples.some((sample) => sample.pan !== null);
-    layout.classList.toggle("is-paused", true);
-    caption.textContent = "Frozen · Last 10 s captured";
-    return;
-  }
-
-  if (!trackingActive) {
-    trackingSamples = [];
-    pidBarRange = 25;
-  }
-  trackingActive = true;
-  layout.hidden = false;
-  layout.classList.toggle("is-paused", false);
-  caption.textContent = "Last 10 s";
-
-  const now = performance.now();
-  const start = now - TRACKING_WINDOW_MS;
-  const block = snapshot.target;
-  // Match the control loop's signs in native camera coordinates.
-  const pan = block ? block.y - PIXY_TARGET_Y : null;
-  const tilt = block ? PIXY_TARGET_X - block.x : null;
-  trackingSamples.push({ time: now, pan, tilt });
-  trackingSamples = trackingSamples.filter((sample) => sample.time >= start);
-
-  document.querySelector("#tracking-error").textContent = block
-    ? `Pan ${pan} px · Tilt ${tilt} px`
-    : snapshot.camera === "error" ? "No camera sample reported" : "No block detected";
-
-  renderPidBars(snapshot);
-
-  const canvas = document.querySelector("#tracking-chart");
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  const left = 58;
-  const right = canvas.width - 14;
-  const top = 18;
-  const bottom = canvas.height - 36;
-  const range = Math.ceil(Math.max(25, ...trackingSamples.map(
-    (sample) => Math.max(Math.abs(sample.pan ?? 0), Math.abs(sample.tilt ?? 0)),
-  )) / 25) * 25;
-  const y = (value) => top + ((range - value) / (2 * range)) * (bottom - top);
-
-  context.fillStyle = "#10141c";
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.strokeStyle = "#52657f";
-  context.lineWidth = 1;
-  context.font = "18px system-ui";
-  context.fillStyle = "#aebcd1";
-  for (const value of [range, 0, -range]) {
-    context.beginPath();
-    context.moveTo(left, y(value));
-    context.lineTo(right, y(value));
-    context.stroke();
-    context.fillText(String(value), 8, y(value) + 6);
-  }
-  context.fillText("10 s ago", left, bottom + 26);
-  context.fillText("Now", right - 37, bottom + 26);
-
-  for (const [axis, color] of [["pan", "#78e3bf"], ["tilt", "#ffd179"]]) {
-    context.strokeStyle = color;
-    context.lineWidth = 2.5;
-    context.beginPath();
-    let previous;
-    for (const sample of trackingSamples) {
-      const value = sample[axis];
-      if (value === null) {
-        previous = undefined;
-        continue;
-      }
-      const x = left + (sample.time - start) / TRACKING_WINDOW_MS * (right - left);
-      if (previous !== undefined && sample.time - previous <= 1000) {
-        context.lineTo(x, y(value));
-      } else {
-        context.moveTo(x, y(value));
-        context.lineTo(x - 1, y(value));
-      }
-      previous = sample.time;
-    }
-    context.stroke();
-  }
-}
-
 function renderRobot(snapshot) {
   const page = snapshot?.page ?? "home";
   document.querySelector("#home-view").hidden = page !== "home";
@@ -274,7 +158,6 @@ function renderRobot(snapshot) {
       reading === undefined ? "Unavailable" : reading > 0 ? `+${reading}` : String(reading);
   }
   drawCamera(snapshot);
-  drawTrackingError(snapshot);
 }
 
 async function listen(serialPort) {

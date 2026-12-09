@@ -20,7 +20,7 @@ typedef struct pid_constants_t {
     double base_offset;
 } pid_constants;
 
-void init_pid(pid_constants* pid, const char *name, double p, double i, double d, double max_value, double max_integral_value, double base_offset);
+void init_pid(pid_constants* pid, char *name, double p, double i, double d, double max_value, double max_integral_value, double base_offset);
 void reset_pid(pid_constants* pid);
 double get_pid_value(pid_constants* pid, double error);
 

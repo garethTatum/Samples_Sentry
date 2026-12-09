@@ -44,11 +44,9 @@ export function parseSnapshot(line) {
         pan_position: message.n,
         tilt_position: message.m,
         camera: message.c,
-        pid_extra_milli: message.q,
         target: target && {
           signature: target.s,
           x: target.x, y: target.y, w: target.w, h: target.h,
-          pan_p_milli: target.p,
         },
       };
     }

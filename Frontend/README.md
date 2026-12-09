@@ -51,9 +51,7 @@ coordinates (225, 104).
 
 Status keys `p/s/a/b/n/m/c/t` stand for page, menu selection, pan ADC,
 tilt ADC, calibrated pan, calibrated tilt, camera state, and target. Within
-the target, `s` is the signature and `p` is Pan P in thousandths. The browser
-also accepts the earlier full-length status keys. When present, the optional
-top-level `q` array holds Pan I, Pan D, Tilt P, Tilt I, and Tilt D in thousandths.
+the target, `s` is the signature. The browser also accepts the earlier full-length status keys.
 
 `t` is null for an empty detection or camera error. `c` is
 `inactive` outside Automatic Mode.
