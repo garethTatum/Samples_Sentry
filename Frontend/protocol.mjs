@@ -50,12 +50,13 @@ export function parseSnapshot(line) {
         },
       };
     }
+    if (message.type === "leaderboard_entry"
+      && typeof message.initials === "string" && /^[A-Z]{1,3}$/.test(message.initials)) {
+      return message;
+    }
     if (message.type === "leaderboard"
       && inRange(message.key, 0, 27) && typeof message.initials === "string"
       && /^[A-Z]{0,3}$/.test(message.initials)
-      && Array.isArray(message.entries) && message.entries.length <= 16
-      && message.entries.every((name) => typeof name === "string" && /^[A-Z]{1,3}$/.test(name))
-      && inRange(message.score, message.entries.length, 0xffffffff)
       && typeof message.message === "string") {
       return message;
     }

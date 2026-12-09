@@ -189,6 +189,7 @@ int Sentry_menu_run(void)
         if (poll_status == PS2_SUCCESS) r1_was_down = r1_down;
 
         PS2_telemetry_update(poll_status, &poll);
+        if (menu.page == PAGE_LEADERBOARD) Testing_leaderboard_send();
 
         // Pixycam value
         Pixycam_block block;
@@ -297,8 +298,6 @@ int Sentry_menu_run(void)
 
         Robot_telemetry_update(page_names[menu.page], page_names[menu.selected], &robot_arm,
             camera_result, camera_result == PIXY_OK && blocks_written > 0 ? &block : NULL);
-
-        if (menu.page == PAGE_LEADERBOARD) Testing_leaderboard_send();
 
         // 20Hz refresh rate
         XMC_Delay(50);

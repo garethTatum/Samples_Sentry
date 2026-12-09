@@ -2,17 +2,13 @@
 #include "utility/serial_protocol.h"
 
 #include <stdio.h>
-#include <string.h>
 
-enum { ROWS = 4, COLUMNS = 7, DELETE_KEY = 26, SUBMIT_KEY = 27, NAME_MAX = 3, CAPACITY = 16 };
+enum { ROWS = 4, COLUMNS = 7, DELETE_KEY = 26, SUBMIT_KEY = 27, NAME_MAX = 3 };
 
-static char entries[CAPACITY][NAME_MAX + 1];
 static char initials[NAME_MAX + 1];
-static unsigned int count;
 static unsigned int length;
 static unsigned int row;
 static unsigned int column;
-static uint32_t score;
 static uint32_t sequence;
 static const char *message = "";
 
@@ -48,12 +44,15 @@ void Testing_leaderboard_handle(PS2_button_set pressed)
             message = "Enter at least one letter before submitting.";
             return;
         }
-        if (count < CAPACITY) ++count;
-        memmove(entries + 1, entries, (count - 1) * sizeof(entries[0]));
-        memcpy(entries[0], initials, length + 1);
-        ++score;
-        Testing_leaderboard_enter();
-        message = "Score saved.";
+        char fields[24];
+        int size = snprintf(fields, sizeof(fields), ",\"initials\":\"%s\"", initials);
+        if (size >= 0 && (size_t)size < sizeof(fields)
+            && Serial_protocol_send("leaderboard_entry", sequence + 1, fields)) {
+            ++sequence;
+            Testing_leaderboard_enter();
+        } else {
+            message = "Could not send entry. Try again.";
+        }
     } else if (length < NAME_MAX) {
         initials[length++] = (char)('A' + key);
         initials[length] = '\0';
@@ -64,18 +63,10 @@ void Testing_leaderboard_handle(PS2_button_set pressed)
 
 void Testing_leaderboard_send(void)
 {
-    char names[CAPACITY * 6 + 1] = "";
-    size_t used = 0;
-    for (unsigned int i = 0; i < count; ++i) {
-        int size = snprintf(names + used, sizeof(names) - used, "%s\"%s\"", i ? "," : "", entries[i]);
-        if (size < 0 || (size_t)size >= sizeof(names) - used) return;
-        used += (size_t)size;
-    }
-
-    char fields[248];
+    char fields[128];
     int size = snprintf(fields, sizeof(fields),
-        ",\"key\":%u,\"initials\":\"%s\",\"score\":%lu,\"entries\":[%s],\"message\":\"%s\"",
-        row * COLUMNS + column, initials, (unsigned long)score, names, message);
+        ",\"key\":%u,\"initials\":\"%s\",\"message\":\"%s\"",
+        row * COLUMNS + column, initials, message);
     if (size >= 0 && (size_t)size < sizeof(fields)
         && Serial_protocol_send("leaderboard", sequence + 1, fields)) {
         ++sequence;

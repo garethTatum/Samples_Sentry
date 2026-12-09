@@ -22,27 +22,60 @@ const keyboard = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Delete", "Submit"].map((key)
   document.querySelector("#leaderboard-keys").append(cell);
   return cell;
 });
-let leaderboardSnapshot;
+const LEADERBOARD_KEY = "sentry.testingLeaderboard.v1";
+const LEADERBOARD_CAPACITY = 16;
+let leaderboardNotice = "";
+let lastLeaderboardMessage;
+
+function loadLeaderboard() {
+  try {
+    const entries = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) ?? "[]");
+    if (Array.isArray(entries)) {
+      return entries.filter((entry) => typeof entry?.initials === "string"
+        && /^[A-Z]{1,3}$/.test(entry.initials)
+        && Number.isSafeInteger(entry.score) && entry.score > 0)
+        .sort((a, b) => b.score - a.score).slice(0, LEADERBOARD_CAPACITY);
+    }
+  } catch {
+    leaderboardNotice = "Saved scores are unavailable in this browser.";
+  }
+  return [];
+}
+
+let leaderboardEntries = loadLeaderboard();
+
+function saveLeaderboardEntry(initials) {
+  const score = (leaderboardEntries[0]?.score ?? 0) + 1;
+  leaderboardEntries = [{ initials, score }, ...leaderboardEntries].slice(0, LEADERBOARD_CAPACITY);
+  try {
+    localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(leaderboardEntries));
+    leaderboardNotice = "Score saved in this browser.";
+  } catch {
+    leaderboardNotice = "Score added for this tab. Browser storage is unavailable.";
+  }
+  renderLeaderboardScores();
+  document.querySelector("#leaderboard-message").textContent = leaderboardNotice;
+}
 
 function renderLeaderboard(snapshot) {
-  if (leaderboardSnapshot && snapshot && leaderboardSnapshot.key === snapshot.key
-    && leaderboardSnapshot.initials === snapshot.initials && leaderboardSnapshot.score === snapshot.score
-    && leaderboardSnapshot.message === snapshot.message
-    && leaderboardSnapshot.entries.join(",") === snapshot.entries.join(",")) return;
-  leaderboardSnapshot = snapshot;
   document.querySelector("#leaderboard-initials").textContent =
     (snapshot?.initials ?? "").padEnd(3, "_").split("").join(" ");
   keyboard.forEach((key, index) => {
     if (index === snapshot?.key) key.setAttribute("aria-current", "true");
     else key.removeAttribute("aria-current");
   });
-  document.querySelector("#leaderboard-message").textContent = snapshot?.message ?? "";
-  const entries = snapshot?.entries ?? [];
-  document.querySelector("#leaderboard-names").textContent =
-    entries.length ? [...entries].reverse().join(", ") : "No entries yet";
-  const rows = entries.map((name, index) => {
+  document.querySelector("#leaderboard-message").textContent = snapshot
+    ? snapshot.message || leaderboardNotice
+    : "Waiting for controller keyboard telemetry…";
+}
+
+function renderLeaderboardScores() {
+  document.querySelector("#leaderboard-names").textContent = leaderboardEntries.length
+    ? [...leaderboardEntries].reverse().map((entry) => entry.initials).join(", ")
+    : "No entries yet";
+  const rows = leaderboardEntries.map(({ initials, score }, index) => {
     const row = document.createElement("tr");
-    for (const value of [index + 1, name, snapshot.score - index]) {
+    for (const value of [index + 1, initials, score]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.append(cell);
@@ -51,6 +84,8 @@ function renderLeaderboard(snapshot) {
   });
   document.querySelector("#leaderboard-scores").replaceChildren(...rows);
 }
+
+renderLeaderboardScores();
 
 let port;
 let reader;
@@ -182,7 +217,12 @@ async function listen(serialPort) {
       return;
     }
     lastMessage = performance.now();
+    if (snapshot.type === "leaderboard_entry") {
+      saveLeaderboardEntry(snapshot.initials);
+      return;
+    }
     if (snapshot.type === "leaderboard") {
+      lastLeaderboardMessage = lastMessage;
       renderLeaderboard(snapshot);
       return;
     }
@@ -229,6 +269,7 @@ async function listen(serialPort) {
     lastControllerMessage = undefined;
     renderRobot(null);
     renderController(null);
+    lastLeaderboardMessage = undefined;
     renderLeaderboard(null);
     status.textContent = ending;
     connect.textContent = "Connect";
@@ -276,6 +317,10 @@ setInterval(() => {
   if (lastControllerMessage !== undefined && now - lastControllerMessage > 3000) {
     lastControllerMessage = undefined;
     renderController(null);
+  }
+  if (lastLeaderboardMessage !== undefined && now - lastLeaderboardMessage > 3000) {
+    lastLeaderboardMessage = undefined;
+    renderLeaderboard(null);
   }
   if (now - lastMessage > 3000) {
     status.textContent = "Board connected · no recent telemetry";

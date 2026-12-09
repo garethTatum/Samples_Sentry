@@ -29,9 +29,11 @@ Leaderboard idle the arm.
 In Testing Leaderboard, use the D-pad to highlight a letter, Delete, or
 Submit, and Cross to activate the highlighted key. START submits, and SELECT
 clears the current initials row. Enter one to three letters.
-The XMC holds the most recent 16 scores in RAM in descending score order.
-A restart or reflash resets names and scores. The browser receives full
-leaderboard snapshots while the page is active.
+The board sends the keyboard state and one entry when initials are submitted.
+The browser assigns the next test score, keeps the highest 16 entries, and
+saves them in local storage. They survive XMC restarts and reflashing. Use the
+same browser profile and dashboard address, and keep the dashboard connected
+when submitting an entry.
 
 The firmware sends a version 1 compact `s` status snapshot every other main-loop
 iteration and on a page or highlight change. The dashboard follows `page` and
