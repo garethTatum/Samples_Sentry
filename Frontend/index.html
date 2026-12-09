@@ -23,7 +23,9 @@
         <li id="menu-telemetry">Controller Telemetry</li>
         <li id="menu-manual">Manual Mode</li>
         <li id="menu-auto">Automatic Mode</li>
-        <li id="menu-leaderboard">Testing Leaderboard</li>
+        <li id="menu-game1">Game 1</li>
+        <li id="menu-game3">Game 3 · Duos</li>
+        <li id="menu-leaderboard">Leaderboards</li>
       </ol>
       <p>PS2 D-pad ↑ / ↓ to move · Cross to open</p>
     </section>
@@ -61,12 +63,23 @@
         <p id="camera-status">Waiting for camera telemetry</p>
         <p>R1 pulses the LED · Hold R2 for steady light</p>
       </section>
+    <section id="game1-view" hidden>
+      <h2>Game 1</h2>
+      <p>Pulse the LED with R1 to hit as many retroreflective targets as you can. Press SELECT to end the round.</p>
+    </section>
+    <section id="game3-view" hidden>
+      <h2>Game 3 · Duos</h2>
+      <p>One player watches the retroreflective tape and calls out hits. The other aims the arm with the controller and presses R1 to pulse the LED. Press SELECT to end the round and enter your team’s score.</p>
+    </section>
     <section id="leaderboard-view" class="leaderboard" aria-labelledby="leaderboard-title" hidden>
-      <h2 id="leaderboard-title">Testing Leaderboard</h2>
-      <p>Use the arrow keys on the PS2 to select a letter.</p>
-      <p>Cross activates the highlighted key. START submits your initials. SELECT clears the initials row.</p>
+      <h2 id="leaderboard-title">Leaderboards</h2>
+      <p id="leaderboard-stage">L1 / R1 to change games</p>
+      <div id="leaderboard-editor" hidden>
+      <p>Use the PS2 D-pad to highlight a key.</p>
+      <p>Cross activates the highlighted key. START confirms the entry. SELECT clears it.</p>
       <div class="initials" id="leaderboard-initials" aria-label="Current initials">_ _ _</div>
       <div id="leaderboard-keys" class="leaderboard-keys" aria-label="Initials keyboard"></div>
+      </div>
       <p id="leaderboard-message" role="status">Waiting for controller keyboard telemetry…</p>
       <h3>Entered names</h3>
       <p id="leaderboard-names">No entries yet</p>

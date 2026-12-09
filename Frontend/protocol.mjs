@@ -1,7 +1,7 @@
 const MAX_LINE_LENGTH = 1024;
 export const PIXY_WIDTH = 316;
 export const PIXY_HEIGHT = 208;
-export const MENU_PAGES = ["telemetry", "manual", "auto", "leaderboard"];
+export const MENU_PAGES = ["telemetry", "manual", "auto", "game1", "game3", "leaderboard"];
 
 export const BUTTONS = [
   "SELECT", "L3", "R3", "START", "UP", "RIGHT", "DOWN", "LEFT",
@@ -51,12 +51,16 @@ export function parseSnapshot(line) {
       };
     }
     if (message.type === "leaderboard_entry"
-      && typeof message.initials === "string" && /^[A-Z]{1,3}$/.test(message.initials)) {
+      && inRange(message.game, 1, 3) && inRange(message.score, 0, 9999)
+      && typeof message.initials === "string" && /^[A-Z]{3}$/.test(message.initials)) {
       return message;
     }
     if (message.type === "leaderboard"
-      && inRange(message.key, 0, 27) && typeof message.initials === "string"
-      && /^[A-Z]{0,3}$/.test(message.initials)
+      && inRange(message.game, 1, 3) && inRange(message.score, 0, 9999)
+      && ["browse", "score", "name"].includes(message.phase)
+      && inRange(message.key, 0, message.phase === "score" ? 11 : 27)
+      && typeof message.input === "string"
+      && (message.phase === "score" ? /^[0-9]{0,4}$/ : /^[A-Z]{0,3}$/).test(message.input)
       && typeof message.message === "string") {
       return message;
     }

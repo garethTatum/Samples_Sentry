@@ -16,25 +16,23 @@ const indicators = new Map(BUTTONS.map((name) => {
   return [name, item];
 }));
 
-const keyboard = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Delete", "Submit"].map((key) => {
-  const cell = document.createElement("span");
-  cell.textContent = key;
-  document.querySelector("#leaderboard-keys").append(cell);
-  return cell;
-});
-const LEADERBOARD_KEY = "sentry.testingLeaderboard.v1";
+const LEADERBOARD_KEY = "sentry.gameLeaderboard.v1";
 const LEADERBOARD_CAPACITY = 16;
+const LETTER_KEYS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "Delete", "Submit"];
+const NUMBER_KEYS = [..."0123456789", "Delete", "Submit"];
 let leaderboardNotice = "";
 let lastLeaderboardMessage;
+let displayedGame = 1;
+let keyboard = [];
+let keyboardPhase;
 
-function loadLeaderboard() {
+function loadLeaderboard(game) {
   try {
-    const entries = JSON.parse(localStorage.getItem(LEADERBOARD_KEY) ?? "[]");
+    const entries = JSON.parse(localStorage.getItem(`${LEADERBOARD_KEY}.${game}`) ?? "[]");
     if (Array.isArray(entries)) {
       return entries.filter((entry) => typeof entry?.initials === "string"
-        && /^[A-Z]{1,3}$/.test(entry.initials)
-        && Number.isSafeInteger(entry.score) && entry.score > 0)
-        .sort((a, b) => b.score - a.score).slice(0, LEADERBOARD_CAPACITY);
+        && /^[A-Z]{3}$/.test(entry.initials)
+        && Number.isInteger(entry.score) && entry.score >= 0 && entry.score <= 9999);
     }
   } catch {
     leaderboardNotice = "Saved scores are unavailable in this browser.";
@@ -42,38 +40,64 @@ function loadLeaderboard() {
   return [];
 }
 
-let leaderboardEntries = loadLeaderboard();
+const gameEntries = new Map([1, 2, 3].map((game) => [game, loadLeaderboard(game)]));
 
-function saveLeaderboardEntry(initials) {
-  const score = (leaderboardEntries[0]?.score ?? 0) + 1;
-  leaderboardEntries = [{ initials, score }, ...leaderboardEntries].slice(0, LEADERBOARD_CAPACITY);
+function saveLeaderboardEntry({ game, initials, score }) {
+  const ranked = [{ initials, score }, ...gameEntries.get(game)]
+    .sort((a, b) => b.score - a.score).slice(0, LEADERBOARD_CAPACITY);
+  gameEntries.set(game, ranked);
   try {
-    localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(leaderboardEntries));
+    localStorage.setItem(`${LEADERBOARD_KEY}.${game}`, JSON.stringify(ranked));
     leaderboardNotice = "Score saved in this browser.";
   } catch {
     leaderboardNotice = "Score added for this tab. Browser storage is unavailable.";
   }
-  renderLeaderboardScores();
+  if (game === displayedGame) renderLeaderboardScores();
   document.querySelector("#leaderboard-message").textContent = leaderboardNotice;
 }
 
 function renderLeaderboard(snapshot) {
-  document.querySelector("#leaderboard-initials").textContent =
-    (snapshot?.initials ?? "").padEnd(3, "_").split("").join(" ");
-  keyboard.forEach((key, index) => {
-    if (index === snapshot?.key) key.setAttribute("aria-current", "true");
-    else key.removeAttribute("aria-current");
-  });
+  const phase = snapshot?.phase;
+  const editing = phase === "score" || phase === "name";
+  if (snapshot && displayedGame !== snapshot.game) {
+    displayedGame = snapshot.game;
+    renderLeaderboardScores();
+  }
+  document.querySelector("#leaderboard-title").textContent = `Game ${displayedGame} Leaderboard`;
+  document.querySelector("#leaderboard-stage").textContent = phase === "score"
+    ? "Round complete · Enter your score"
+    : phase === "name" ? `Final score: ${snapshot.score} · Enter three initials`
+      : "L1 / R1 to change games";
+  document.querySelector("#leaderboard-editor").hidden = !editing;
+  if (editing) {
+    if (keyboardPhase !== phase) {
+      keyboardPhase = phase;
+      const grid = document.querySelector("#leaderboard-keys");
+      grid.classList.toggle("numeric", phase === "score");
+      keyboard = (phase === "score" ? NUMBER_KEYS : LETTER_KEYS).map((label) => {
+        const cell = document.createElement("span");
+        cell.textContent = label;
+        return cell;
+      });
+      grid.replaceChildren(...keyboard);
+    }
+    document.querySelector("#leaderboard-initials").textContent =
+      snapshot.input.padEnd(phase === "score" ? 4 : 3, "_").split("").join(" ");
+    keyboard.forEach((cell, index) => {
+      if (index === snapshot.key) cell.setAttribute("aria-current", "true");
+      else cell.removeAttribute("aria-current");
+    });
+  }
   document.querySelector("#leaderboard-message").textContent = snapshot
     ? snapshot.message || leaderboardNotice
-    : "Waiting for controller keyboard telemetry…";
+    : "Waiting for leaderboard telemetry…";
 }
 
 function renderLeaderboardScores() {
-  document.querySelector("#leaderboard-names").textContent = leaderboardEntries.length
-    ? [...leaderboardEntries].reverse().map((entry) => entry.initials).join(", ")
-    : "No entries yet";
-  const rows = leaderboardEntries.map(({ initials, score }, index) => {
+  const entries = gameEntries.get(displayedGame);
+  document.querySelector("#leaderboard-names").textContent =
+    entries.length ? entries.map((entry) => entry.initials).join(", ") : "No entries yet";
+  const rows = entries.map(({ initials, score }, index) => {
     const row = document.createElement("tr");
     for (const value of [index + 1, initials, score]) {
       const cell = document.createElement("td");
@@ -218,7 +242,7 @@ async function listen(serialPort) {
     }
     lastMessage = performance.now();
     if (snapshot.type === "leaderboard_entry") {
-      saveLeaderboardEntry(snapshot.initials);
+      saveLeaderboardEntry(snapshot);
       return;
     }
     if (snapshot.type === "leaderboard") {
@@ -233,7 +257,9 @@ async function listen(serialPort) {
         telemetry: "Controller Telemetry",
         manual: "Manual Mode",
         auto: "Automatic Mode",
-        leaderboard: "Testing Leaderboard",
+        game1: "Game 1",
+        game3: "Game 3 · Duos",
+        leaderboard: "Leaderboards",
       };
       const controllerLost = document.querySelector("#controller-status").textContent === "PS2 controller unavailable";
       status.textContent = `Board connected · ${pageNames[snapshot.page]}${controllerLost ? " · PS2 controller unavailable" : ""}`;

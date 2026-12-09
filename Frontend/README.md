@@ -21,19 +21,21 @@ an idle snapshot every 20 polls. Telemetry works with or without
 when logging is enabled. The firmware clears the console at the start of
 each main-loop iteration. The browser routes JSON frames to the dashboard.
 
-The XMC starts on Home. Use D-pad Up and Down to highlight Controller
-Telemetry, Manual Mode, or Automatic Mode. Press Cross to open the highlighted
-page and Circle to return to Home. Home, Controller Telemetry, and Testing
-Leaderboard idle the arm.
+The XMC starts on Home. Use D-pad Up and Down to highlight a page, Cross to
+open it, and Circle to return to Home.
 
-In Testing Leaderboard, use the D-pad to highlight a letter, Delete, or
-Submit, and Cross to activate the highlighted key. START submits, and SELECT
-clears the current initials row. Enter one to three letters.
-The board sends the keyboard state and one entry when initials are submitted.
-The browser assigns the next test score, keeps the highest 16 entries, and
-saves them in local storage. They survive XMC restarts and reflashing. Use the
-same browser profile and dashboard address, and keep the dashboard connected
-when submitting an entry.
+In Game 1, aim using the manual stick controls, pulse the LED with R1, and
+press SELECT to end the round. Enter a score from 0 to 9999 and then exactly
+three letters. Move between keys with the D-pad, use Cross to activate a key,
+START to confirm, and SELECT to clear the current input.
+
+Game 3 · Duos uses the same controls and scoring. One player watches the
+retroreflective tape and calls out hits while the other aims and pulses the
+LED. Team scores go to the separate Game 3 leaderboard.
+
+Open Leaderboards from Home to browse all three game tables with L1 and R1.
+The browser keeps the highest 16 entries per game in local storage. Use the
+same browser profile and dashboard address and stay connected when submitting.
 
 The firmware sends a version 1 compact `s` status snapshot every other main-loop
 iteration and on a page or highlight change. The dashboard follows `page` and

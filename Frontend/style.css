@@ -56,6 +56,7 @@ meter { width: 100%; accent-color: #78e3bf; }
 .leaderboard { padding: clamp(14px, 4vw, 24px); border: 1px solid #344157; border-radius: 12px; background: #171e2a; }
 .initials { margin: 16px 0; color: #78e3bf; font: 700 2rem ui-monospace, monospace; letter-spacing: .12em; }
 .leaderboard-keys { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1vw, 8px); }
+.leaderboard-keys.numeric { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .leaderboard-keys span { display: grid; place-items: center; min-height: 44px; padding: 4px 0; border: 1px solid #52657f; border-radius: 7px; background: #10141c; font-size: clamp(.62rem, 2vw, 1rem); font-weight: 700; }
 .leaderboard-keys [aria-current] { border-color: #78e3bf; background: #78e3bf; color: #111a20; }
 #leaderboard-message { min-height: 1.5em; color: #ffd179; }

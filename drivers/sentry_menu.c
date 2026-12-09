@@ -12,6 +12,8 @@ typedef enum {
     PAGE_TELEMETRY,
     PAGE_MANUAL,
     PAGE_AUTO,
+    PAGE_GAME1,
+    PAGE_GAME3,
     PAGE_LEADERBOARD,
     PAGE_COUNT
 } Sentry_page;
@@ -27,17 +29,30 @@ static const char *const page_names[PAGE_COUNT] = {
     [PAGE_TELEMETRY] = "telemetry",
     [PAGE_MANUAL] = "manual",
     [PAGE_AUTO] = "auto",
+    [PAGE_GAME1] = "game1",
+    [PAGE_GAME3] = "game3",
     [PAGE_LEADERBOARD] = "leaderboard",
 };
+
+static unsigned int game_number(Sentry_page page)
+{
+    if (page == PAGE_GAME1) return 1;
+    if (page == PAGE_GAME3) return 3;
+    return 0;
+}
 
 static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
 {
     PS2_button_set pressed = buttons & ~menu->previous_buttons;
     menu->previous_buttons = buttons;
 
+    const unsigned int active_game = game_number(menu->page);
     if (menu->page != PAGE_HOME) {
         if (PS2_button_includes(&pressed, CIRCLE)) {
             menu->page = PAGE_HOME;
+        } else if (active_game != 0 && PS2_button_includes(&pressed, SELECT)) {
+            menu->page = PAGE_LEADERBOARD;
+            Testing_leaderboard_finish_game(active_game);
         } else if (menu->page == PAGE_LEADERBOARD) {
             Testing_leaderboard_handle(pressed);
         }
@@ -174,19 +189,25 @@ int Sentry_menu_run(void)
         PS2_poll poll = { .sticks = { {128, 128}, {128, 128} } };
         PS2_result poll_status = ps2_send_controller_poll(&ps2, &poll);
 
+        const unsigned int previous_game = game_number(menu.page);
         // Update the menu if o or x is pressed
         if (poll_status == PS2_SUCCESS) {
             update_menu(&menu, poll.buttons);
         }
 
         // Update the telemetry
+        const unsigned int active_game = game_number(menu.page);
         bool led_enabled = poll_status == PS2_SUCCESS
-            && (menu.page == PAGE_MANUAL || menu.page == PAGE_AUTO);
+            && (menu.page == PAGE_MANUAL || menu.page == PAGE_AUTO || active_game != 0);
         bool r1_down = PS2_button_includes(&poll.buttons, R1);
         bool r2_down = PS2_button_includes(&poll.buttons, R2);
-        update_led_controls(&robot_arm.ts, &vl53_dev, led_enabled, led_enabled && r2_down,
+        update_led_controls(&robot_arm.ts, &vl53_dev, led_enabled, led_enabled && active_game == 0 && r2_down,
                             led_enabled && r1_down && !r1_was_down);
         if (poll_status == PS2_SUCCESS) r1_was_down = r1_down;
+
+        if (previous_game != 0 && (active_game != previous_game || poll_status != PS2_SUCCESS)) {
+            idle_arm(&robot_arm);
+        }
 
         PS2_telemetry_update(poll_status, &poll);
         if (menu.page == PAGE_LEADERBOARD) Testing_leaderboard_send();
@@ -216,6 +237,10 @@ int Sentry_menu_run(void)
         // If we are in manual mode
         if (poll_status == PS2_SUCCESS) {
             switch (menu.page) {
+                case PAGE_GAME1:
+                case PAGE_GAME3:
+                    manual(&poll, &robot_arm);
+                    break;
                 case PAGE_MANUAL: {
                     if (PS2_button_includes(&poll.buttons, L2)) { // Auto-aim
                         camera_result = automatic(&robot_arm, &pixy2, &pixy_tilt_pid, &pixy_pan_pid,
