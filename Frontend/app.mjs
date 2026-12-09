@@ -136,7 +136,8 @@ function renderLeaderboard(snapshot) {
 }
 
 function renderLeaderboardScores() {
-  const entries = gameEntries.get(displayedGame);
+  const game = displayedGame;
+  const entries = gameEntries.get(game);
   document.querySelector("#leaderboard-names").textContent =
     entries.length ? entries.map((entry) => entry.initials).join(", ") : "No entries yet";
   const rows = entries.map(({ initials, score }, index) => {
@@ -146,6 +147,28 @@ function renderLeaderboardScores() {
       cell.textContent = value;
       row.append(cell);
     }
+    const actions = document.createElement("td");
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "score-remove";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove rank ${index + 1}: ${initials}, ${score} points`);
+    remove.addEventListener("click", () => {
+      if (!window.confirm(`Remove ${initials}’s ${score}-point entry from Game ${game}?`)) return;
+
+      const remaining = entries.filter((_, entryIndex) => entryIndex !== index);
+      try {
+        localStorage.setItem(`${LEADERBOARD_KEY}.${game}`, JSON.stringify(remaining));
+        gameEntries.set(game, remaining);
+        leaderboardNotice = "Score removed.";
+        renderLeaderboardScores();
+      } catch {
+        leaderboardNotice = "Could not remove the saved score. Browser storage is unavailable.";
+      }
+      document.querySelector("#leaderboard-message").textContent = leaderboardNotice;
+    });
+    actions.append(remove);
+    row.append(actions);
     return row;
   });
   document.querySelector("#leaderboard-scores").replaceChildren(...rows);

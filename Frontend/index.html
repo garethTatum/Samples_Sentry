@@ -23,9 +23,9 @@
         <li id="menu-telemetry" data-tag="Live controller inputs"><span class="tile-icon" aria-hidden="true">◈</span><span class="tile-label">Controller Telemetry</span></li>
         <li id="menu-manual" data-tag="Direct arm control"><span class="tile-icon" aria-hidden="true">✛</span><span class="tile-label">Manual Mode</span></li>
         <li id="menu-auto" data-tag="PixyCam tracking"><span class="tile-icon" aria-hidden="true">◎</span><span class="tile-label">Automatic Mode</span></li>
-        <li id="menu-game1" data-tag="Retroreflective target challenge"><span class="tile-icon" aria-hidden="true">✶</span><span class="tile-label">Game 1</span></li>
-        <li id="menu-game2" data-tag="Race the clock"><span class="tile-icon" aria-hidden="true">◴</span><span class="tile-label">Game 2 · Timed</span></li>
-        <li id="menu-game3" data-tag="Two-player target challenge"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-label">Game 3 · Duos</span></li>
+        <li id="menu-game1" data-tag="Retroreflective target challenge"><span class="tile-icon" aria-hidden="true">✶</span><span class="tile-label">8-Dart Draw</span></li>
+        <li id="menu-game2" data-tag="Race the clock"><span class="tile-icon" aria-hidden="true">◴</span><span class="tile-label">Timed Shootout</span></li>
+        <li id="menu-game3" data-tag="Two-player target challenge"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-label">Back to Back</span></li>
         <li id="menu-leaderboard" data-tag="Scores for all three games"><span class="tile-icon" aria-hidden="true">▥</span><span class="tile-label">Leaderboards</span></li>
       </ol>
       <p class="tile-tag" id="home-tile-tag" hidden></p>
@@ -66,17 +66,17 @@
         <p>R1 pulses the LED · Hold R2 for steady light</p>
       </section>
     <section id="game1-view" hidden>
-      <h2>Game 1</h2>
-      <p>Pulse the LED with R1 to hit as many retroreflective targets as you can. Press SELECT to end the round.</p>
+      <h2>8-Dart Draw</h2>
+      <p>Shoot one dart with R1 to hit as many Solo cups as you can. Press SELECT to end the round.</p>
     </section>
     <section id="game2-view" hidden>
-      <h2>Game 2 · Timed</h2>
-      <p>Finish the challenge as quickly as you can. Press SELECT to stop the timer.</p>
+      <h2>Timed Shootout</h2>
+      <p>Clear the course as quick as you can with infinite darts. Press SELECT to stop the timer.</p>
       <p><time id="game2-timer">0.00 s</time></p>
     </section>
     <section id="game3-view" hidden>
-      <h2>Game 3 · Duos</h2>
-      <p>One player watches the retroreflective tape and calls out hits. The other aims the arm with the controller and presses R1 to pulse the LED. Press SELECT to stop the timer and enter your team’s hit count.</p>
+      <h2>Back-to-Back</h2>
+      <p>One player watches the Solo cups and calls out hits. The other aims the arm with the controller and presses R1 to shoot the dart. Press SELECT to stop the timer and enter your team’s hit count.</p>
       <p><time id="game3-timer">0.00 s</time></p>
     </section>
     <section id="leaderboard-view" class="leaderboard" aria-labelledby="leaderboard-title" hidden>
@@ -92,7 +92,7 @@
       <h3>Entered names</h3>
       <p id="leaderboard-names">No entries yet</p>
       <table>
-        <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th></tr></thead>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Name</th><th scope="col">Score</th><th scope="col">Actions</th></tr></thead>
         <tbody id="leaderboard-scores"></tbody>
       </table>
     </section>
