@@ -24,6 +24,7 @@
         <li id="menu-manual">Manual Mode</li>
         <li id="menu-auto">Automatic Mode</li>
         <li id="menu-game1">Game 1</li>
+        <li id="menu-game2">Game 2 · Timed</li>
         <li id="menu-game3">Game 3 · Duos</li>
         <li id="menu-leaderboard">Leaderboards</li>
       </ol>
@@ -67,9 +68,15 @@
       <h2>Game 1</h2>
       <p>Pulse the LED with R1 to hit as many retroreflective targets as you can. Press SELECT to end the round.</p>
     </section>
+    <section id="game2-view" hidden>
+      <h2>Game 2 · Timed</h2>
+      <p>Finish the challenge as quickly as you can. Press SELECT to stop the timer.</p>
+      <p><time id="game2-timer">0.00 s</time></p>
+    </section>
     <section id="game3-view" hidden>
       <h2>Game 3 · Duos</h2>
-      <p>One player watches the retroreflective tape and calls out hits. The other aims the arm with the controller and presses R1 to pulse the LED. Press SELECT to end the round and enter your team’s score.</p>
+      <p>One player watches the retroreflective tape and calls out hits. The other aims the arm with the controller and presses R1 to pulse the LED. Press SELECT to stop the timer and enter your team’s hit count.</p>
+      <p><time id="game3-timer">0.00 s</time></p>
     </section>
     <section id="leaderboard-view" class="leaderboard" aria-labelledby="leaderboard-title" hidden>
       <h2 id="leaderboard-title">Leaderboards</h2>

@@ -34,7 +34,7 @@ void Testing_leaderboard_finish_game(unsigned int game_number)
 {
     game = game_number;
     score = 0;
-    begin_phase(ENTER_SCORE);
+    begin_phase(game == 2 ? ENTER_NAME : ENTER_SCORE);
 }
 
 void Testing_leaderboard_handle(PS2_button_set pressed)
@@ -81,7 +81,9 @@ void Testing_leaderboard_handle(PS2_button_set pressed)
             message = "Enter three letters.";
         } else {
             char fields[64];
-            int size = snprintf(fields, sizeof(fields), ",\"game\":%u,\"initials\":\"%s\",\"score\":%u", game, input, score);
+            int size = game == 2
+                ? snprintf(fields, sizeof(fields), ",\"game\":2,\"initials\":\"%s\"", input)
+                : snprintf(fields, sizeof(fields), ",\"game\":%u,\"initials\":\"%s\",\"score\":%u", game, input, score);
             if (size >= 0 && (size_t)size < sizeof(fields)
                 && Serial_protocol_send("leaderboard_entry", sequence + 1, fields)) {
                 ++sequence;

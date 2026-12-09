@@ -29,9 +29,13 @@ press SELECT to end the round. Enter a score from 0 to 9999 and then exactly
 three letters. Move between keys with the D-pad, use Cross to activate a key,
 START to confirm, and SELECT to clear the current input.
 
-Game 3 · Duos uses the same controls and scoring. One player watches the
+Game 2 uses a browser timer. The score starts at 9999 and drops by 50 points
+per second, reaching zero at about 200 seconds.
+
+Game 3 · Duos uses the Game 1 controls but adds a time bonus. One player watches the
 retroreflective tape and calls out hits while the other aims and pulses the
-LED. Team scores go to the separate Game 3 leaderboard.
+LED. Each hit is worth 100 points, plus a time bonus of up to 400 points for
+teams with at least one hit. The bonus decreases by one point every half-second. Team scores go to the separate Game 3 leaderboard.
 
 Open Leaderboards from Home to browse all three game tables with L1 and R1.
 The browser keeps the highest 16 entries per game in local storage. Use the

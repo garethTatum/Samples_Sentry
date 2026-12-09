@@ -1,7 +1,7 @@
 const MAX_LINE_LENGTH = 1024;
 export const PIXY_WIDTH = 316;
 export const PIXY_HEIGHT = 208;
-export const MENU_PAGES = ["telemetry", "manual", "auto", "game1", "game3", "leaderboard"];
+export const MENU_PAGES = ["telemetry", "manual", "auto", "game1", "game2", "game3", "leaderboard"];
 
 export const BUTTONS = [
   "SELECT", "L3", "R3", "START", "UP", "RIGHT", "DOWN", "LEFT",
@@ -50,8 +50,12 @@ export function parseSnapshot(line) {
         },
       };
     }
+    if (message.type === "game_phase" && (message.game === 2 || message.game === 3) && message.phase === "playing") {
+      return message;
+    }
     if (message.type === "leaderboard_entry"
-      && inRange(message.game, 1, 3) && inRange(message.score, 0, 9999)
+      && inRange(message.game, 1, 3)
+      && (message.game === 2 ? message.score === undefined : inRange(message.score, 0, 9999))
       && typeof message.initials === "string" && /^[A-Z]{3}$/.test(message.initials)) {
       return message;
     }

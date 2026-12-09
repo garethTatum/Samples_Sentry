@@ -25,6 +25,34 @@ let lastLeaderboardMessage;
 let displayedGame = 1;
 let keyboard = [];
 let keyboardPhase;
+let timedRoundGame;
+let timedRoundStarted;
+let timedRoundElapsed;
+
+function timedScore(elapsedMs) {
+  return Math.max(0, 9999 - Math.floor(elapsedMs / 20));
+}
+
+function duosTimeBonus(elapsedMs, hits) {
+  return hits > 0 ? Math.max(0, 400 - Math.floor(elapsedMs / 500)) : 0;
+}
+
+function resetTimedRound() {
+  timedRoundGame = timedRoundStarted = timedRoundElapsed = undefined;
+  for (const game of [2, 3]) {
+    document.querySelector(`#game${game}-timer`).textContent = "0.00 s";
+  }
+}
+
+function formatElapsed(elapsedMs) {
+  return `${(elapsedMs / 1000).toFixed(2)} s`;
+}
+
+function updateTimedClock(now) {
+  if (timedRoundStarted !== undefined && timedRoundElapsed === undefined) {
+    document.querySelector(`#game${timedRoundGame}-timer`).textContent = formatElapsed(now - timedRoundStarted);
+  }
+}
 
 function loadLeaderboard(game) {
   try {
@@ -32,7 +60,7 @@ function loadLeaderboard(game) {
     if (Array.isArray(entries)) {
       return entries.filter((entry) => typeof entry?.initials === "string"
         && /^[A-Z]{3}$/.test(entry.initials)
-        && Number.isInteger(entry.score) && entry.score >= 0 && entry.score <= 9999);
+        && Number.isInteger(entry.score) && entry.score >= 0 && entry.score <= (game === 3 ? 1000300 : 9999));
     }
   } catch {
     leaderboardNotice = "Saved scores are unavailable in this browser.";
@@ -64,10 +92,24 @@ function renderLeaderboard(snapshot) {
     renderLeaderboardScores();
   }
   document.querySelector("#leaderboard-title").textContent = `Game ${displayedGame} Leaderboard`;
-  document.querySelector("#leaderboard-stage").textContent = phase === "score"
-    ? "Round complete · Enter your score"
-    : phase === "name" ? `Final score: ${snapshot.score} · Enter three initials`
-      : "L1 / R1 to change games";
+  let stage = "L1 / R1 to change games";
+  if (editing && (snapshot.game === 2 || snapshot.game === 3)) {
+    if (timedRoundGame !== snapshot.game || timedRoundElapsed === undefined) {
+      stage = `No time captured · Return Home and restart Game ${snapshot.game}`;
+    } else if (phase === "score") {
+      stage = `Time: ${formatElapsed(timedRoundElapsed)} · Enter your team’s hit count`;
+    } else if (snapshot.game === 3) {
+      const bonus = duosTimeBonus(timedRoundElapsed, snapshot.score);
+      stage = `Time: ${formatElapsed(timedRoundElapsed)} · ${snapshot.score} hits + ${bonus} bonus points · Final score: ${snapshot.score * 100 + bonus} · Enter three initials`;
+    } else {
+      stage = `Time: ${formatElapsed(timedRoundElapsed)} · Score: ${timedScore(timedRoundElapsed)} · Enter three initials`;
+    }
+  } else if (phase === "score") {
+    stage = "Round complete · Enter your score";
+  } else if (phase === "name") {
+    stage = `Final score: ${snapshot.score} · Enter three initials`;
+  }
+  document.querySelector("#leaderboard-stage").textContent = stage;
   document.querySelector("#leaderboard-editor").hidden = !editing;
   if (editing) {
     if (keyboardPhase !== phase) {
@@ -241,23 +283,49 @@ async function listen(serialPort) {
       return;
     }
     lastMessage = performance.now();
+    if (snapshot.type === "game_phase") {
+      timedRoundGame = snapshot.game;
+      timedRoundStarted = lastMessage;
+      timedRoundElapsed = undefined;
+      updateTimedClock(lastMessage);
+      return;
+    }
     if (snapshot.type === "leaderboard_entry") {
-      saveLeaderboardEntry(snapshot);
+      if (snapshot.game === 1) {
+        saveLeaderboardEntry(snapshot);
+      } else if (timedRoundGame === snapshot.game && timedRoundElapsed !== undefined) {
+        const score = snapshot.game === 2 ? timedScore(timedRoundElapsed)
+          : snapshot.score * 100 + duosTimeBonus(timedRoundElapsed, snapshot.score);
+        saveLeaderboardEntry({ ...snapshot, score });
+        resetTimedRound();
+      } else {
+        leaderboardNotice = `No time captured. Restart Game ${snapshot.game} while connected.`;
+      }
       return;
     }
     if (snapshot.type === "leaderboard") {
       lastLeaderboardMessage = lastMessage;
+      if (snapshot.game === timedRoundGame && snapshot.phase !== "browse"
+        && timedRoundStarted !== undefined && timedRoundElapsed === undefined) {
+        timedRoundElapsed = lastMessage - timedRoundStarted;
+        document.querySelector(`#game${timedRoundGame}-timer`).textContent = formatElapsed(timedRoundElapsed);
+      }
       renderLeaderboard(snapshot);
       return;
     }
     if (snapshot.type === "status") {
       lastRobotMessage = lastMessage;
+      if (timedRoundGame !== undefined
+        && snapshot.page !== `game${timedRoundGame}` && snapshot.page !== "leaderboard") {
+        resetTimedRound();
+      }
       const pageNames = {
         home: "Home",
         telemetry: "Controller Telemetry",
         manual: "Manual Mode",
         auto: "Automatic Mode",
         game1: "Game 1",
+        game2: "Game 2 · Timed",
         game3: "Game 3 · Duos",
         leaderboard: "Leaderboards",
       };
@@ -296,6 +364,7 @@ async function listen(serialPort) {
     renderRobot(null);
     renderController(null);
     lastLeaderboardMessage = undefined;
+    resetTimedRound();
     renderLeaderboard(null);
     status.textContent = ending;
     connect.textContent = "Connect";
@@ -331,6 +400,8 @@ connect.addEventListener("click", async () => {
     connect.disabled = false;
   }
 });
+
+setInterval(() => updateTimedClock(performance.now()), 33);
 
 setInterval(() => {
   if (!port) return;

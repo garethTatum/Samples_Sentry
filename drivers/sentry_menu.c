@@ -6,6 +6,7 @@
 #include "drivers/robot_telemetry.h"
 #include "drivers/servo_drivers.h"
 #include "drivers/testing_leaderboard.h"
+#include "utility/serial_protocol.h"
 
 typedef enum {
     PAGE_HOME,
@@ -13,6 +14,7 @@ typedef enum {
     PAGE_MANUAL,
     PAGE_AUTO,
     PAGE_GAME1,
+    PAGE_GAME2,
     PAGE_GAME3,
     PAGE_LEADERBOARD,
     PAGE_COUNT
@@ -30,6 +32,7 @@ static const char *const page_names[PAGE_COUNT] = {
     [PAGE_MANUAL] = "manual",
     [PAGE_AUTO] = "auto",
     [PAGE_GAME1] = "game1",
+    [PAGE_GAME2] = "game2",
     [PAGE_GAME3] = "game3",
     [PAGE_LEADERBOARD] = "leaderboard",
 };
@@ -37,6 +40,7 @@ static const char *const page_names[PAGE_COUNT] = {
 static unsigned int game_number(Sentry_page page)
 {
     if (page == PAGE_GAME1) return 1;
+    if (page == PAGE_GAME2) return 2;
     if (page == PAGE_GAME3) return 3;
     return 0;
 }
@@ -182,6 +186,7 @@ int Sentry_menu_run(void)
     //Sentry_page previous_page = PAGE_HOME;
 
     bool r1_was_down = false;
+    uint32_t game_phase_sequence = 0;
     while (1) {
         LOG("\033[2J\033[H\n");
 
@@ -197,6 +202,11 @@ int Sentry_menu_run(void)
 
         // Update the telemetry
         const unsigned int active_game = game_number(menu.page);
+        if ((active_game == 2 || active_game == 3) && active_game != previous_game) {
+            const char *fields = active_game == 2 ? ",\"game\":2,\"phase\":\"playing\""
+                                                  : ",\"game\":3,\"phase\":\"playing\"";
+            Serial_protocol_send("game_phase", ++game_phase_sequence, fields);
+        }
         bool led_enabled = poll_status == PS2_SUCCESS
             && (menu.page == PAGE_MANUAL || menu.page == PAGE_AUTO || active_game != 0);
         bool r1_down = PS2_button_includes(&poll.buttons, R1);
@@ -238,6 +248,7 @@ int Sentry_menu_run(void)
         if (poll_status == PS2_SUCCESS) {
             switch (menu.page) {
                 case PAGE_GAME1:
+                case PAGE_GAME2:
                 case PAGE_GAME3:
                     manual(&poll, &robot_arm);
                     break;
