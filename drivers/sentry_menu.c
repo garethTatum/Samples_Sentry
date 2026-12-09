@@ -86,7 +86,7 @@ int Sentry_menu_run(void)
     // PID (for auto mode)
     pid_constants pixy_tilt_pid, pixy_pan_pid;
 
-    init_pid(&pixy_tilt_pid, "Pixy Tilt PID", 1, 0.1, 0, 1000, 50, 800);
+    init_pid(&pixy_tilt_pid, "Pixy Tilt PID", 0.8, 0, 0, 1000, 50, 800);
     init_pid(&pixy_pan_pid,  "Pixy Pan PID", 1, 0, 0, 1000, 100, 675);
     
     // Pixycam
