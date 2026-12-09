@@ -25,7 +25,12 @@ extern bool i2c_read_bytes (XMC_USIC_CH_t *hw, uint8_t address, uint8_t *data, s
 
 /* ---- millisecond tick (reuse yours if you already have one) ---- */
 volatile uint32_t g_ms_ticks = 0;
-void SysTick_Handler(void) { g_ms_ticks++; }
+__WEAK void vl53_platform_tick_hook(uint32_t now_ms) { (void)now_ms; }
+
+void SysTick_Handler(void)
+{
+    vl53_platform_tick_hook(++g_ms_ticks);
+}
 
 void vl53_platform_timebase_init(void)
 {

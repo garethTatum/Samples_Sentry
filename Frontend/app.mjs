@@ -367,7 +367,7 @@ connect.addEventListener("click", async () => {
 
   try {
     const selectedPort = await navigator.serial.requestPort();
-    await selectedPort.open({ baudRate: 115200 });
+    await selectedPort.open({ baudRate: 230400 });
     port = selectedPort;
     debugLines.length = 0;
     debugOutput.textContent = "";

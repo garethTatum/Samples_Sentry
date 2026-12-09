@@ -9,11 +9,9 @@
 
 static void manual(PS2_poll * ps2_result, Robot_arm * robot_arm) {
     const int16_t speed = 1000;
-    const uint16_t intensity = 700;
 
     int16_t pan = 0;
     int16_t tilt = 0;
-    uint16_t shoot = 0;
 
     // Up
     if (ps2_result->sticks.right_stick.y_direction < 128) {
@@ -36,10 +34,7 @@ static void manual(PS2_poll * ps2_result, Robot_arm * robot_arm) {
         pan = -speed;
     }
 
-    // Shoot
-    if (PS2_button_includes(&(ps2_result->buttons), R2)) {
-        shoot = intensity;
-    }
+
    
     
     LOG_DEBUG("Setting the pan to %d\n", pan);
@@ -48,7 +43,6 @@ static void manual(PS2_poll * ps2_result, Robot_arm * robot_arm) {
     LOG_DEBUG("Setting the tilt to %d\n", tilt);
     Robot_arm_tilt_set_speed(&(robot_arm->tt), tilt);
     
-    Robot_arm_led_intensity(&(robot_arm->ts), shoot);
     LOG_DEBUG("Pan position: %d\n", Robot_arm_pan_get_position(&(robot_arm->tp)));
     LOG_DEBUG("Tilt position: %d\n", Robot_arm_tilt_get_position(&(robot_arm->tt)));
 

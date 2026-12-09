@@ -97,7 +97,7 @@ SOURCES=
 INCLUDES=
 
 # Add additional defines to the build process (without a leading -D).
-DEFINES=
+DEFINES=ENABLE_PRINTF
 
 # Select softfp or hardfp floating point. Default is softfp.
 VFP_SELECT=
