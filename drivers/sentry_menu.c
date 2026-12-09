@@ -63,11 +63,11 @@ static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
         return;
     }
 
-    bool up = PS2_button_includes(&pressed, UP);
-    bool down = PS2_button_includes(&pressed, DOWN);
-    if (up && !down) {
+    bool left = PS2_button_includes(&pressed, LEFT);
+    bool right = PS2_button_includes(&pressed, RIGHT);
+    if (left && !right) {
         menu->selected = menu->selected == PAGE_TELEMETRY ? PAGE_LEADERBOARD : menu->selected - 1;
-    } else if (down && !up) {
+    } else if (right && !left) {
         menu->selected = menu->selected == PAGE_LEADERBOARD ? PAGE_TELEMETRY : menu->selected + 1;
     }
     if (PS2_button_includes(&pressed, X)) {

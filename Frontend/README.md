@@ -21,7 +21,7 @@ an idle snapshot every 20 polls. Telemetry works with or without
 when logging is enabled. The firmware clears the console at the start of
 each main-loop iteration. The browser routes JSON frames to the dashboard.
 
-The XMC starts on Home. Use D-pad Up and Down to highlight a page, Cross to
+The XMC starts on Home. Use D-pad Left and Right to highlight a page, Cross to
 open it, and Circle to return to Home.
 
 In Game 1, aim using the manual stick controls, pulse the LED with R1, and

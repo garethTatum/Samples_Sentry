@@ -11,24 +11,25 @@
   <main>
     <header>
       <div>
-        <h1>Sentry Control Monitor</h1>
-        <p>Robot arm telemetry over USB serial</p>
+        <h1>Sentry <span>Control Monitor</span></h1>
+        <p>USB serial dashboard</p>
       </div>
       <button id="connect" type="button">Connect</button>
     </header>
     <p id="status" role="status">Disconnected</p>
     <section id="home-view" class="menu" aria-labelledby="home-title">
       <h2 id="home-title">Home</h2>
-      <ol class="menu-options" aria-label="Pages">
-        <li id="menu-telemetry">Controller Telemetry</li>
-        <li id="menu-manual">Manual Mode</li>
-        <li id="menu-auto">Automatic Mode</li>
-        <li id="menu-game1">Game 1</li>
-        <li id="menu-game2">Game 2 · Timed</li>
-        <li id="menu-game3">Game 3 · Duos</li>
-        <li id="menu-leaderboard">Leaderboards</li>
+      <ol id="home-tiles" class="menu-options" aria-label="Pages">
+        <li id="menu-telemetry" data-tag="Live controller inputs"><span class="tile-icon" aria-hidden="true">◈</span><span class="tile-label">Controller Telemetry</span></li>
+        <li id="menu-manual" data-tag="Direct arm control"><span class="tile-icon" aria-hidden="true">✛</span><span class="tile-label">Manual Mode</span></li>
+        <li id="menu-auto" data-tag="PixyCam tracking"><span class="tile-icon" aria-hidden="true">◎</span><span class="tile-label">Automatic Mode</span></li>
+        <li id="menu-game1" data-tag="Retroreflective target challenge"><span class="tile-icon" aria-hidden="true">✶</span><span class="tile-label">Game 1</span></li>
+        <li id="menu-game2" data-tag="Race the clock"><span class="tile-icon" aria-hidden="true">◴</span><span class="tile-label">Game 2 · Timed</span></li>
+        <li id="menu-game3" data-tag="Two-player target challenge"><span class="tile-icon" aria-hidden="true">◉</span><span class="tile-label">Game 3 · Duos</span></li>
+        <li id="menu-leaderboard" data-tag="Scores for all three games"><span class="tile-icon" aria-hidden="true">▥</span><span class="tile-label">Leaderboards</span></li>
       </ol>
-      <p>PS2 D-pad ↑ / ↓ to move · Cross to open</p>
+      <p class="tile-tag" id="home-tile-tag" hidden></p>
+      <p class="controller-hints"><span><kbd>←</kbd> <kbd>→</kbd> Scroll</span><span><kbd>×</kbd> Open</span></p>
     </section>
     <section id="sensors" class="sensors" aria-label="Potentiometer readings" hidden>
       <article>
@@ -95,7 +96,7 @@
         <tbody id="leaderboard-scores"></tbody>
       </table>
     </section>
-    <p id="home-hint" hidden>PS2 Circle to return to Home</p>
+    <p id="home-hint" class="controller-hints" hidden><span><kbd>○</kbd> Back to Home</span></p>
     <details class="debug-console">
       <summary>Debug console</summary>
       <pre id="debug-output" aria-label="Firmware debug output" tabindex="0"></pre>
