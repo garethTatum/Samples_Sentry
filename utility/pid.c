@@ -22,7 +22,7 @@ double get_pid_value(pid_constants *pid, double error) {
     double pid_val = pid->p * error + pid->i * pid->sum_error;
 
     if (pid->prev_error_set == 1) {
-        pid_val += pid->d * pid->prev_error;
+        pid_val += pid->d * (error - pid->prev_error);
     }
 
     // Set output to 0 if inside the dead zone
