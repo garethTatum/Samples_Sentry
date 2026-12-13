@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include "utility/math.h"
 
-#define PID_DEAD_ZONE 5
+#define PID_DEAD_ZONE 2
 
 typedef struct pid_constants_t {
     double p;

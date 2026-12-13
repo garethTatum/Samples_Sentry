@@ -63,11 +63,11 @@ static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
         return;
     }
 
-    bool up = PS2_button_includes(&pressed, UP);
-    bool down = PS2_button_includes(&pressed, DOWN);
-    if (up && !down) {
+    bool left = PS2_button_includes(&pressed, LEFT);
+    bool right = PS2_button_includes(&pressed, RIGHT);
+    if (left && !right) {
         menu->selected = menu->selected == PAGE_TELEMETRY ? PAGE_LEADERBOARD : menu->selected - 1;
-    } else if (down && !up) {
+    } else if (right && !left) {
         menu->selected = menu->selected == PAGE_LEADERBOARD ? PAGE_TELEMETRY : menu->selected + 1;
     }
     if (PS2_button_includes(&pressed, X)) {
@@ -76,7 +76,7 @@ static void update_menu(Sentry_menu *menu, PS2_button_set buttons)
     }
 }
 
-enum { LED_PULSE_MS = 315, LED_PULSE_INTENSITY = 900, LED_HOLD_INTENSITY = 700 };
+enum { LED_PULSE_MS = 320, LED_PULSE_INTENSITY = 1000, LED_HOLD_INTENSITY = 1000 };
 
 static Robot_arm_led *volatile pulsing_led;
 static volatile uint32_t pulse_started_ms;
@@ -142,8 +142,8 @@ int Sentry_menu_run(void)
     // PID (for auto mode)
     pid_constants pixy_tilt_pid, pixy_pan_pid;
 
-    init_pid(&pixy_tilt_pid, "Pixy Tilt PID", 0.8, 0, 0, 1000, 50, 800);
-    init_pid(&pixy_pan_pid,  "Pixy Pan PID", 1, 0, 0, 1000, 100, 675);
+    init_pid(&pixy_tilt_pid, "Pixy Tilt PID", 0.8, 0, 0.10, 1000, 50, 800);
+    init_pid(&pixy_pan_pid,  "Pixy Pan PID", 1.5, 0.3, 0.2, 1000, 100, 675);
     
     // Pixycam
     Uart uart_ch2_0;

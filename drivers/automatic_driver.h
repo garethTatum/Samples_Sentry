@@ -11,7 +11,7 @@
 #include "devices/pixycam/pixycam.h"
 
 // PWM commands use a 0–1000 scale. Fade the upward assist as tilt rises.
-enum { TILT_ASSIST_END = 20, TILT_ASSIST_MAX = 100 };
+enum { TILT_ASSIST_END = 30, TILT_ASSIST_MAX = 130 };
 
 static int16_t apply_tilt_assist(int16_t command, int16_t position, int16_t limit)
 {
